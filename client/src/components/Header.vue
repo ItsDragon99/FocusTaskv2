@@ -1,0 +1,101 @@
+<template>
+    <header class="p-4 ">
+        <nav class="container flex items-center justify-between h-16 mx-auto">
+
+            <a rel="noopener noreferrer" :href="items[0].ref" aria-label="Back to homepage"
+                class="flex items-center justify-between  ">
+                <p class="text-2xl">
+                    Focus
+                    <span class="text-2xl bg-[#206BDE] px-2 text-white rounded-xl ">
+                        Task
+                    </span>
+                </p>
+            </a>
+
+            <ul class="items-stretch hidden space-x-3 lg:flex h-[2vw]">
+                <li class="flex" v-for="(item, index) in items.slice(0, 4)" :class="actualRoute === itemLowerCase(item.name) ?
+                    'bg-[#246FE0]   text-white rounded-lg' : ''" :key="item.index">
+                    <router-link :to="item.ref">
+                        <p rel="noopener noreferrer" v-if="item.name != 'Home'"
+                            class="flex items-center px-4 -mb-1 text-xl">
+                            {{ item.name }}
+                        </p>
+                    </router-link>
+                </li>
+            </ul>
+
+            <div class="items-center flex-shrink-0 hidden space-x-6 bg lg:flex ">
+                <button class="self-center text-lg  h-[3vw] w-[6.5vw]  rounded-lg border border-[#246FE0]">
+                    <router-link :to="items[4].ref">
+                        {{ items[4].name }}
+                    </router-link>
+
+                </button>
+                <button
+                    class="self-center text-lg h-[3vw] w-[6.5vw]  font-semibold rounded-lg dark:bg-[#246FE0] dark:text-white">
+                    <router-link :to="items[5].ref">
+                        {{ items[5].name }}
+
+                    </router-link>
+
+                </button>
+            </div>
+
+            <button class="p-4 lg:hidden" @click="optionsNav = !optionsNav">
+                <svg v-if="!optionsNav" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" class="w-6 h-6 dark:text-gray-800">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+                <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    class="w-6 h-6 text-blue-500 ">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 4v16M12 4v16M18 4v16" />
+                </svg>
+            </button>
+
+        </nav>
+
+        <div v-if="optionsNav" class=" md:hidden flex flex-col items-center
+         bg-white h-auto w-full z-10">
+            <ul class=" text-center w-1/4">
+                <li class="" v-for="(item, index) in items.slice(0, 6)" 
+                :class="actualRoute === itemLowerCase(item.name) ?
+                    'bg-[#246FE0]   text-white w-full rounded' : ''" :key="item.index">
+                     <router-link :to="item.ref">
+                        <p  v-if="item.name != 'Home'" class="text-base">
+                            {{ item.name }}
+                        </p>
+                    </router-link>
+                </li>
+            </ul>
+        </div>
+
+    </header>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            items: [
+                { name: 'Home', ref: '/' }, { name: 'Features', ref: '/features' },
+                { name: 'About', ref: '/about' }, { name: 'Prices', ref: '/prices' },
+                { name: 'Login', ref: '/login' }, { name: "Sign Up", ref: '/signup' }
+            ],
+            actualRoute: this.$route.name,
+            optionsNav: false
+        }
+    },
+    watch: {
+        '$route.name'(newRoute) {
+            this.actualRoute = newRoute;
+        }
+    },
+    methods: {
+        itemLowerCase(itemName) {
+            return itemName.charAt(0).toLocaleLowerCase() + itemName.slice(1);
+        }
+    }
+
+}
+</script>
