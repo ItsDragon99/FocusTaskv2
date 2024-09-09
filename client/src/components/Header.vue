@@ -2,43 +2,42 @@
     <header class="p-4 ">
         <nav class="container flex items-center justify-between h-16 mx-auto">
 
-            <a rel="noopener noreferrer" :href="items[0].ref" aria-label="Back to homepage"
-                class="flex items-center justify-between  ">
-                <p class="text-2xl">
+            <router-link class="flex items-center justify-between" :to="items[0].ref">
+                <p class="text-2xl " aria-label="Back to homepage">
                     Focus
                     <span class="text-2xl bg-[#206BDE] px-2 text-white rounded-xl ">
                         Task
                     </span>
                 </p>
-            </a>
+            </router-link>
 
             <ul class="items-stretch hidden space-x-3 lg:flex h-[2vw]">
-                <li class="flex" v-for="(item, index) in items.slice(0, 4)" :class="actualRoute === itemLowerCase(item.name) ?
-                    'bg-[#246FE0]   text-white rounded-lg' : ''" :key="item.index">
+                <li class="flex " v-for="(item, index) in items.slice(0, 4)" :key="item.index">
                     <router-link :to="item.ref">
-                        <p rel="noopener noreferrer" v-if="item.name != 'Home'"
-                            class="flex items-center px-4 -mb-1 text-xl">
+                        <p rel="noopener noreferrer" v-if="item.name != 'Home'" :class="actualRoute === itemLowerCase(item.name) ?
+                            'bg-[#246FE0]   text-white rounded-lg ' : ''"
+                            class="flex items-center p-2 text-xl transition-colors duration-200   hover:bg-[#246FE0] hover:text-white hover:rounded-lg">
                             {{ item.name }}
                         </p>
                     </router-link>
                 </li>
             </ul>
 
-            <div class="items-center flex-shrink-0 hidden space-x-6 bg lg:flex ">
-                <button class="self-center text-lg  h-[3vw] w-[6.5vw]  rounded-lg border border-[#246FE0]">
-                    <router-link :to="items[4].ref">
+            <div class="items-center flex-shrink-0 hidden space-x-6 bg lg:flex">
+                <router-link :to="items[4].ref">
+                    <button
+                        class="self-center text-lg h-[3vw] w-[6.5vw] rounded-lg border border-[#246FE0] bg-white text-[#246FE0] hover:bg-[#246FE0] hover:text-white transition-colors duration-300">
+
                         {{ items[4].name }}
-                    </router-link>
+                    </button>
+                </router-link>
 
-                </button>
-                <button
-                    class="self-center text-lg h-[3vw] w-[6.5vw]  font-semibold rounded-lg dark:bg-[#246FE0] dark:text-white">
-                    <router-link :to="items[5].ref">
+                <router-link :to="items[5].ref">
+                    <button
+                        class="self-center text-lg h-[3vw] w-[6.5vw] font-semibold rounded-lg bg-[#246FE0] text-white hover:bg-white hover:text-[#246FE0] border border-transparent hover:border-[#246FE0] transition-colors duration-300">
                         {{ items[5].name }}
-
-                    </router-link>
-
-                </button>
+                    </button>
+                </router-link>
             </div>
 
             <button class="p-4 lg:hidden" @click="optionsNav = !optionsNav">
@@ -58,11 +57,10 @@
         <div v-if="optionsNav" class=" md:hidden flex flex-col items-center
          bg-white h-auto w-full z-10">
             <ul class=" text-center w-1/4">
-                <li class="" v-for="(item, index) in items.slice(0, 6)" 
-                :class="actualRoute === itemLowerCase(item.name) ?
+                <li class="" v-for="(item, index) in items.slice(0, 6)" :class="actualRoute === itemLowerCase(item.name) ?
                     'bg-[#246FE0]   text-white w-full rounded' : ''" :key="item.index">
-                     <router-link :to="item.ref">
-                        <p  v-if="item.name != 'Home'" class="text-base">
+                    <router-link :to="item.ref">
+                        <p v-if="item.name != 'Home'" class="text-base">
                             {{ item.name }}
                         </p>
                     </router-link>

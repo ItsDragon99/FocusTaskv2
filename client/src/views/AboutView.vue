@@ -15,7 +15,6 @@ import Team from '@/components/About/Team.vue';
 export default {
     name:'Home',
     components: {
-
         Hero,
         About,
         Team

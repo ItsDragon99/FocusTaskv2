@@ -1,14 +1,16 @@
 <template>
     <section class="py-14">
         <div class="max-w-screen-xl mx-auto px-4 md:px-8">
-            <div class="max-w-xl">
-                <h3 class="text-gray-800 text-3xl font-semibold sm:text-4xl">
-                    Meet our talent team
+
+            <div class="">
+                <h3 class="text-gray-800 text-9xl font-semibold sm:text-4xl">
+                    Nuestro equipo
                 </h3>
                 <p class="text-gray-600 mt-3">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy.
+                    Conozca a las personas talentosas que conforman nuestro equipo.
                 </p>
             </div>
+
             <div class="mt-12">
                 <ul class="grid gap-8 lg:grid-cols-2">
                     <li class="gap-8 sm:flex" v-for="(item, index) in team" :key="index">
