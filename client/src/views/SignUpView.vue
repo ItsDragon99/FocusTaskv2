@@ -1,8 +1,8 @@
 <template>
     <main class="w-full h-screen flex flex-col items-center justify-center bg-gray-50 sm:px-4">
         <div class="w-full space-y-6 text-gray-600 sm:max-w-md">
-            <div class="text-center">
-                <img src="https://floatui.com/logo.svg" width="150" class="mx-auto" />
+            <div class="text-center grid justify-items-center">
+                <Logo></Logo>
                 <div class="mt-5 space-y-2">
                     <h3 class="text-gray-800 text-2xl font-bold sm:text-3xl">
                         Create an account
@@ -12,7 +12,7 @@
                         <router-link to="/login">
 
 
-                            <a class="font-medium text-indigo-600 hover:text-indigo-500">
+                            <a class="font-medium text-[#206BDE] hover:text-[#67acfa]">
                                 Log
                                 in
                             </a>
@@ -39,14 +39,13 @@
                             class="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg" />
                     </div>
                     <button
-                        class="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150">
+                        class="w-full px-4 py-2 text-white font-medium bg-[#206BDE] hover:bg-[#2082de] active:bg-[#2082de] rounded-lg duration-150">
                         Create account
                     </button>
                 </form>
                 <div class="mt-5">
                     <button
                         class="w-full flex items-center justify-center gap-x-3 py-2.5 mt-5 border rounded-lg text-sm font-medium hover:bg-gray-50 duration-150 active:bg-gray-100">
-                        <!-- Comment: Google Icon SVG here -->
                         <img src="https://raw.githubusercontent.com/sidiDev/remote-assets/7cd06bf1d8859c578c2efbfda2c68bd6bedc66d8/google-icon.svg"
                             alt="Google" class="w-5 h-5" />
                         Continue with Google
@@ -56,3 +55,12 @@
         </div>
     </main>
 </template>
+<script>
+import Logo from '@/components/Logo/Logo.vue';
+
+export default{
+    components:{
+        Logo
+    }
+}
+</script>

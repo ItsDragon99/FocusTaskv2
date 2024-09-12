@@ -3,12 +3,7 @@
         <nav class="container flex items-center justify-between h-16 mx-auto">
 
             <router-link class="flex items-center justify-between" :to="items[0].ref">
-                <p class="text-2xl " aria-label="Back to homepage">
-                    Focus
-                    <span class="text-2xl bg-[#206BDE] px-2 text-white rounded-xl ">
-                        Task
-                    </span>
-                </p>
+                <Logo></Logo>
             </router-link>
 
             <ul class="items-stretch hidden space-x-3 lg:flex h-[2vw]">
@@ -72,7 +67,11 @@
 </template>
 
 <script>
+import Logo from './Logo/Logo.vue';
 export default {
+    components:{
+        Logo
+    },  
     data() {
         return {
             items: [

@@ -1,19 +1,16 @@
 <template>
   <footer class="text-gray-600 body-font">
 
-    <div class="container flex flex-col flex-wrap px-5 py-24 mx-auto md:items-center lg:items-start md:flex-row md:flex-nowrap">
+    <div
+      class="container flex flex-col flex-wrap px-5 py-24 mx-auto md:items-center lg:items-start md:flex-row md:flex-nowrap">
 
       <div class="mb-8 md:mb-0 flex-shrink-0 w-64 mx-auto mt-10 text-center md:mx-0 md:text-left md:mt-0">
         <a rel="noopener noreferrer" href="#" aria-label="Back to homepage"
           class="flex items-center justify-center md:justify-between ">
-          <p class="text-2xl">
-            Focus
-            <span class="bg-[#206BDE] text-white rounded-lg md:rounded-xl md:p-1">
-              Task
-            </span>
-          </p>
+          <Logo></Logo>
         </a>
-        <p class="mt-2 pr-3 text-sm text-black">Todo lo que necesitas para organizarte y mantenerte al día, en un solo lugar.</p>
+        <p class="mt-2 pr-3 text-sm text-black">Todo lo que necesitas para organizarte y mantenerte al día, en un solo
+          lugar.</p>
       </div>
 
       <div class="flex flex-wrap flex-grow -mb-10 text-center md:pr-20 md:text-left">
@@ -39,7 +36,7 @@
           <p class="text-sm text-center text-white sm:text-left mr-4">
             ©2024 FocusTask
           </p>
-          
+
           <DarkToggle></DarkToggle>
           <select @change="" class="ml-4 p-2 rounded-lg text-gray-700">
             <option value="en">English</option>
@@ -89,9 +86,11 @@
 
 <script>
 import ThemeToggle from './Buttons/ThemeToggle.vue';
+import Logo from './Logo/Logo.vue';
 export default {
-  components:{
-    DarkToggle:ThemeToggle
+  components: {
+    DarkToggle: ThemeToggle,
+    Logo
   },
   data() {
     return {
@@ -107,6 +106,6 @@ export default {
       ],
     };
   },
- 
+
 };
 </script>
