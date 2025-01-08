@@ -1,20 +1,18 @@
 <template>
-    <div>
-        <Hero></Hero>
-        <Features></Features>
-        <Testimonial></Testimonial>
-        <CTA></CTA>
-    </div>
+    <Hero></Hero>
+    <Features></Features>
+    <Testimonial></Testimonial>
+    <CTA></CTA>
 </template>
 
 <script>
 
-import Hero from '@/components/Home/Hero.vue';
-import Features from '@/components/Home/Features.vue';
-import Testimonial from '@/components/Home/Testimonial.vue';
-import CTA from '@/components/Home/CTA.vue';
+import Hero from '@/components/Landing/Home/Hero.vue';
+import Features from '@/components/Landing/Home/Features.vue';
+import Testimonial from '@/components/Landing/Home/Testimonial.vue';
+import CTA from '@/components/Landing/Home/CTA.vue';
 export default {
-    name:'Home',
+    name: 'Home',
     components: {
         Hero,
         Features,

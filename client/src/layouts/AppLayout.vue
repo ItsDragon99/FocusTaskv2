@@ -9,8 +9,8 @@
 
 </template>
 <script>
-import Footer from '@/components/Footer.vue';
-import Navbar from '@/components/Header.vue';
+import Footer from '@/components/Landing/Footer.vue';
+import Navbar from '@/components/Landing/Header.vue';
 export default {
     components: {
         Footer,

@@ -1,23 +1,23 @@
 <template>
-    <section class="py-14">
+    <section class="py-14 dark:bg-black">
 
         <div class="max-w-screen-xl mx-auto px-4 md:px-8">
 
             <div class="max-w-3xl mx-auto text-center">
-                <h2 class="text-[#206bde]  font-bold pb-6 text-2xl">
+                <h2 class="text-[#206bde] font-bold pb-6 text-2xl dark:text-white">
                     ¿Que opinan nuestros usuarios?
                 </h2>
 
                 <div v-for="(testimonial, index) in testimonials" :key="index" v-show="currentTestimonial === index">
                     <figure>
-                        <blockdescription>
-                            <p class="text-gray-800 text-xl md:text-2xl font-semibold sm:text-2xl">{{ testimonial.description }}</p>
-                        </blockdescription>
+                        <blockquote>
+                            <p class="text-gray-800 text-xl md:text-2xl font-semibold sm:text-2xl dark:text-gray-200">{{ testimonial.description }}</p>
+                        </blockquote>
                         <div class="mt-6">
                             <img :src="testimonial.avatar" class="w-16 h-16 mx-auto rounded-full" />
                             <div class="mt-3">
-                                <span class="block text-gray-800 font-semibold text-base md:text-xl">{{ testimonial.name }}</span>
-                                <span class="block text-gray-600 text-sm md:text-lg mt-0.5">{{ testimonial.title }}</span>
+                                <span class="block text-gray-800 font-semibold text-base md:text-xl dark:text-gray-200">{{ testimonial.name }}</span>
+                                <span class="block text-gray-600 text-sm md:text-lg mt-0.5 dark:text-gray-400">{{ testimonial.title }}</span>
                             </div>
                         </div>
                     </figure>
@@ -28,7 +28,7 @@
                 <ul class="flex gap-x-3 justify-center">
                     <li v-for="(testimonial, index) in testimonials" :key="index">
                         <button class="w-2.5 h-2.5 rounded-full duration-150 ring-offset-2 ring-indigo-600 focus:ring"
-                            :class="{ 'bg-indigo-600': currentTestimonial === index, 'bg-gray-300': currentTestimonial !== index }"
+                            :class="{ 'bg-indigo-600': currentTestimonial === index, 'bg-gray-300 dark:bg-gray-700': currentTestimonial !== index }"
                             @click="currentTestimonial = index"></button>
                     </li>
                 </ul>

@@ -1,15 +1,15 @@
 <template>
-    <section class="text-gray-600 body-font">
+    <section class="text-gray-600 body-font dark:text-gray-400 dark:bg-black">
         <div class="container px-5 py-8 mx-auto">
 
             <div class="flex flex-col text-center items-center w-full mb-14">
-                <h2 class="sm:text-sm md:text-2xl text-[#206bde] tracking-widest font-medium  title-font  ">
+                <h2 class="sm:text-sm md:text-2xl text-[#206bde] tracking-widest font-medium title-font dark:text-[#4a90e2]">
                     Features
                 </h2>
-                <h1 class="sm:text-3xl text-2xl md:text-4xl font-medium title-font text-gray-900">
+                <h1 class="sm:text-3xl text-2xl md:text-4xl font-medium title-font text-gray-900 dark:text-white">
                     Todo lo que necesitas para <br> ser más productivo
                 </h1>
-                <p class="pt-5 text-base md:text-2xl w-11/12 md:w-3/4">
+                <p class="pt-5 text-base md:text-2xl w-11/12 md:w-3/4 dark:text-gray-300">
                     Transforma tu productividad con nuestra app de tareas: recordatorios inteligentes,
                     integración perfecta y una interfaz intuitiva para que alcances tus metas sin esfuerzo.
                 </p>
@@ -17,9 +17,9 @@
 
             <div class="flex flex-wrap -m-4">
 
-                <div class="p-4 md:w-1/3 " v-for="card in cards" :key="card.name">
+                <div class="p-4 md:w-1/3" v-for="card in cards" :key="card.name">
 
-                    <div class="flex rounded-lg h-full bg-gray-100 p-8 flex-col">
+                    <div class="flex rounded-lg h-full bg-gray-100 p-8 flex-col dark:bg-gray-800">
 
                         <div class="flex items-center mb-3">
 
@@ -33,16 +33,16 @@
 
                             </div>
 
-                            <h2 class="text-gray-900 text-lg title-font font-medium">
+                            <h2 class="text-gray-900 text-lg title-font font-medium dark:text-white">
                                 {{ card.name }}
                             </h2>
                         </div>
 
                         <div class="flex-grow">
-                            <p class="leading-relaxed text-base">
+                            <p class="leading-relaxed text-base dark:text-gray-300">
                                 {{ card.description }}
                             </p>
-                            <router-link to="/features" class="mt-3 text-indigo-500 inline-flex items-center">
+                            <router-link to="/features" class="mt-3 text-indigo-500 inline-flex items-center dark:text-indigo-400">
                                 Learn More
                                 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
                                     stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
@@ -54,7 +54,6 @@
                     </div>
 
                 </div>
-
 
             </div>
 

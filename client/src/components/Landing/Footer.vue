@@ -1,5 +1,5 @@
 <template>
-  <footer class="text-gray-600 body-font">
+  <footer class="text-gray-600 body-font dark:bg-black dark:text-white">
 
     <div
       class="container flex flex-col flex-wrap px-5 py-24 mx-auto md:items-center lg:items-start md:flex-row md:flex-nowrap">
@@ -9,18 +9,18 @@
           class="flex items-center justify-center md:justify-between ">
           <Logo></Logo>
         </a>
-        <p class="mt-2 pr-3 text-sm text-black">Todo lo que necesitas para organizarte y mantenerte al día, en un solo
+        <p class="mt-2 pr-3 text-sm text-black dark:text-white">Todo lo que necesitas para organizarte y mantenerte al día, en un solo
           lugar.</p>
       </div>
 
       <div class="flex flex-wrap flex-grow -mb-10 text-center md:pr-20 md:text-left">
         <div class="w-full px-4 lg:w-1/4 md:w-1/2" v-for="section in sections" :key="section.name">
-          <h2 class="mb-3 text-sm font-medium tracking-widest text-gray-900 title-font">
+          <h2 class="mb-3 text-sm font-medium tracking-widest text-gray-900 title-font dark:text-white">
             {{ section.name }}
           </h2>
           <nav class="mb-10 list-none">
             <li v-for="item in section.items" :key="item">
-              <a class="text-gray-600 hover:text-gray-800">{{ item }}</a>
+              <a class="text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200">{{ item }}</a>
             </li>
           </nav>
         </div>
@@ -28,7 +28,7 @@
 
     </div>
 
-    <div class="bg-[#154793]">
+    <div class="bg-[#154793] dark:bg-black">
 
       <div class="container flex flex-col flex-wrap px-5 py-4 mx-auto sm:flex-row justify-between items-center">
 
@@ -37,22 +37,17 @@
             ©2024 FocusTask
           </p>
 
-          <DarkToggle></DarkToggle>
-          <select @change="" class="ml-4 p-2 rounded-lg text-gray-700">
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="fr">Français</option>
-          </select>
+         
         </div>
 
         <span class="inline-flex justify-center mt-2 sm:ml-auto sm:mt-0 sm:justify-start">
-          <a class="text-white">
+          <a class="text-white dark:text-gray-400">
             <svg fill="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-5 h-5"
               viewBox="0 0 24 24">
               <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
             </svg>
           </a>
-          <a class="ml-3 text-white">
+          <a class="ml-3 text-white dark:text-gray-400">
             <svg fill="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-5 h-5"
               viewBox="0 0 24 24">
               <path
@@ -60,14 +55,14 @@
               </path>
             </svg>
           </a>
-          <a class="ml-3 text-white">
+          <a class="ml-3 text-white dark:text-gray-400">
             <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               class="w-5 h-5" viewBox="0 0 24 24">
               <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
             </svg>
           </a>
-          <a class="ml-3 text-white">
+          <a class="ml-3 text-white dark:text-gray-400">
             <svg fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
               stroke-width="0" class="w-5 h-5" viewBox="0 0 24 24">
               <path stroke="none"
@@ -85,11 +80,9 @@
 </template>
 
 <script>
-import ThemeToggle from './Buttons/ThemeToggle.vue';
-import Logo from './Logo/Logo.vue';
+import Logo from '../Logo/Logo.vue';
 export default {
   components: {
-    DarkToggle: ThemeToggle,
     Logo
   },
   data() {
