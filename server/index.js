@@ -5,6 +5,8 @@ const cors = require('cors')
 const bodyParser = require('body-parser')
 
 
+
+
 const TaskRoute = require('./routes/api/Task')
 const CommentRoute = require('./routes/api/Comment')
 const UserRoute = require('./routes/api/User')
@@ -16,7 +18,9 @@ require('dotenv').config();
 app.use(cors())
 app.use(bodyParser.json())
 
-console.log(process.env.MONGO_URI)
+
+
+// console.log(process.env.MONGO_URI)
 mongoose
     .connect(process.env.MONGO_URI, {
         useNewUrlParser: true,
@@ -27,7 +31,7 @@ mongoose
 
 app.use('/api/Task', TaskRoute)
 // app.use('/api/Comment', CommentRoute);
-// app.use('/api/User', UserRoute);
+app.use('/api/User', UserRoute);
 // app.use('/api/Project', ProjectRoute);
 
 app.listen(process.env.PORT, () => console.log(`App listening at http://localhost:${process.env.PORT}`))

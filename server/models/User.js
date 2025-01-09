@@ -12,11 +12,10 @@ const UserSchema = new Schema({
     },
     password:{
         type:String,
-        equired:true
+        required:true
     },
     user_id:{
         type: Types.ObjectId,
-        required: true
     }
 });
 const User = model('User', UserSchema);

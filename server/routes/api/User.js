@@ -1,7 +1,12 @@
+require('dotenv').config();
 const {Router} = require('express');
 const User = require('../../models/User')
 
 const router = Router();
+
+const SECRET_KEY = process.env.AUTH_SECRET ;
+
+const jwt = require('jsonwebtoken');
 
 router.get('/', async(req,res)=>{
     try {
@@ -12,6 +17,35 @@ router.get('/', async(req,res)=>{
         res.status(500).json({message: error.message});
     }
 });
+
+
+router.post('/auth', async (req, res) => {
+    try {
+        const email = req.body.email;
+        const password = req.body.password;
+        if (!email || !password) throw new Error('No email or password');
+        const user = await User.findOne({ email });
+        if (!user) throw new Error('User not found');
+        const validationPassword = user.password === password;
+        if (!validationPassword) throw new Error('Password not valid');
+
+       
+        const token = jwt.sign({ id: user._id, email: user.email }, SECRET_KEY, {
+            expiresIn: '72h', 
+        });
+        // res.cookie('auth_token', token, {
+        //     httpOnly: true,
+        //     secure: true,  
+        //     sameSite: 'strict',
+        //     maxAge: 60 * 60 * 72000, 
+        // });
+        res.status(200).json({ message: 'Authenticated successfully', token });
+
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
+
 router.get('/:id', async(req,res) =>{
     const {id} = req.params
     try {
