@@ -1,20 +1,18 @@
-const { Router } = require('express');
-const Task = require('../../models/Task');
+const Task = require('../models/Task');
+const {AUTH_SECRET} = require('../config/config'); 
+const jwt = require('jsonwebtoken');
 
-const router = Router();
-
-router.get('/', async (req, res) => {
+exports.getAllTasks = async (req, res) => {
     try {
         const todoList = await Task.find();
-        // if (!todoList.length) throw new Error('No available task found');
+        if (!todoList.length) throw new Error('No available task found');
         res.status(200).json(todoList);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-});
+}
 
-
-router.get('/:id', async (req, res) => {
+exports.getTaskByUUID =  async (req, res) => {
     const { id } = req.params;
     try {
         const task = await Task.findById(id);
@@ -23,10 +21,9 @@ router.get('/:id', async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-});
+}
 
-
-router.post('/', async (req, res) => {
+exports.createTask =   async (req, res) => {
     const newTask = new Task(req.body);
     try {
         const task = await newTask.save();
@@ -35,28 +32,25 @@ router.post('/', async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-});
-
-router.put('/:id', async (req, res) => {
+}
+exports.updateTask =  async (req, res) => {
     const { id } = req.params;
     try {
         const updatedTask = await Task.findByIdAndUpdate(id, req.body, { new: true });
         if (!updatedTask) throw new Error('Error, task not updated');
-        res.status(200).json(updatedTask);
+        res.status(200).json({"Task updated ":updatedTask});
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-});
+}
 
-router.delete('/:id', async (req, res) => {
+exports.deleteTask = async (req, res) => {
     const { id } = req.params;
     try {
         const removedTask = await Task.findByIdAndDelete(id);
         if (!removedTask) throw new Error('Error, task not deleted');
-        res.status(200).json(removedTask);
+        res.status(200).json({"Task deleted":removedTask});
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-});
-
-module.exports = router;
+}
