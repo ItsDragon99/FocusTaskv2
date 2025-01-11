@@ -1,7 +1,7 @@
 const {Router} = require('express');
 const router = Router();
 const { authenticateToken } = require('../../middleware/middleware');
-const {getAllUsers, login, logout, register, getUserByUUID, updateUser, deleteUser} = require('../../controllers/userController');
+const {getAllUsers, getUserByUUID, updateUser, deleteUser} = require('../../controllers/userController');
 
 
 
@@ -12,26 +12,6 @@ const {getAllUsers, login, logout, register, getUserByUUID, updateUser, deleteUs
 // * @throws {Error} If no users are found
 router.get('/', authenticateToken, getAllUsers);
 
-//* @route POST api/user/auth
-//* @desc Authenticate user
-//* @access Public
-//* @returns {String} Token
-//* @throws {Error} If no email or password is provided
-router.post('/auth', login);
-
-//* @route GET api/user/signout
-//* @desc Sign out user
-//* @access Protected
-//* @returns {String} Message
-//* @throws {Error} If no user is found
-router.get('/signout', logout);
-
-//* @route POST api/user
-//* @desc Create a new user
-//* @access Public
-//* @returns {Object} User
-//* @throws {Error} If user is not saved
-router.post('/', register);
 
 //* @route GET api/user/:id
 //* @desc Get user by id
@@ -53,5 +33,6 @@ router.put('/:id',authenticateToken, updateUser);
 //* @returns {Object} User
 //* @throws {Error} If user is not deleted
 router.delete('/:id', authenticateToken, deleteUser);
+
 
 module.exports = router;

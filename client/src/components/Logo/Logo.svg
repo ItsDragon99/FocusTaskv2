@@ -1,0 +1,12 @@
+    <svg xmlns="http://www.w3.org/2000/svg" width="300" height="50" viewBox="0 0 300 50" role="img"
+        aria-label="Back to homepage">
+        <text x="10" y="32" font-size="24" fill="black" font-family="Verdana, Geneva, sans-serif">
+            Focus
+        </text>
+
+        <rect x="80" y="10" rx="10" ry="10" width="70" height="30" fill="#206BDE" />
+
+        <text x="90" y="32" font-size="24" fill="white" font-family="Verdana, Geneva, sans-serif">
+            Task
+        </text>
+    </svg>

@@ -7,4 +7,10 @@ module.exports = {
     PORT: process.env.PORT || 3000,
     MONGO_URI: process.env.MONGO_URI,
     AUTH_SECRET: process.env.AUTH_SECRET,
+
+    GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
+    GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
+    GOOGLE_OAUTH_URL: process.env.GOOGLE_OAUTH_URL,
+    GOOGLE_ACCESS_TOKEN_URL: process.env.GOOGLE_ACCESS_TOKEN_URL,
+    GOOGLE_TOKEN_INFO_URL: process.env.GOOGLE_TOKEN_INFO_URL
 };
