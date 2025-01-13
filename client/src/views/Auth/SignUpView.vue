@@ -45,7 +45,7 @@
 
 
                 <div class="mt-5">
-                    <button
+                    <button @click="loginWithGoogle"
                         class="w-full flex items-center justify-center gap-x-3 py-2.5 mt-5 border dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 duration-150 active:bg-gray-100 dark:active:bg-gray-600">
                         <img src="https://raw.githubusercontent.com/sidiDev/remote-assets/7cd06bf1d8859c578c2efbfda2c68bd6bedc66d8/google-icon.svg"
                             alt="Google" class="w-5 h-5" />
@@ -80,11 +80,18 @@ export default {
                 password: this.password
             };
             // e.preventDefault();
-            const status = await useAuth().register(user); 
+            const status = await useAuth().register(user);
             if (status === 200) {
                 this.$router.push("/login");
             }
         },
+        async loginWithGoogle() {
+            try {
+                await useAuth().loginWithGoogle();
+            } catch (err) {
+                console.log(err);
+            }
+        }
     }
 };
 </script>

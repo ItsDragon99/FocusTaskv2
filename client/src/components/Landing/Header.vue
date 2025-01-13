@@ -6,42 +6,53 @@
                 <Logo></Logo>
             </router-link>
 
-            <ul class="items-stretch hidden space-x-3 lg:flex h-[2vw]">
-                <li class="flex" v-for="(item) in items.slice(0, 4)" :key="item.index">
+            <ul class="hidden md:flex h-[2vw]  justify-center items-center">
+                <li class="flex items-center w-auto justify-between " v-for="(item) in items.slice(0, 4)" :key="item.index">
                     <router-link :to="item.ref">
                         <p rel="noopener noreferrer" v-if="item.name != 'Home'"
                             :class="actualRoute === itemLowerCase(item.name) ? 'bg-[#246FE0] text-white rounded-lg' : ''"
-                            class="flex items-center p-2 text-xl transition-colors duration-200 hover:bg-[#246FE0] hover:text-white hover:rounded-lg dark:text-gray-300  dark:hover:text-white">
+                            class="flex items-center p-4 text-xl transition-colors duration-200 hover:bg-[#246FE0] hover:text-white hover:rounded-lg dark:text-gray-300  dark:hover:text-white">
                             {{ item.name }}
                         </p>
                     </router-link>
                 </li>
             </ul>
 
-            <div class="items-center flex-shrink-0 hidden space-x-6 bg lg:flex">
-                <router-link :to="items[4].ref">
-                    <button
-                        class="self-center text-lg h-[3vw] w-[6.5vw] rounded-lg border border-[#246FE0] bg-white dark:bg-black text-[#246FE0] dark:text-gray-300 hover:bg-[#246FE0] hover:text-white dark:hover:bg-[#246FE0] dark:hover:text-white transition-colors duration-300">
-                        {{ items[4].name }}
-                    </button>
-                </router-link>
+            <ul class=" flex-shrink-0  items-center  hidden space-x-2 bg lg:flex">
+                <li>
+                    <router-link :to="items[4].ref">
+                        <button
+                            class="self-center text-lg h-[3vw] w-[6.5vw] rounded-lg border border-[#246FE0] bg-white dark:bg-black text-[#246FE0] dark:text-gray-300 hover:bg-[#246FE0] hover:text-white dark:hover:bg-[#246FE0] dark:hover:text-white transition-colors duration-300">
+                            {{ items[4].name }}
+                        </button>
+                    </router-link>
+                </li>
+                <li>
+                    <router-link :to="items[5].ref">
+                        <button
+                            class="self-center text-lg h-[3vw] w-[6.5vw] font-semibold rounded-lg bg-[#246FE0] text-white dark:bg-[#246FE0] dark:text-white hover:bg-white hover:text-[#246FE0] dark:hover:bg-black dark:hover:text-[#246FE0] border border-transparent hover:border-[#246FE0] dark:hover:border-[#246FE0] transition-colors duration-300">
+                            {{ items[5].name }}
+                        </button>
+                    </router-link>
 
-                <router-link :to="items[5].ref">
-                    <button
-                        class="self-center text-lg h-[3vw] w-[6.5vw] font-semibold rounded-lg bg-[#246FE0] text-white dark:bg-[#246FE0] dark:text-white hover:bg-white hover:text-[#246FE0] dark:hover:bg-black dark:hover:text-[#246FE0] border border-transparent hover:border-[#246FE0] dark:hover:border-[#246FE0] transition-colors duration-300">
-                        {{ items[5].name }}
-                    </button>
-                </router-link>
+
+                </li>
+
+                <li class="flex items-center ">
+                    <!-- Aqui se agrega el componente que estaba en el footer -->
+                    <DarkToggle></DarkToggle>
+                    <select @change="" class="ml-4 p-2 rounded-lg text-gray-700 dark:bg-black dark:text-white">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                    </select>
+                </li>
+
+            </ul>
 
 
-                <!-- Aqui se agrega el componente que estaba en el footer -->
-                <DarkToggle></DarkToggle>
-                <select @change="" class="ml-4 p-2 rounded-lg text-gray-700 dark:bg-black dark:text-white">
-                    <option value="en">English</option>
-                    <option value="es">Español</option>
-                    <option value="fr">Français</option>
-                </select>
-            </div>
+
+
 
             <button class="p-4 lg:hidden" @click="optionsNav = !optionsNav">
                 <svg v-if="!optionsNav" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -59,8 +70,7 @@
 
         </nav>
 
-        <div v-if="optionsNav"
-            class="md:hidden flex flex-col items-center bg-white dark:bg-black h-auto w-full z-10">
+        <div v-if="optionsNav" class="md:hidden flex flex-col items-center bg-white dark:bg-black h-auto w-full z-10">
             <ul class="text-center w-1/4">
                 <li class="" v-for="(item) in items.slice(0, 6)"
                     :class="actualRoute === itemLowerCase(item.name) ? 'bg-[#246FE0] text-white w-full rounded' : ''"
