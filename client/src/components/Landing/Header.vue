@@ -80,7 +80,7 @@
 
 <script>
 import Logo from '../Logo/Logo.vue';
-import ThemeToggle from '../common/ThemeToggle.vue';
+import ThemeToggle from '../Common/ThemeToggle.vue';
 export default {
     components: {
         Logo,

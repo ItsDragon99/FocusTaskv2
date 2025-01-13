@@ -2,7 +2,6 @@
   <div id="app">
     <component :is="$route.meta.layout || 'div'">
       <router-view></router-view>
-
     </component>
   </div>
 </template>
@@ -13,6 +12,12 @@ export default {
     $route(to, from) {
       document.title = to.meta.title || "Default Title";
     },
-  }
+  },
+  mounted() {
+    const darkModePreference = localStorage.getItem('dark') === 'true';
+    if (darkModePreference) {
+      document.documentElement.classList.add('dark');
+    }
+  },
 }
 </script>

@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import HomeView from '../views/Landing/HomeView.vue'
 import AppLayout from "../layouts/AppLayout.vue"
 import BlankLayout from '../layouts/BlankLayout.vue'
 
@@ -25,7 +25,7 @@ const router = createRouter({
         title: "Features",
         layout: AppLayout
       },
-      component: () => import('../views/FeaturesView.vue')
+      component: () => import('../views/Landing/FeaturesView.vue')
     },
     {
       path: '/about',
@@ -34,7 +34,7 @@ const router = createRouter({
         title: "About",
         layout: AppLayout
       },
-      component: () => import('../views/AboutView.vue')
+      component: () => import('../views/Landing/AboutView.vue')
     },
     {
       path: '/prices',
@@ -43,7 +43,7 @@ const router = createRouter({
         title: "Prices",
         layout: AppLayout
       },
-      component: () => import('../views/PricingView.vue')
+      component: () => import('../views/Landing/PricingView.vue')
     },
     {
       path: '/login',
@@ -52,7 +52,7 @@ const router = createRouter({
         title: "Login",
         layout: BlankLayout
       },
-      component: () => import('../views/LoginView.vue')
+      component: () => import('../views/Auth/LoginView.vue')
     },
     {
 
@@ -62,7 +62,7 @@ const router = createRouter({
         title: "Sign Up",
         layout: BlankLayout
       },
-      component: () => import('../views/SignUpView.vue')
+      component: () => import('../views/Auth/SignUpView.vue')
     },
     {
       path: '/:pathMatch(.*)*',

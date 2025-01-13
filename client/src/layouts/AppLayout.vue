@@ -1,12 +1,9 @@
 <template>
-    <div>
-        <Navbar></Navbar>
-        <main>
-            <slot></slot>
-        </main>
-        <Footer></Footer>
-    </div>
-
+    <Navbar></Navbar>
+    <main>
+        <slot></slot>
+    </main>
+    <Footer></Footer>
 </template>
 <script>
 import Footer from '@/components/Landing/Footer.vue';

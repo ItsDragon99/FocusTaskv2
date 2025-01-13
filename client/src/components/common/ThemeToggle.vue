@@ -22,6 +22,8 @@ export default {
     toggleDarkMode() {
       this.isDarkMode = !this.isDarkMode;
       document.documentElement.classList.toggle('dark', this.isDarkMode);
+      localStorage.setItem('dark', this.isDarkMode);
+      
     },
   }
 }

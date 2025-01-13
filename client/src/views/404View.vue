@@ -1,6 +1,6 @@
 <template>
     <main>
-        <div class="max-w-screen-xl mx-auto px-4 flex items-center justify-start h-screen md:px-8 dark:bg-black">
+        <div class=" mx-auto px-4 flex items-center justify-start h-screen md:px-8 dark:bg-black">
             <div class="max-w-lg mx-auto space-y-3 text-center">
                 <h3 class="text-[#206BDE] font-semibold dark:text-white">
                     404 Error

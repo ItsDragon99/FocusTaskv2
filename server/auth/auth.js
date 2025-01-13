@@ -1,5 +1,5 @@
 const User = require('../models/User');
-const {AUTH_SECRET, 
+const { 
     GOOGLE_OAUTH_URL, GOOGLE_CLIENT_ID, 
     GOOGLE_ACCESS_TOKEN_URL, GOOGLE_CLIENT_SECRET,
      GOOGLE_TOKEN_INFO_URL} = require('../config/config'); 
@@ -74,7 +74,7 @@ exports.callbackGoogle = async (req, res) => {
     const access_token_data  = await response.json();
 
     const {id_token} = access_token_data;
-    console.log(id_token);
+    console.log("This is the token: ", id_token);
 
     const token_info_response = await fetch(`${GOOGLE_TOKEN_INFO_URL}?id_token=${id_token}`);
 

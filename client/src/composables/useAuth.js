@@ -23,25 +23,39 @@ export function useAuth() {
   const login = async (user) => {
     console.log('Logging in', user);
     try {
-    const response = await axios.post("api/user/auth", user);
-    return response.status;
+      const response = await axios.post("api/auth/", user);
+      return response.status;
     } catch (error) {   
       console.error('Login failed', error);
     }
   };
-  
+  const loginWithGoogle = async () => {
+    try {
+      console.log('Logging in with Google');
+      const response = await axios.get("api/auth/");
+      return response.status;
+    } catch (error) {
+      console.error('Login with Google failed', error);
+    }
+  };
   const logout = () => {
-};
+    try {
+      const reponse = axios.post("api/auth/signout");
+      return reponse.status;
+    } catch (error) {
+      console.error('Logout failed', error);
+    }  
+  };
 
   const register = async (user) => {
     try {
-        const response =await axios.post("api/user", user);
+        const response =await axios.post("api/auth/register", user);
         return response.status;
     } catch (error) {
       console.error('Registration failed', error);
     }
   };
 
-  return { user, login, logout, register };
+  return { user, login, loginWithGoogle, logout, register };
 }
 
