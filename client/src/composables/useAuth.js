@@ -29,10 +29,12 @@ export function useAuth() {
       console.error('Login failed', error);
     }
   };
-  const loginWithGoogle = async () => {
+  const loginWithGoogle = async (req, res) => {
     try {
-      console.log('Logging in with Google');
-      const response = await axios.get("api/auth/");
+      console.log('Logging in with Google');     
+      // const response = await axios.get("api/auth/");
+      window.location.href = 'http://localhost:3000/api/auth';
+
       return response.status;
     } catch (error) {
       console.error('Login with Google failed', error);

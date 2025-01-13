@@ -3,7 +3,7 @@
         <div class="max-w-screen-xl mx-auto px-4 md:px-8">
 
             <div class="">
-                <h3 class="text-gray-800 dark:text-white text-9xl font-semibold sm:text-4xl">
+                <h3 class="text-gray-800 dark:text-white md:text-9xl font-semibold text-4xl">
                     Nuestro equipo
                 </h3>
                 <p class="text-gray-600 dark:text-gray-300 mt-3">

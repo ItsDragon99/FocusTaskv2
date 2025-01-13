@@ -4,7 +4,7 @@
             <div class="flex flex-col md:flex-row items-center justify-center gap-5">
                 <h2 class="text-3xl md:text-5xl font-bold flex-1 text-[#0F172A] dark:text-white">Nuestra Historia</h2>
                 <p class="flex-1 text-lg md:text-xl leading-relaxed text-[#0F172A] dark:text-white">
-                    TaskFlow nació de una idea simple: crear una solución potente y eficiente para gestionar tareas y proyectos de forma intuitiva. Fundada en 2024, hemos evolucionado desde un pequeño proyecto hasta convertirnos en una herramienta esencial para miles de usuarios en todo el mundo, transformando la manera en que trabajan y logran sus metas.
+                    FocusTask nació de una idea simple: crear una solución potente y eficiente para gestionar tareas y proyectos de forma intuitiva. Fundada en 2024, hemos evolucionado desde un pequeño proyecto hasta convertirnos en una herramienta esencial para miles de usuarios en todo el mundo, transformando la manera en que trabajan y logran sus metas.
                 </p>
             </div>
             <div class="flex flex-col md:flex-row gap-5">

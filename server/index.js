@@ -2,7 +2,18 @@ const express = require('express')
 const app = express()
 require('dotenv').config();
 const mongoConnection = require('./config/db')
+
+
 const cors = require('cors')
+// var corsOptions = {
+//     origin: "http://localhost:5173",
+//     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
+//     credentials: true,
+    
+//     preflightContinue: false,
+//     optionsSuccessStatus: 204
+// }
+
 const bodyParser = require('body-parser')
 const cookies= require('cookie-parser')
 const TaskRoute = require('./routes/api/taskRoutes')
@@ -13,9 +24,12 @@ const ProjectRoute = require('./routes/api/projectRoutes')
 const Auth = require('./routes/api/authRoutes')
 
 const path = require('path')
-app.use(cors())
+
 app.use(bodyParser.json())
+app.use(bodyParser.urlencoded({ extended: true }))
 app.use(cookies())
+app.use(cors())
+// app.use(cors(corsOptions))
 
 mongoConnection();
 app.use('/api/Task', TaskRoute)

@@ -8,6 +8,7 @@ module.exports = {
     MONGO_URI: process.env.MONGO_URI,
     AUTH_SECRET: process.env.AUTH_SECRET,
 
+    APP_FRONTEND_URL: process.env.APP_FRONTEND_URL,
     GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
     GOOGLE_OAUTH_URL: process.env.GOOGLE_OAUTH_URL,
