@@ -2,8 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/Landing/HomeView.vue'
 import AppLayout from "../layouts/AppLayout.vue"
 import BlankLayout from '../layouts/BlankLayout.vue'
-
-
+import TaskLayout from '@/layouts/TaskLayout.vue'
 import checkAuth from '@/middleware/middleware'
 
 const router = createRouter({
@@ -65,6 +64,15 @@ const router = createRouter({
       component: () => import('../views/Auth/SignUpView.vue')
     },
     {
+      path: '/my-workspace/:id',
+      name: 'workspace',
+      meta: {
+        title: "Workspace",
+        layout: TaskLayout
+      },
+    component: () => import('../views/WokSpace/MySpaceView.vue')
+    }, 
+    {
       path: '/:pathMatch(.*)*',
       name: '404',
       meta: {
@@ -77,8 +85,7 @@ const router = createRouter({
 })
 
 // router.beforeEach((to, from, next) => {
-//   const isAuthenticated = localStorage.getItem('token') ? true : false
-
+//   const isAuthenticated = localStorage.getItem('auth_token') ? true : false
 //   checkAuth(next, isAuthenticated)
 // });
 

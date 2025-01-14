@@ -36,5 +36,17 @@ const authenticateToken = (req, res, next) => {
     }
 };
 
-
-module.exports = { authenticateToken };
+const getUserFromCookies = (req, res) => {
+    try {
+        const token = req.cookies.auth_token;
+        if (!token) {
+            return res.status(401).json({ error: 'Unauthorized access' });
+        }
+        const decoded = jwt.verify(token, AUTH_SECRET);
+        req.user = decoded; 
+        return decoded;
+    } catch (error) {
+        res.status(401).json({ error: 'Token is not valid' });
+    }
+};
+module.exports = { authenticateToken, getUserFromCookies };

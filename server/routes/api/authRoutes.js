@@ -1,7 +1,7 @@
 const {Router} = require('express');
 const router = Router();
 
-const {login, loginWithGoogle, callbackGoogle,  logout, register } = require('../../auth/auth');
+const {login, loginWithGoogle, callbackGoogle,  logout, register, getUserFromCookies} = require('../../auth/auth');
 
 //* @route POST api/auth/
 //* @desc Authenticate user
@@ -40,4 +40,10 @@ router.post('/register', register);
 //* @throws {Error} If no user is found
 router.post('/signout', logout);
 
+//* @route GET api/auth/getUserFromCookies
+//* @desc Get user from cookies
+//* @access Protected
+//* @returns {Object} User
+//* @throws {Error} If no user is found
+router.get('/getUserFromCookies', getUserFromCookies);
 module.exports = router;

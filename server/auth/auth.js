@@ -1,10 +1,17 @@
 const User = require('../models/User');
 
+
+const {getUserFromCookies} = require('../middleware/middleware');
+
+
 const { 
+    AUTH_SECRET,
     APP_FRONTEND_URL,
     GOOGLE_OAUTH_URL, GOOGLE_CLIENT_ID, 
     GOOGLE_ACCESS_TOKEN_URL, GOOGLE_CLIENT_SECRET,
-     GOOGLE_TOKEN_INFO_URL} = require('../config/config'); 
+     GOOGLE_TOKEN_INFO_URL
+    } 
+     = require('../config/config'); 
 
 
 
@@ -26,13 +33,7 @@ exports.login =  async (req, res) => {
         if (!validationPassword) throw new Error('Password not valid');
 
         const token = user.generateToken(user);
-
-        res.cookie('auth_token', token, {
-            httpOnly: true,
-            secure: true,  
-            sameSite: 'strict',
-            maxAge: 60 * 60 * 72000, 
-        });
+        saveCookies(res, token);
         res.status(200).json({ message: 'Authenticated successfully', token });
 
     } catch (error) {
@@ -88,12 +89,7 @@ exports.callbackGoogle = async (req, res) => {
     }
     const token = user.generateToken(user);
     
-    res.cookie('auth_token', token, {
-        httpOnly: true,
-        secure: true,  
-        sameSite: 'strict',
-        maxAge: 60 * 60 * 72000, 
-    });
+    saveCookies(res, token);
     res.redirect(APP_FRONTEND_URL);
     // res.status(200).json({ message: 'Authenticated successfully', token });        
 };
@@ -118,3 +114,23 @@ exports.register = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 }; 
+
+
+exports.getUserFromCookies = async (req, res) => {
+    try {
+        const user = getUserFromCookies(req, res);
+        res.status(200).json({user});
+    }
+    catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+}
+const saveCookies = async (res, token) => {
+    res.cookie('auth_token', token, {
+        httpOnly: true,
+        secure: true,  
+        sameSite: 'strict',
+        maxAge: 60 * 60 * 72000, 
+    });
+
+}

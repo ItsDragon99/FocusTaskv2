@@ -4,22 +4,17 @@ import { useRouter } from 'vue-router';
 
 import axios from "axios";
 
-// import Cookies from 'js-cookie';
-
-// function saveToken(token) {
-//     Cookies.set('auth_token', token, { expires: 7, secure: true, sameSite: 'strict' });
-//     console.log('Token saved', token);
-// }
-
-//  function getToken() {
-//     const COOKIES = Cookies.get('auth_token');
-//     console.log('Token retrieved', COOKIES);
-//     return Cookies.get('auth_token');
-// }
 
 export function useAuth() {
   const user = ref(null);
 
+  const getUser = async () => {
+    try {
+      
+    } catch (error) {
+      console.error('Failed to get user', error);
+    }
+  }
   const login = async (user) => {
     console.log('Logging in', user);
     try {
