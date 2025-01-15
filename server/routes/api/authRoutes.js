@@ -42,7 +42,7 @@ router.post('/signout', logout);
 
 //* @route GET api/auth/getUserFromCookies
 //* @desc Get user from cookies
-//* @access Protected
+//* @access Public
 //* @returns {Object} User
 //* @throws {Error} If no user is found
 router.get('/getUserFromCookies', getUserFromCookies);

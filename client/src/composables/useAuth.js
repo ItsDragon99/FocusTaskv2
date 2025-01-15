@@ -8,9 +8,10 @@ import axios from "axios";
 export function useAuth() {
   const user = ref(null);
 
-  const getUser = async () => {
+  const getUserFromCookies = async () => {
     try {
-      
+      const response = await axios.get("api/auth/getUserFromCookies");
+      return response.data.user;
     } catch (error) {
       console.error('Failed to get user', error);
     }
@@ -53,6 +54,6 @@ export function useAuth() {
     }
   };
 
-  return { user, login, loginWithGoogle, logout, register };
+  return { user, login, loginWithGoogle, getUserFromCookies, logout, register };
 }
 

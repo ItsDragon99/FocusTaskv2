@@ -64,12 +64,13 @@ const router = createRouter({
       component: () => import('../views/Auth/SignUpView.vue')
     },
     {
-      path: '/my-workspace/:id',
+      path: '/my-workspace/:userId(\\d+)?',
       name: 'workspace',
       meta: {
         title: "Workspace",
         layout: TaskLayout
       },
+      sensitive: true ,
     component: () => import('../views/WokSpace/MySpaceView.vue')
     }, 
     {
@@ -79,14 +80,16 @@ const router = createRouter({
         title: "Page Not Found",
         layout: BlankLayout
       },
+      requiresAuth: true,
+
       component: () => import('../views/404View.vue'),
     }
   ]
 })
 
-// router.beforeEach((to, from, next) => {
-//   const isAuthenticated = localStorage.getItem('auth_token') ? true : false
-//   checkAuth(next, isAuthenticated)
-// });
+router.beforeEach((to, from, next) => {
+
+  checkAuth(to, from, next);
+});
 
 export default router

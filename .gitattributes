@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Detect .env files and prevent them from being pushed
+*.env export-ignore

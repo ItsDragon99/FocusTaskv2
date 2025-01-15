@@ -1,9 +1,23 @@
-export default function checkAuth(){
-    return function(to, from, next){
-        if(to.meta.requiresAuth && !localStorage.getItem('token')){
-            next('/login')
+import { useAuth } from "@/composables/useAuth";
+export default async function checkAuth(to, from, next) {
+    try{
+        var user = await useAuth().getUserFromCookies();
+    } catch (error) {
+        next({ name: 'login' });
+    }
+
+    const pages = ['login', 'signup'];
+    if (user) {
+        if (to.name !== 'workspace') {
+            next({ name: 'workspace' });
         } else {
-            next()
+            next();
+        }
+    } else {
+        if (pages.includes(to.name)) {
+            next();
+        } else {
+            next({ name: 'login' });
         }
     }
 }
