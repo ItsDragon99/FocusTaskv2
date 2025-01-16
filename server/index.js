@@ -1,7 +1,7 @@
 const express = require('express')
 const app = express()
 require('dotenv').config();
-const mongoConnection = require('./config/db')
+const mongoConnection = require('./app/config/db')
 
 
 const cors = require('cors')
@@ -16,12 +16,12 @@ const cors = require('cors')
 
 const bodyParser = require('body-parser')
 const cookies= require('cookie-parser')
-const TaskRoute = require('./routes/api/taskRoutes')
-const CommentRoute = require('./routes/api/commentRoutes')
-const UserRoute = require('./routes/api/userRoutes')
-const ProjectRoute = require('./routes/api/projectRoutes')
+const TaskRoute = require('./app/api/taskRoutes')
+const CommentRoute = require('./app/api/commentRoutes')
+const UserRoute = require('./app/api/userRoutes')
+const ProjectRoute = require('./app/api/projectRoutes')
 
-const Auth = require('./routes/api/authRoutes')
+const Auth = require('./app/api/authRoutes')
 
 const path = require('path')
 
@@ -31,7 +31,7 @@ app.use(cookies())
 app.use(cors())
 // app.use(cors(corsOptions))
 
-mongoConnection();
+mongoConnection(); 
 app.use('/api/Task', TaskRoute)
 app.use('/api/Comment', CommentRoute);
 app.use('/api/User', UserRoute);

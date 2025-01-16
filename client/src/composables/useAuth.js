@@ -6,7 +6,7 @@ import axios from "axios";
 
 
 export function useAuth() {
-  const user = ref(null);
+  const user = ref({});
 
   const getUserFromCookies = async () => {
     try {

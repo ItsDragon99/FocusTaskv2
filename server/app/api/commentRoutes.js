@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const router = Router();
-const { authenticateToken } = require('../../middleware/middleware');
-const {getAllComments, getCommentByUUID, createComment} = require('../../controllers/commentController');
+const { authenticateToken } = require('../middleware/middleware');
+const {getAllComments, getCommentByUUID, createComment} = require('../controllers/commentController');
 
 //* @route GET api/comment
 //* @desc Get all comments
