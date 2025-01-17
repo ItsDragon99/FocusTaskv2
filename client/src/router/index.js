@@ -1,15 +1,13 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/Landing/HomeView.vue'
+import { createRouter, createWebHistory, useRoute } from 'vue-router'
 import AppLayout from "../layouts/AppLayout.vue"
 import BlankLayout from '../layouts/BlankLayout.vue'
 import TaskLayout from '@/layouts/TaskLayout.vue'
 import checkAuth from '@/middleware/middleware'
 
 
-import { user } from '@/middleware/middleware'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(),
   routes: [
     {
       path: '/',
@@ -18,7 +16,7 @@ const router = createRouter({
         title: "Home",
         layout: AppLayout
       },
-      component: HomeView
+      component: () => import('../views/Landing/HomeView.vue')
     },
     {
       path: '/features',
@@ -73,7 +71,7 @@ const router = createRouter({
       component: () => import('../views/Auth/SignUpView.vue')
     },
     {
-      path: '/my-workspace/:userId(\\d+)?',
+      path: '/my-workspace/:userId([a-fA-F0-9]+)?',
       name: 'workspace',
       meta: {
         title: "Workspace",
@@ -95,7 +93,6 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to, from, next) => {
-  console.log('beforeEach', user.value);
   if (to.meta.requiresAuth) {
     await checkAuth(to, from, next);
   } else {
