@@ -5,6 +5,9 @@ import BlankLayout from '../layouts/BlankLayout.vue'
 import TaskLayout from '@/layouts/TaskLayout.vue'
 import checkAuth from '@/middleware/middleware'
 
+
+import { user } from '@/middleware/middleware'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -49,8 +52,11 @@ const router = createRouter({
       name: 'login',
       meta: {
         title: "Login",
-        layout: BlankLayout
+        layout: BlankLayout,
+        requiresAuth: true,
+
       },
+
       component: () => import('../views/Auth/LoginView.vue')
     },
     {
@@ -59,8 +65,11 @@ const router = createRouter({
       name: 'signup',
       meta: {
         title: "Sign Up",
-        layout: BlankLayout
+        layout: BlankLayout,
+        requiresAuth: true,
+
       },
+
       component: () => import('../views/Auth/SignUpView.vue')
     },
     {
@@ -68,11 +77,11 @@ const router = createRouter({
       name: 'workspace',
       meta: {
         title: "Workspace",
+        requiresAuth: true,
         layout: TaskLayout
       },
-      sensitive: true ,
-    component: () => import('../views/WokSpace/MySpaceView.vue')
-    }, 
+      component: () => import('@/views/WorkSpace/Home.vue')
+    },
     {
       path: '/:pathMatch(.*)*',
       name: '404',
@@ -80,16 +89,19 @@ const router = createRouter({
         title: "Page Not Found",
         layout: BlankLayout
       },
-      requiresAuth: true,
-
       component: () => import('../views/404View.vue'),
     }
   ]
 })
 
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
+  console.log('beforeEach', user.value);
+  if (to.meta.requiresAuth) {
+    await checkAuth(to, from, next);
+  } else {
+    next();
+  }
+});
 
-  checkAuth(to, from, next);
-[]});
 
 export default router

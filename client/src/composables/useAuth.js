@@ -1,12 +1,7 @@
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
-
-
+import { ref,  } from 'vue';
 import axios from "axios";
 
-
 export function useAuth() {
-  const user = ref({});
 
   const getUserFromCookies = async () => {
     try {
@@ -21,13 +16,13 @@ export function useAuth() {
     try {
       const response = await axios.post("api/auth/", user);
       return response.status;
-    } catch (error) {   
+    } catch (error) {
       console.error('Login failed', error);
     }
   };
   const loginWithGoogle = async (req, res) => {
     try {
-      console.log('Logging in with Google');     
+      console.log('Logging in with Google');
       // const response = await axios.get("api/auth/");
       window.location.href = 'http://localhost:3000/api/auth';
 
@@ -42,18 +37,19 @@ export function useAuth() {
       return reponse.status;
     } catch (error) {
       console.error('Logout failed', error);
-    }  
+    }
   };
+
 
   const register = async (user) => {
     try {
-        const response =await axios.post("api/auth/register", user);
-        return response.status;
+      const response = await axios.post("api/auth/register", user);
+      return response.status;
     } catch (error) {
       console.error('Registration failed', error);
     }
   };
 
-  return { user, login, loginWithGoogle, getUserFromCookies, logout, register };
+  return { login, loginWithGoogle, getUserFromCookies, logout, register };
 }
 

@@ -1,11 +1,22 @@
 import { useAuth } from "@/composables/useAuth";
-export default async function checkAuth(to, from, next) {
+import { ref } from "vue";
 
+export const user = ref(null);
+export default async function checkAuth(to, from, next) {
     try {
-        var user = await useAuth().getUserFromCookies();
+        if(!user.value) {
+            user.value = await useAuth().getUserFromCookies();
+        }
     } catch (error) {
-        next({ name: 'login' });
+        console.error('Error fetching user:', error);
+        next({ path: '/login' });
     }
-    console.log(user);    
-    next();
+
+    if (user.value && (to.path === '/login' || to.path === '/signup')) {
+        next({ name: 'workspace', params: { userId: user.value.id } });
+    } else if (!user && to.meta.requiresAuth) {
+        next({ path: '/login' });
+    } else {
+        next();
+    }
 }
