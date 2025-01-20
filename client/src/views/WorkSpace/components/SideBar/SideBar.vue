@@ -1,5 +1,6 @@
 <template>
-  <div class="flex md:h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e bg-white dark:bg-black">
+  <div
+    class="flex md:h-screen md:min-h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e bg-white dark:bg-black">
     <div class="px-4 py-6">
 
       <div class="flex items-center justify-between">
@@ -42,17 +43,18 @@
       </ul>
     </div>
 
-    <UserProfile v-if="isSidebarOpen" name="Eric Frusciante" email="eric@frusciante.com"
-      avatar="https://images.unsplash.com/photo-1600486913747-55e5470d6f40?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80" />
+    <UserProfile v-if="isSidebarOpen" :user="user"/> 
   </div>
+
+
 </template>
 
 <script>
 import Logo from "@/components/Logo/Logo.vue";
-import SidebarItem from "@/components/WorkSpace/SideBar/SideBarItem.vue";
-import SidebarDropdown from "@/components/WorkSpace/SideBar/SidebarDropDown.vue";
-import UserProfile from "@/components/WorkSpace/User/UserProfile.vue";
-
+import SidebarItem from "./SideBarItem.vue";
+import SidebarDropdown from "./SidebarDropDown.vue";
+import UserProfile from "../User/UserProfile.vue";
+import { useAuth } from "@/composables/useAuth";
 export default {
   components: {
     Logo,
@@ -66,6 +68,13 @@ export default {
       isDesktop: window.innerWidth >= 768,
     };
   },
+  setup() {
+    const { user, getUserFromCookies } = useAuth();
+    if (!user.value) {
+      getUserFromCookies();
+    }
+    return { user };
+  },
   methods: {
     toggleSidebar() {
       this.isSidebarOpen = !this.isSidebarOpen;
@@ -78,6 +87,9 @@ export default {
         this.isSidebarOpen = false;
       }
     },
+    printUser() {
+      console.log(this.user);
+    }
   },
   mounted() {
     this.handleResize();

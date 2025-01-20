@@ -1,16 +1,20 @@
-import { ref,  } from 'vue';
+import { ref } from 'vue';
 import axios from "axios";
 
+
 export function useAuth() {
+  const user = ref(null);
 
   const getUserFromCookies = async () => {
     try {
-      const response = await axios.get("api/auth/getUserFromCookies");
-      return response.data.user;
+      const response = await axios.get("/api/auth/getUserFromCookies");
+      user.value = response.data.user;
     } catch (error) {
-      console.error('Failed to get user', error);
+      console.error('Error en getUserFromCookies', error);
+      throw error;
     }
-  }
+  };
+
   const login = async (user) => {
     console.log('Logging in', user);
     try {
@@ -39,8 +43,6 @@ export function useAuth() {
       console.error('Logout failed', error);
     }
   };
-
-
   const register = async (user) => {
     try {
       const response = await axios.post("api/auth/register", user);
@@ -50,6 +52,6 @@ export function useAuth() {
     }
   };
 
-  return { login, loginWithGoogle, getUserFromCookies, logout, register };
+  return { user, login, loginWithGoogle, getUserFromCookies, logout, register };
 }
 

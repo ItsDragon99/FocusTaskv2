@@ -1,6 +1,6 @@
 <template>
 
-    <main>
+    <main >
         <Sidebar>
             <slot></slot>
         </Sidebar>
@@ -8,7 +8,7 @@
 </template>
 
 <script>
-import Sidebar from "@/components/WorkSpace/SideBar/SideBar.vue";
+import Sidebar from "@/views/WorkSpace/components/SideBar/SideBar.vue"
 export default {
     components: {
         Sidebar

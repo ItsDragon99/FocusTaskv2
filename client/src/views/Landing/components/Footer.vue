@@ -80,7 +80,7 @@
 </template>
 
 <script>
-import Logo from '../Logo/Logo.vue';
+import Logo from '@/components/Logo/Logo.vue';
 export default {
   components: {
     Logo
