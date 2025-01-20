@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex md:h-screen md:min-h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e bg-white dark:bg-black">
+    class="flex md:h-screen md:min-h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e dark:border-gray-700 bg-white dark:bg-black">
     <div class="px-4 py-6">
 
       <div class="flex items-center justify-between">
@@ -24,7 +24,7 @@
         'mt-6 space-y-1',
         isSidebarOpen || isDesktop ? 'block' : 'hidden'
       ]">
-        <SidebarItem to="/" text="Inicio" />
+        <SidebarItem :to="`/my-workspace/${$route.params.userId}`" text="Inicio" />
 
         <SidebarDropdown title="Proyectos">
         </SidebarDropdown>
@@ -42,8 +42,7 @@
         </SidebarDropdown>
       </ul>
     </div>
-
-    <UserProfile v-if="isSidebarOpen" :user="user"/> 
+    <UserProfile v-if="isSidebarOpen" :user="user" />
   </div>
 
 
@@ -54,7 +53,7 @@ import Logo from "@/components/Logo/Logo.vue";
 import SidebarItem from "./SideBarItem.vue";
 import SidebarDropdown from "./SidebarDropDown.vue";
 import UserProfile from "../User/UserProfile.vue";
-import { useAuth } from "@/composables/useAuth";
+import { userData } from "@/composables/user";
 export default {
   components: {
     Logo,
@@ -69,10 +68,8 @@ export default {
     };
   },
   setup() {
-    const { user, getUserFromCookies } = useAuth();
-    if (!user.value) {
-      getUserFromCookies();
-    }
+    const { user } = userData();
+    // console.log(user);
     return { user };
   },
   methods: {
@@ -87,9 +84,7 @@ export default {
         this.isSidebarOpen = false;
       }
     },
-    printUser() {
-      console.log(this.user);
-    }
+
   },
   mounted() {
     this.handleResize();

@@ -65,21 +65,33 @@ const router = createRouter({
         title: "Sign Up",
         layout: BlankLayout,
         requiresAuth: true,
-
       },
 
-      component: () => import('../views/Auth/SignUpView.vue')
+      component: () => import('@/views/Auth/SignUpView.vue')
     },
     {
       path: '/my-workspace/:userId([a-fA-F0-9]+)?',
-      name: 'workspace',
-      meta: {
-        title: "Workspace",
-        requiresAuth: true,
-        layout: TaskLayout
-      },
-      component: () => import('@/views/WorkSpace/Home.vue')
-    },
+      component: TaskLayout, 
+      meta: { requiresAuth: true },
+      children: [
+        {
+          path: '', 
+          name: 'workspace-home',
+          component: () => import('@/views/WorkSpace/Home.vue'),
+          props: true,
+        },
+        {
+          path: 'account',
+          name: 'my-account',
+          component: () => import('@/views/WorkSpace/Account/MyAccount.vue'),
+          meta: {
+            title: "My Account",
+            requiresAuth: true,
+          },
+          props: true,
+        },
+      ],
+    },  
     {
       path: '/:pathMatch(.*)*',
       name: '404',
