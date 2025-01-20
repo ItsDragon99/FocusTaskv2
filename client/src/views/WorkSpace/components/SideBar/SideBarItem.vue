@@ -1,17 +1,21 @@
 <template>
     <li>
-        <a :href="to"
-            class="block w-full rounded-lg px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 hover:text-gray-800 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100">
+        <router-link :to="to"
+            :class="['block w-full rounded-lg px-4 py-2 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-800',
+                isActive ? 'text-gray-900 bg-gray-300 dark:text-gray-100 dark:bg-gray-700' : 'text-gray-700 hover:text-gray-800 dark:text-gray-300 dark:hover:text-gray-100']">
             {{ text }}
-        </a>
+        </router-link>
     </li>
 </template>
 
 <script>
+import { useRouter } from 'vue-router';
+import { ref, watch } from 'vue';
+
 export default {
     props: {
         to: {
-            type: String,
+            type: [String, Object],
             default: '#',
         },
         text: {
@@ -23,5 +27,18 @@ export default {
             default: false,
         },
     },
+    setup(props) {
+        const router = useRouter();
+        const isActive = ref(false);
+
+        watch(router.currentRoute, (newRoute) => {
+            isActive.value = newRoute.name === props.to.name;
+        });
+
+        return {
+            isActive,
+        };
+    },
 };
+
 </script>

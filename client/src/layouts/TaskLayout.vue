@@ -1,5 +1,5 @@
 <template>
-    <main class="flex">
+    <main class="flex md:flex-row flex-col">
         <Sidebar />
         <router-view />
     </main>

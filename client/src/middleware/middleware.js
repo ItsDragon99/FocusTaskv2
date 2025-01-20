@@ -10,7 +10,6 @@ export default async function checkAuth(to, from, next) {
         console.error('Error fetching user:', error);
         next({ path: '/login' });
     }
-
     if (user.value && (to.path === '/login' || to.path === '/signup')) {
         next({ name: 'workspace-home', params: { userId: user.value.id } });
     } else if (!user.value && to.meta.requiresAuth) {

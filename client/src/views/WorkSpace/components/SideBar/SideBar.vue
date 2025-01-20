@@ -1,10 +1,9 @@
 <template>
   <div
-    class="flex md:h-screen md:min-h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e dark:border-gray-700 bg-white dark:bg-black">
+    class="flex md:h-screen md:min-h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e dark:border-gray-900 bg-white dark:bg-black">
     <div class="px-4 py-6">
-
       <div class="flex items-center justify-between">
-        <router-link to="/" class="block">
+        <router-link :to="`/my-workspace/${$route.params.userId}`" class="block">
           <Logo />
         </router-link>
 
@@ -24,7 +23,7 @@
         'mt-6 space-y-1',
         isSidebarOpen || isDesktop ? 'block' : 'hidden'
       ]">
-        <SidebarItem :to="`/my-workspace/${$route.params.userId}`" text="Inicio" />
+        <SidebarItem :to="{ name: 'workspace-home', params: { userId: user.id } }" text="Inicio" />
 
         <SidebarDropdown title="Proyectos">
         </SidebarDropdown>
@@ -36,9 +35,9 @@
         </SidebarDropdown>
 
         <SidebarDropdown title="Cuenta">
-          <SidebarItem text="Mi cuenta" />
+          <SidebarItem :to="{ name: 'workspace-account', params: { userId: user.id } }" text="Mi cuenta" />
           <SidebarItem text="Suscripción" />
-          <SidebarItem text="Cerrar sesión" isButton />
+          <SidebarItem :to="{ name: 'workspace-logout', params: { userId: user.id } }" text="Cerrar sesión" />
         </SidebarDropdown>
       </ul>
     </div>
