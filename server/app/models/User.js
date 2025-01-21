@@ -25,8 +25,8 @@ const UserSchema = new Schema({
 
 
 UserSchema.methods.generateToken = function(){
-    const token = jwt.sign({ id: this._id, email: this.email }, AUTH_SECRET, {
-        expiresIn: '72h', 
+    const token = jwt.sign({ id: this._id, email: this.email, name:this.name }, AUTH_SECRET, {
+        expiresIn: '7d', 
     });
     return token;
 }

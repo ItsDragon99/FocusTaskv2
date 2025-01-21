@@ -62,6 +62,7 @@
 <script>
 import Logo from '@/components/Logo/Logo.vue';
 import { useAuth } from '@/composables/useAuth';
+import { userData } from '@/composables/user';
 export default {
     components: {
         Logo
@@ -79,7 +80,11 @@ export default {
                     email: this.email,
                     password: this.password
                 }
-                await useAuth().login(user);
+                
+                const response = await useAuth().login(user);
+                if (response === 200) {
+                    this.$router.push({ name: 'home' });
+                }
             } catch (err) {
                 console.log(err);
             }
