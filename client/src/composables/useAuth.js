@@ -2,11 +2,12 @@ import axios from "axios";
 import { userData } from "@/composables/user";
 
 export function useAuth() {
+  const { user } = userData();
   const getUserFromCookies = async () => {
     try {
-      const { user } = userData();
       const response = await axios.get("/api/auth/getUserFromCookies");
       user.value = response.data.user;
+      return user.value;
     } catch (error) {
       console.error('Error en getUserFromCookies', error);
       throw error;
@@ -34,8 +35,12 @@ export function useAuth() {
     }
   };
   const logout = () => {
+    const { user } = userData();
     try {
-      const reponse = axios.post("api/auth/signout");
+      const reponse = axios.post("/api/auth/signout");
+      if (reponse.status === 200) {
+        user.value = null;
+      }
       return reponse.status;
     } catch (error) {
       console.error('Logout failed', error);

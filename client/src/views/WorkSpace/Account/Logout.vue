@@ -14,6 +14,7 @@
 </template>
 
 <script>
+import { useAuth } from '@/composables/useAuth';
 export default {
     data() {
         return {
@@ -35,8 +36,11 @@ export default {
         }
     },
     methods: {
-        logout() {
-            console.log('Cerrando sesión...');
+        async logout() {
+            const response = await useAuth().logout();
+            if (response === 200) {
+                $this.router.push({ name: 'login' });
+            }
         },
         deleteAccount() {
             console.log('Borrando cuenta...');
