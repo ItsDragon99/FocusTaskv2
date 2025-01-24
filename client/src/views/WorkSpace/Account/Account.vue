@@ -25,7 +25,7 @@
             </div>
 
             <div v-if="!editMode" class="text-2xl text-center font-semibold">
-                {{ nickname }} 
+                {{ nickname }}
             </div>
             <input v-if="editMode" v-model="user.nickname"
                 class=" w-full  text-center font-semibold bg-transparent border-none" :placeholder="nickname" />
@@ -75,7 +75,7 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { userData } from '@/composables/user';
+import { userData } from '@/composables/useAuth';
 
 const editMode = ref(false);
 const { user } = userData();

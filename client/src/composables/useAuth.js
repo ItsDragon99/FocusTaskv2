@@ -1,8 +1,14 @@
 import axios from "axios";
-import { userData } from "@/composables/user";
+import { ref } from "vue";
+
+const user = ref(null);
+
+export function userData() {
+  return { user };
+}
 
 export function useAuth() {
-  const { user } = userData();
+
   const getUserFromCookies = async () => {
     try {
       const response = await axios.get("/api/auth/getUserFromCookies");

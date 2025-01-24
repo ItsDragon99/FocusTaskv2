@@ -62,7 +62,6 @@
 <script>
 import Logo from '@/components/Logo/Logo.vue';
 import { useAuth } from '@/composables/useAuth';
-import { userData } from '@/composables/user';
 export default {
     components: {
         Logo

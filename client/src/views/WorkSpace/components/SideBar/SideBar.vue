@@ -52,7 +52,7 @@ import Logo from "@/components/Logo/Logo.vue";
 import SidebarItem from "./SideBarItem.vue";
 import SidebarDropdown from "./SidebarDropDown.vue";
 import UserProfile from "../User/UserProfile.vue";
-import { userData } from "@/composables/user";
+import { userData } from "@/composables/useAuth"
 export default {
   components: {
     Logo,
