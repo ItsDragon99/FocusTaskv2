@@ -98,7 +98,8 @@ exports.logout = async (req, res) => {
     try {
         res.clearCookie('auth_token');
         // res.send('cookies cleares, you are unauthenticated');   
-        res.status(200).json({ message: 'cookies clear, you are now unauthenticated'});    
+        res.status(200).json({ message: 'cookies clear, you are now unauthenticated'}); 
+        
     } catch (error) {
         res.status(500).json({message: error.message});
     }

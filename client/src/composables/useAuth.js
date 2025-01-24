@@ -34,10 +34,11 @@ export function useAuth() {
       console.error('Login with Google failed', error);
     }
   };
-  const logout = () => {
+
+  const logout = async () => {
     const { user } = userData();
     try {
-      const reponse = axios.post("/api/auth/signout");
+      const reponse = await axios.post("/api/auth/signout");
       if (reponse.status === 200) {
         user.value = null;
       }
