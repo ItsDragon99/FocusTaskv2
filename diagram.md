@@ -1,52 +1,60 @@
 ```mermaid
-graph TD
-    subgraph "Vue.js Client"
-        vueAuth["useAuth Composable"]
-        loginFn["login()"]
-        googleLoginFn["loginWithGoogle()"]
-        logoutFn["logout()"]
-        registerFn["register()"]
-        viteProxy["Vite Proxy /api"]
+graph TB
+    %% Subgráficos
+    subgraph Frontend
+        Client[Client Vue.js]
+        Router[Vue Router]
+        Auth[Auth Composable]
+        Views[Views]
+        FrontMiddleware[Frontend Middleware]
+        Components[Components]
+        Layouts[Layouts]
+        Composables[Composables]
     end
 
-    subgraph "Express Server"
-        authRoutes["Auth Routes"]
-        authController["Auth Controller"]
-        middleware["Auth Middleware"]
-        userModel["User Model"]
-        
-        subgraph "Cookie Management"
-            setCookie["Set auth_token Cookie"]
-            clearCookie["Clear auth_token Cookie"]
-            verifyCookie["Verify Cookie Token"]
-        end
+    subgraph Backend
+        Server[Express Server]
+        Routes[API Routes]
+        Controllers[Controllers]
+        BackMiddleware[Backend Middleware]
+        AuthService[Auth Service]
     end
 
-    %% Client-side flow
-    loginFn -->|POST| viteProxy
-    googleLoginFn -->|GET| viteProxy
-    logoutFn -->|POST| viteProxy
-    registerFn -->|POST| viteProxy
-    
-    %% Proxy handling
-    viteProxy -->|Forward Request| authRoutes
+    subgraph Database
+        MongoDB[(MongoDB)]
+        Models[Mongoose Models]
+    end
 
-    %% Server Routes
-    authRoutes -->|/api/auth/| authController
-    authRoutes -->|/api/auth/google| authController
-    authRoutes -->|/api/auth/signout| authController
-    authRoutes -->|/api/auth/register| authController
+    %% Conexiones del Frontend
+    Client --> Router
+    Router --> Views
+    Router --> FrontMiddleware
+    Views --> Components
+    Views --> Layouts
+    Client --> Composables
+    Composables --> Auth
+    Auth --> Server
 
-    %% Auth Controller Flow
-    authController -->|Generate Token| userModel
-    authController -->|Set Cookie| setCookie
-    authController -->|Clear Cookie| clearCookie
+    %% Conexiones del Backend
+    Server --> Routes
+    Routes --> Controllers
+    Routes --> BackMiddleware
+    Controllers --> Models
+    Server --> AuthService
+    BackMiddleware --> AuthService
 
-    %% Middleware
-    middleware -->|Verify Token| verifyCookie
-    verifyCookie -->|Read| userModel
+    %% Conexiones de la Base de Datos
+    Models --> MongoDB
+    Controllers --> MongoDB
 
-    %% Cookie flow back to client
-    setCookie -->|HTTP Only Secure Cookie| vueAuth
-    clearCookie -->|Remove Cookie| vueAuth
+    %% Flujo de Autenticación
+    Auth --> AuthService
+    AuthService --> BackMiddleware
+    BackMiddleware --> Routes
+
+    %% Flujo de Datos
+    Views --> Auth
+    Views --> Server
+    Server --> MongoDB
+
 ```

@@ -55,7 +55,7 @@ const router = createRouter({
 
       },
 
-      component: () => import('../views/Auth/LoginView.vue')
+      component: () => import('../views/Authentication/LoginView.vue')
     },
     {
 
@@ -67,7 +67,7 @@ const router = createRouter({
         requiresAuth: true,
       },
 
-      component: () => import('@/views/Auth/SignUpView.vue')
+      component: () => import('@/views/Authentication/SignUpView.vue')
     },
     {
       path: '/my-workspace/:userId([a-fA-F0-9]+)?',

@@ -1,28 +1,28 @@
 const User = require('../models/User');
 
 
-const {getUserFromCookies} = require('../middleware/middleware');
+const { getUserFromCookies } = require('../middleware/middleware');
 
 
-const { 
+const {
     AUTH_SECRET,
     APP_FRONTEND_URL,
-    GOOGLE_OAUTH_URL, GOOGLE_CLIENT_ID, 
+    GOOGLE_OAUTH_URL, GOOGLE_CLIENT_ID,
     GOOGLE_ACCESS_TOKEN_URL, GOOGLE_CLIENT_SECRET,
-     GOOGLE_TOKEN_INFO_URL
-    } 
-     = require('../config/config'); 
+    GOOGLE_TOKEN_INFO_URL
+}
+    = require('../config/config');
 
 
 
 const GOOGLE_CALLBACK_URL = "http://localhost:3000/api/auth/google/callback"
 const GOOGLE_OAUTH_SCOPES = [
-"https%3A//www.googleapis.com/auth/userinfo.email",
-"https%3A//www.googleapis.com/auth/userinfo.profile",
+    "https%3A//www.googleapis.com/auth/userinfo.email",
+    "https%3A//www.googleapis.com/auth/userinfo.profile",
 ];
 
 
-exports.login =  async (req, res) => {
+exports.login = async (req, res) => {
     try {
         const email = req.body.email;
         const password = req.body.password;
@@ -42,15 +42,15 @@ exports.login =  async (req, res) => {
 };
 
 exports.loginWithGoogle = async (req, res) => {
-   try {
-    const state = "some_state";
-    const scopes = GOOGLE_OAUTH_SCOPES.join(" ");
-    const GOOGLE_OAUTH_CONSENT_SCREEN_URL = `${GOOGLE_OAUTH_URL}?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${GOOGLE_CALLBACK_URL}&access_type=offline&response_type=code&state=${state}&scope=${scopes}`;
-    
-    res.redirect(GOOGLE_OAUTH_CONSENT_SCREEN_URL);
-   } catch (error) {
-        res.status(500).json({message: error.message});
-   }
+    try {
+        const state = "some_state";
+        const scopes = GOOGLE_OAUTH_SCOPES.join(" ");
+        const GOOGLE_OAUTH_CONSENT_SCREEN_URL = `${GOOGLE_OAUTH_URL}?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${GOOGLE_CALLBACK_URL}&access_type=offline&response_type=code&state=${state}&scope=${scopes}`;
+
+        res.redirect(GOOGLE_OAUTH_CONSENT_SCREEN_URL);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
 };
 
 
@@ -75,20 +75,20 @@ exports.callbackGoogle = async (req, res) => {
         },
         body: new URLSearchParams(data),
     });
-    const access_token_data  = await response.json();
+    const access_token_data = await response.json();
 
-    const {id_token} = access_token_data;
+    const { id_token } = access_token_data;
     console.log("This is the token: ", id_token);
 
     const token_info_response = await fetch(`${GOOGLE_TOKEN_INFO_URL}?id_token=${id_token}`);
 
-    const {email, name} = await token_info_response.json();
-    let user = await User.findOne({email}).select('-password');
-    if(!user){
-        user = await User.create({email, name});    
+    const { email, name } = await token_info_response.json();
+    let user = await User.findOne({ email }).select('-password');
+    if (!user) {
+        user = await User.create({ email, name });
     }
     const token = user.generateToken(user);
-    
+
     saveCookies(res, token);
     res.redirect(APP_FRONTEND_URL);
     // res.status(200).json({ message: 'Authenticated successfully', token });        
@@ -98,10 +98,10 @@ exports.logout = async (req, res) => {
     try {
         res.clearCookie('auth_token');
         // res.send('cookies cleares, you are unauthenticated');   
-        res.status(200).json({ message: 'cookies clear, you are now unauthenticated'}); 
-        
+        res.status(200).json({ message: 'cookies clear, you are now unauthenticated' });
+
     } catch (error) {
-        res.status(500).json({message: error.message});
+        res.status(500).json({ message: error.message });
     }
 }
 
@@ -110,17 +110,18 @@ exports.register = async (req, res) => {
     try {
         newUser = await newUser.save();
         if (!newUser) throw new Error('Error, user not saved');
-        res.status(200).json({"The user was register: ":newUser});
+        res.status(200).json({ "The user was register: ": newUser });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-}; 
+};
 
 
 exports.getUserFromCookies = async (req, res) => {
     try {
-        const user = getUserFromCookies(req, res);
-        res.status(200).json({user});
+        var user = getUserFromCookies(req, res);
+        res.status(200).json({ user });
+
     }
     catch (error) {
         res.status(500).json({ message: error.message });
@@ -129,9 +130,9 @@ exports.getUserFromCookies = async (req, res) => {
 const saveCookies = async (res, token) => {
     res.cookie('auth_token', token, {
         httpOnly: true,
-        secure: true,  
+        secure: true,
         sameSite: 'strict',
-        maxAge: 60 * 60 * 72000, 
+        maxAge: 60 * 60 * 72000,
     });
 
 }

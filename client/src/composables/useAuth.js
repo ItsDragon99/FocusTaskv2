@@ -1,10 +1,14 @@
 import axios from "axios";
-import { ref } from "vue";
+import { reactive, ref } from "vue";
 
-const user = ref(null);
+var user = reactive(null);
 
 export function userData() {
-  return { user };
+  const updateUser = (newUser) => {
+    Object.assign(user, newUser);
+    console.log("Nuevo usuario actualizado = ", user);
+  };
+  return { user, updateUser };
 }
 
 export function useAuth() {
@@ -12,8 +16,8 @@ export function useAuth() {
   const getUserFromCookies = async () => {
     try {
       const response = await axios.get("/api/auth/getUserFromCookies");
-      user.value = response.data.user;
-      return user.value;
+      user = response.data.user;
+      return user;
     } catch (error) {
       console.error('Error en getUserFromCookies', error);
       throw error;

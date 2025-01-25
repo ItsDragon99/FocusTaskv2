@@ -4,29 +4,57 @@ const jwt = require('jsonwebtoken');
 const { AUTH_SECRET } = require('../config/config');
 
 const UserSchema = new Schema({
-    name:{
-        type:String,
+    name: {
+        type: String,
         required: true
     },
-    email:{
-        type:String,
+    email: {
+        type: String,
         required: true,
-        unique:true
+        unique: true
     },
-    password:{
-        type:String,
-        required:false
+    password: {
+        type: String,
+        required: false
     },
-    user_id:{
+    biography: { 
+        type: String,
+        required: false
+    },
+    background: {
+        type: String,
+        required: false
+    },
+    nickname: {
+        type: String,
+        required: false
+    },
+    photo:{
+        type: String,
+        required: false
+    },
+    user_id: {
         type: Types.ObjectId,
     }
 });
 
 
 
-UserSchema.methods.generateToken = function(){
-    const token = jwt.sign({ id: this._id, email: this.email, name:this.name }, AUTH_SECRET, {
-        expiresIn: '7d', 
+UserSchema.methods.generateToken = function () {
+    const { _doc: { password, _id, ...userWithoutPassword } } = this;
+    const userWithId = { ...userWithoutPassword, id: _id };
+    const userFinal = {
+        name: userWithId.name || '',
+        email: userWithId.email || '',
+        biography: userWithId.biography || '',
+        background: userWithId.background || '',
+        nickname: userWithId.nickname || '',
+        photo: userWithId.photo || '',
+        id: userWithId.id || ''
+    };
+
+    const token = jwt.sign(userFinal, AUTH_SECRET, {
+        expiresIn: '7d',
     });
     return token;
 }

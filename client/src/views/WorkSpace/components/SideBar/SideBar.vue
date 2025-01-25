@@ -68,7 +68,7 @@ export default {
   },
   setup() {
     const { user } = userData();
-    console.log(user.value);
+    console.log(user);
     return { user };
   },
   methods: {

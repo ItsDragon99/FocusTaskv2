@@ -1,7 +1,7 @@
 const {Router} = require('express');
 const router = Router();
 
-const {login, loginWithGoogle, callbackGoogle,  logout, register, getUserFromCookies} = require('..//auth/auth');
+const {login, loginWithGoogle, callbackGoogle,  logout, register, getUserFromCookies} = require('../auth/auth');
 
 //* @route POST api/auth/
 //* @desc Authenticate user
