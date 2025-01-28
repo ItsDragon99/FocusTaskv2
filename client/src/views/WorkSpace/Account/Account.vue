@@ -88,6 +88,7 @@
 <script>
 import { ref, watch } from 'vue';
 import { userStore } from "@/stores/userStore";
+import { encodeFileAsBase64URL } from '@/helpers/imageBase64';
 export default {
     setup() {
         const store = userStore();
@@ -101,9 +102,10 @@ export default {
             console.log('Guardando cambios...');
             store.updateUser(user);
             editMode.value = false;
+
         };
 
-        const onFileChange = (event) => {
+        const onFileChange = async (event) => {
             const file = event.target.files[0];
             if (file) {
                 const reader = new FileReader();
@@ -112,6 +114,8 @@ export default {
                 };
                 reader.readAsDataURL(file);
             }
+            const newFile = await encodeFileAsBase64URL(file);
+            user.photo = newFile;
         };
 
         return {

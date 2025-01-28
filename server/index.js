@@ -25,11 +25,15 @@ const Auth = require('./app/api/authRoutes')
 
 const path = require('path')
 
-app.use(bodyParser.json())
-app.use(bodyParser.urlencoded({ extended: true }))
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
+
 app.use(cookies())
 app.use(cors())
 // app.use(cors(corsOptions))
+//* Para acceder a los arhcivos publico
+app.use('/public', express.static(path.join(__dirname, 'public')));
+
 
 mongoConnection(); 
 app.use('/api/Task', TaskRoute)

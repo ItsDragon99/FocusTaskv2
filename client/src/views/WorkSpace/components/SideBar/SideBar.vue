@@ -26,6 +26,7 @@
         <SidebarItem :to="{ name: 'workspace-home', params: { userId: user.id } }" text="Inicio" />
 
         <SidebarDropdown title="Proyectos">
+          
         </SidebarDropdown>
 
         <SidebarDropdown title="Herramientas">
