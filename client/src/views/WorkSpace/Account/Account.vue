@@ -1,10 +1,8 @@
 <template>
     <div class="w-full grid overflow-y-scroll h-screen space-y-6 bg-slate-900">
-    
-        <div
-  :class="['z-10 w-full h-[10rem] flex items-end justify-center', 'dark:bg-black bg-white']"
-  :style="{ backgroundColor: user.background || '' }"
->
+
+        <div :class="['z-10 w-full h-[10rem] flex items-end justify-center', 'dark:bg-black bg-white']"
+            :style="{ backgroundColor: user.background || '' }">
             <div
                 class="w-44 h-44 -mb-20 border dark:border-gray-700 flex items-center justify-center rounded-full bg-white shadow-lg">
                 <img v-if="user.photo" :src="user.photo" alt="user" class="w-full h-full rounded-full object-cover" />
@@ -72,13 +70,15 @@
                             class="border p-2 w-full bg-gray-800 rounded-lg h-10" />
                     </div>
 
-                    <div class="md:col-span-2 flex justify-end">
+                    <div v-if="editMode" class="md:col-span-2 flex justify-end">
                         <button type="submit"
                             class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition"
                             :disabled="!editMode">
                             Guardar Cambios
                         </button>
                     </div>
+
+
                 </div>
             </form>
         </div>
@@ -91,7 +91,7 @@ import { userStore } from "@/stores/userStore";
 export default {
     setup() {
         const store = userStore();
-        const user =store.getUser;
+        const user = store.getUser;
         const editMode = ref(false);
 
         const toggleEditMode = () => {
