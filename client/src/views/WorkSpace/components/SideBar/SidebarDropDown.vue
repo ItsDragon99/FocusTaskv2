@@ -1,9 +1,13 @@
 <template>
     <li>
+
         <details class="group [&_summary::-webkit-details-marker]:hidden">
             <summary
-                class="flex cursor-pointer items-center justify-between rounded-lg px-4 py-2 text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100">
-                <span class="text-sm font-medium">{{ title }}</span>
+                class="flex  cursor-pointer items-center justify-between rounded-lg px-4 py-2 text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100">
+                <p class="flex items-center space-x-2">
+                    <slot name="icon" />
+                    <span class="text-sm font-medium">{{ title }}</span>
+                </p>
                 <span class="shrink-0 transition duration-300 group-open:-rotate-180">
                     <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd"
@@ -13,7 +17,7 @@
                 </span>
             </summary>
             <ul class="mt-2 space-y-1 px-4">
-                <slot />
+                <slot name="item-list" />
             </ul>
         </details>
     </li>

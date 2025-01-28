@@ -1,9 +1,14 @@
 <template>
     <li>
         <router-link :to="to"
-            :class="['block w-full rounded-lg px-4 py-2 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-800',
+            :class="[' w-full flex items-center space-x-2 rounded-lg px-4 py-2 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-800',
                 isActive ? 'text-gray-900 bg-gray-300 dark:text-gray-100 dark:bg-gray-700' : 'text-gray-700 hover:text-gray-800 dark:text-gray-300 dark:hover:text-gray-100']">
-            {{ text }}
+            <p>
+                <slot></slot>
+            </p>
+            <p>
+                {{ text }}
+            </p>
         </router-link>
     </li>
 </template>

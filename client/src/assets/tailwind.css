@@ -1,3 +1,28 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.custom-map-style {
+    border: 2px solid #333;
+    border-radius: 8px;
+  }
+  
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollable-element {
+    scrollbar-width: none;
+  }
+  
+  .scrollable-container {
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .scrollable-container::-webkit-scrollbar {
+    display: none;
+  }
+  
+  
