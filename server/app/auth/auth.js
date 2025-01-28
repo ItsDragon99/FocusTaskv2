@@ -119,14 +119,18 @@ exports.register = async (req, res) => {
 
 exports.getUserFromCookies = async (req, res) => {
     try {
-        var user = getUserFromCookies(req, res);
+        var INFO_USER_COOKIES = getUserFromCookies(req, res);
+        var user = await User.findById(INFO_USER_COOKIES.id);
+        user = user.toObject();
+        user.id = user._id;
+        delete user._id;
         res.status(200).json({ user });
-
     }
     catch (error) {
         res.status(500).json({ message: error.message });
     }
 }
+
 const saveCookies = async (res, token) => {
     res.cookie('auth_token', token, {
         httpOnly: true,

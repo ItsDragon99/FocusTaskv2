@@ -59,7 +59,8 @@
 </template>
 <script>
 import Logo from '@/components/Logo/Logo.vue';
-import { useAuth } from '@/composables/useAuth';
+import { userStore } from "@/stores/userStore";
+
 export default {
     name: "App",
     components: {
@@ -74,20 +75,21 @@ export default {
     },
     methods: {
         async addNewUser() {
+            const store = userStore();
             const user = {
                 name: this.name,
                 email: this.email,
                 password: this.password
             };
             // e.preventDefault();
-            const status = await useAuth().register(user);
+            const status = await store.register(user);
             if (status === 200) {
                 this.$router.push("/login");
             }
         },
         async loginWithGoogle() {
             try {
-                await useAuth().loginWithGoogle();
+                await store.loginWithGoogle();
             } catch (err) {
                 console.log(err);
             }

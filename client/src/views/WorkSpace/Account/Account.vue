@@ -1,7 +1,10 @@
 <template>
     <div class="w-full grid overflow-y-scroll h-screen space-y-6 bg-slate-900">
-        <div :class="['z-10 w-full h-[10rem] flex items-end justify-center',
-            (user && user.background) ? `bg-${user.background}` : 'dark:bg-black bg-white']">
+    
+        <div
+  :class="['z-10 w-full h-[10rem] flex items-end justify-center', 'dark:bg-black bg-white']"
+  :style="{ backgroundColor: user.background || '' }"
+>
             <div
                 class="w-44 h-44 -mb-20 border dark:border-gray-700 flex items-center justify-center rounded-full bg-white shadow-lg">
                 <img v-if="user.photo" :src="user.photo" alt="user" class="w-full h-full rounded-full object-cover" />
@@ -35,6 +38,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
                     <div>
                         <label for="name" class="block text-sm mb-2">Nombre:</label>
                         <input id="name" v-model="user.name" :disabled="!editMode"
@@ -44,7 +48,7 @@
 
                     <div>
                         <label for="email" class="block text-sm mb-2">Email:</label>
-                        <input id="email" v-model="user.email" :disabled="!editMode"
+                        <input id="email" v-model="user.email" :disabled="!editMode" type="email"
                             class="border p-2 w-full bg-gray-800 text-white rounded-lg h-10"
                             placeholder="Correo electrónico" />
                     </div>
@@ -82,12 +86,12 @@
 </template>
 
 <script>
-import { userData } from '@/composables/useAuth';
 import { ref, watch } from 'vue';
-
+import { userStore } from "@/stores/userStore";
 export default {
     setup() {
-        const { user, updateUser } = userData();
+        const store = userStore();
+        const user =store.getUser;
         const editMode = ref(false);
 
         const toggleEditMode = () => {
@@ -95,10 +99,7 @@ export default {
         };
         const saveChanges = () => {
             console.log('Guardando cambios...');
-            const newUserData = {
-                ...user,
-            };
-            updateUser(newUserData)
+            store.updateUser(user);
             editMode.value = false;
         };
 

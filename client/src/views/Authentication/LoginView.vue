@@ -12,7 +12,7 @@
                 </div>
             </div>
 
-            <form  @submit.prevent="login" class="space-y-5">
+            <form @submit.prevent="login" class="space-y-5">
                 <div>
                     <label class="font-medium dark:text-gray-300"> Email </label>
                     <input v-model="email" type="email" required
@@ -61,7 +61,7 @@
 </template>
 <script>
 import Logo from '@/components/Logo/Logo.vue';
-import { useAuth } from '@/composables/useAuth';
+import { userStore } from "@/stores/userStore";
 export default {
     components: {
         Logo
@@ -79,8 +79,8 @@ export default {
                     email: this.email,
                     password: this.password
                 }
-                
-                const response = await useAuth().login(user);
+                const store = userStore();
+                const response = await store.login(user);
                 if (response === 200) {
                     this.$router.push({ name: 'home' });
                 }
@@ -90,7 +90,8 @@ export default {
         },
         async loginWithGoogle() {
             try {
-                await useAuth().loginWithGoogle();
+                const store = userStore();
+                await store.loginWithGoogle();
             } catch (err) {
                 console.log(err);
             }

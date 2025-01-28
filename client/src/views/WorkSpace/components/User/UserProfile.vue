@@ -5,11 +5,13 @@
             <img v-if="user.img" :src="user.img" alt="" class="h-10 w-10 rounded-full object-cover" />
             <div v-else
                 class="h-10 w-10 rounded-full dark:bg-gray-300 bg-black flex items-center justify-center dark:text-black text-white">
-                {{ user.name ? user.name.charAt(0).toUpperCase() : 'N/A'}}
+                {{ user.nickname ? user.nickname.charAt(0).toUpperCase() : (user.name ?
+                    user.name.charAt(0).toUpperCase() : 'N/A') }}
             </div>
             <p class="text-xs">
                 <strong class="block font-medium text-gray-700 dark:text-gray-300">
-                    {{ user.name ? user.name : 'No existe nombre' }}
+                    {{ user.nickname ? user.nickname : (user.name ?
+                        user.name.charAt(0).toUpperCase() : 'No existe nombre') }}
                 </strong>
                 <span class="text-gray-500 dark:text-gray-400">{{ user.email }}</span>
             </p>

@@ -52,7 +52,7 @@ import Logo from "@/components/Logo/Logo.vue";
 import SidebarItem from "./SideBarItem.vue";
 import SidebarDropdown from "./SidebarDropDown.vue";
 import UserProfile from "../User/UserProfile.vue";
-import { userData } from "@/composables/useAuth"
+import { userStore } from "@/stores/userStore";
 export default {
   components: {
     Logo,
@@ -67,8 +67,8 @@ export default {
     };
   },
   setup() {
-    const { user } = userData();
-    console.log(user);
+    const store = userStore();
+    const user = store.user;
     return { user };
   },
   methods: {

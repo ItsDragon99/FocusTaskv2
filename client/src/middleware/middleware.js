@@ -1,18 +1,25 @@
-import { useAuth } from "@/composables/useAuth";
+import { userStore } from "@/stores/userStore";
 
 export default async function checkAuth(to, from, next) {
-    const { getUserFromCookies } = useAuth();
-    const currentUser = await getUserFromCookies();
-    if (!currentUser) {
-        if (to.name !== 'login' && to.name !== 'signup') {
-            return next({ name: 'login' });
-        } else {
-            return next();
+    const store = userStore();
+    try {
+        console.log("Comprobando usuario logueado...");
+        if (!store.getUser) {
+            await store.getUserFromCookies();
+            console.log("Usuario logueado:", store.getUser);
         }
-    } else {
-        if (to.name === 'login' || to.name === 'signup') {
-            return next({ name: 'workspace-home', params: { userId: currentUser.id } });
-        }
+        else console.log("Usuario ya logueado:", store.getUser);
+    } catch (error) {
+        console.error("Error en checkAuth:", error);
+    }
+    const user = store.getUser;
+    if (!user && to.name !== "login") {
+        console.log("No hay usuario logueado, redirigiendo al login...");
+        return next({ name: "login" });
+    }
+    if (user && to.name === "login") {
+        console.log("Usuario ya logueado, redirigiendo a su workspace...");
+        return next({ name: "workspace-home", params: { userId: user.id } });
     }
 
     return next();

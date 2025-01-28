@@ -17,7 +17,7 @@ const UserSchema = new Schema({
         type: String,
         required: false
     },
-    biography: { 
+    biography: {
         type: String,
         required: false
     },
@@ -29,7 +29,7 @@ const UserSchema = new Schema({
         type: String,
         required: false
     },
-    photo:{
+    photo: {
         type: String,
         required: false
     },
@@ -41,19 +41,19 @@ const UserSchema = new Schema({
 
 
 UserSchema.methods.generateToken = function () {
-    const { _doc: { password, _id, ...userWithoutPassword } } = this;
-    const userWithId = { ...userWithoutPassword, id: _id };
-    const userFinal = {
-        name: userWithId.name || '',
-        email: userWithId.email || '',
-        biography: userWithId.biography || '',
-        background: userWithId.background || '',
-        nickname: userWithId.nickname || '',
-        photo: userWithId.photo || '',
-        id: userWithId.id || ''
-    };
+    // const { _doc: { password, _id, ...userWithoutPassword } } = this;
+    // const userWithId = { ...userWithoutPassword, id: _id };
+    // const userFinal = {
+    //     name: userWithId.name || '',
+    //     email: userWithId.email || '',
+    //     biography: userWithId.biography || '',
+    //     background: userWithId.background || '',
+    //     nickname: userWithId.nickname || '',
+    //     photo: userWithId.photo || '',
+    //     id: userWithId.id || ''
+    // };
 
-    const token = jwt.sign(userFinal, AUTH_SECRET, {
+    const token = jwt.sign({ id: this._id }, AUTH_SECRET, {
         expiresIn: '7d',
     });
     return token;

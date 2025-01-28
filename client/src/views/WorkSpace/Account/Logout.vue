@@ -14,7 +14,8 @@
 </template>
 
 <script>
-import { useAuth } from '@/composables/useAuth';
+import { userStore } from "@/stores/userStore";
+
 export default {
     data() {
         return {
@@ -37,7 +38,8 @@ export default {
     },
     methods: {
         async logout() {
-            const response = await useAuth().logout();
+            const store = userStore();
+            const response = await store.logout();
             if (response === 200) {
                 window.location.reload(true);
                 console.log('Sesión cerrada');

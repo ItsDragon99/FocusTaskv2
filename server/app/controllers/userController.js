@@ -27,7 +27,7 @@ exports.updateUser = async (req, res) => {
     try {
         const updatedUser = await User.findByIdAndUpdate(id, req.body, {new : true});
         if(!updatedUser) throw new Error('No available user with this UUID');
-        res.status(200).json({"User updated:":updatedUser});
+        res.status(200).json({"user":updatedUser});
     } catch (error) {
         res,status(500).json({message: error.message});
     }
