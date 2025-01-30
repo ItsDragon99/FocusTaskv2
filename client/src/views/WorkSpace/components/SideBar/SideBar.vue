@@ -1,7 +1,13 @@
 <template>
+
+
+
   <div
     class="flex md:h-screen md:min-h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e dark:border-gray-900 bg-white dark:bg-black">
+
+
     <div class="px-4 py-6">
+
       <div class="flex items-center justify-between">
         <router-link :to="`/my-workspace/${$route.params.userId}`" class="block">
           <Logo />
@@ -18,6 +24,7 @@
           </svg>
         </button>
       </div>
+
 
       <ul :class="[
         'mt-6 space-y-1',
@@ -79,7 +86,12 @@
 
         </SidebarDropdown>
       </ul>
+ 
+
+
     </div>
+
+
     <UserProfile v-if="isSidebarOpen" :user="user" />
   </div>
 
@@ -93,7 +105,7 @@ import SidebarDropdown from "./SidebarDropDown.vue";
 import UserProfile from "../User/UserProfile.vue";
 
 
-import { HomeIcon, ProjecIcon, ToolsIcon, AccountIcon, InboxIcon, CalendarIcon, LogoutIcon,MyAccountIcon,SuscriptionIcon,TasksIcon } from "@/assets/icons/icons";
+import { HomeIcon, ProjecIcon, ToolsIcon, AccountIcon, InboxIcon, CalendarIcon, LogoutIcon, MyAccountIcon, SuscriptionIcon, TasksIcon } from "@/assets/icons/icons";
 
 import { userStore } from "@/stores/userStore";
 export default {
@@ -113,7 +125,7 @@ export default {
     MyAccountIcon,
     SuscriptionIcon,
     TasksIcon
-    
+
   },
   data() {
     return {
