@@ -30,10 +30,10 @@ exports.updateUser = async (req, res) => {
     try {
         const photo = req.body.photo ? req.body.photo : null;
         let path = null;
-        if (photo) {
-             path = await saveImage(req, photo, id);
+        if (photo.includes('data:image')) {
+            path = await saveImage(req, photo, id);
+            req.body.photo = path;
         }
-        req.body.photo = path;
         const updatedUser = await User.findByIdAndUpdate(id, req.body, { new: true });
         if (!updatedUser) throw new Error('No available user with this UUID');
         res.status(200).json({ user: updatedUser });

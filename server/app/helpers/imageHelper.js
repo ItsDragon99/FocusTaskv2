@@ -25,7 +25,7 @@ exports.deleteImage = async (path) => {
         if (err) {
             console.error(err);
         } else {
-            console.log('Imagen eliminada con éxito');
+            console.log('Image deleted successfully');
         }
     });
 }

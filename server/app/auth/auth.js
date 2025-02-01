@@ -82,11 +82,12 @@ exports.callbackGoogle = async (req, res) => {
 
     const token_info_response = await fetch(`${GOOGLE_TOKEN_INFO_URL}?id_token=${id_token}`);
 
-    const { email, name } = await token_info_response.json();
+    const { email, name, picture } = await token_info_response.json();
     let user = await User.findOne({ email }).select('-password');
     if (!user) {
-        user = await User.create({ email, name });
+        user = await User.create({ email, name, photo: picture });
     }
+    console.log(user);
     const token = user.generateToken(user);
 
     saveCookies(res, token);
