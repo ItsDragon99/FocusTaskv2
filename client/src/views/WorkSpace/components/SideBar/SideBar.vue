@@ -6,7 +6,7 @@
     class="flex md:h-screen md:min-h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e dark:border-gray-900 bg-white dark:bg-black">
 
 
-    <div class="px-4 py-6">
+    <div class="px-4 py-6 z-20">
 
       <div class="flex items-center justify-between">
         <router-link :to="`/my-workspace/${$route.params.userId}`" class="block">
@@ -86,11 +86,13 @@
 
         </SidebarDropdown>
       </ul>
- 
+
 
 
     </div>
 
+    <div v-if="isSidebarOpen" @click="toggleSidebar" class="absolute w-full h-screen ">
+    </div>
 
     <UserProfile v-if="isSidebarOpen" :user="user" />
   </div>
@@ -152,13 +154,25 @@ export default {
       }
     },
 
+    handleScroll() {
+      console.log(window.scrollY);
+      if (window.scrollY > 242) {
+        this.isSidebarOpen = false;
+      }
+    },
+
   },
   mounted() {
     this.handleResize();
     window.addEventListener("resize", this.handleResize);
+    this.handleScroll();
+    setTimeout(() => {
+      window.addEventListener("scroll", this.handleScroll);
+    }, 1000);
   },
   beforeDestroy() {
     window.removeEventListener("resize", this.handleResize);
+    window.removeEventListener("scroll", this.handleScroll);
   },
 };
 </script>
