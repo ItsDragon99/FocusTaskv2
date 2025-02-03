@@ -1,5 +1,5 @@
 <template>
-    <main class="w-full h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-black sm:px-4">
+    <main class="w-full h-screen min-w-96 flex flex-col items-center justify-center bg-gray-50 dark:bg-black sm:px-4">
         <div class="w-full space-y-6 text-gray-600 dark:text-gray-300 sm:max-w-md">
             <div class="text-center grid justify-items-center">
                 <Logo></Logo>
@@ -17,24 +17,22 @@
                     </p>
                 </div>
             </div>
-            <div class="bg-white dark:bg-black shadow p-4 py-6 sm:p-6 sm:rounded-lg">
+            <div class="bg-white dark:bg-black  py-6 sm:p-6 sm:rounded-lg">
 
 
                 <form class="space-y-5" @submit.prevent="addNewUser">
                     <div>
                         <label class="font-medium dark:text-gray-300">Name</label>
-                        <input type="text" required v-model="name"
-                            class="w-full mt-2 px-3 py-2 text-gray-500 dark:text-white bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg dark:bg-gray-800 dark:border-gray-700 dark:focus:border-indigo-500" />
+                        <Input type="text" required v-model="name" />
                     </div>
                     <div>
                         <label class="font-medium dark:text-gray-300">Email</label>
-                        <input type="email" required v-model="email"
-                            class="w-full mt-2 px-3 py-2 text-gray-500 dark:text-white bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg dark:bg-gray-800 dark:border-gray-700 dark:focus:border-indigo-500" />
+                        <Input type="email" required v-model="email" />
+
                     </div>
                     <div>
                         <label class="font-medium dark:text-gray-300">Password</label>
-                        <input type="password" required v-model="password"
-                            class="w-full mt-2 px-3 py-2 text-gray-500 dark:text-white bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg dark:bg-gray-800 dark:border-gray-700 dark:focus:border-indigo-500" />
+                        <Input type="password" required v-model="password" />
                     </div>
                     <button type="submit"
                         class="w-full px-4 py-2 text-white font-medium bg-[#206BDE] hover:bg-[#2082de] active:bg-[#2082de] rounded-lg duration-150">
@@ -59,11 +57,12 @@
 <script>
 import Logo from '@/components/Logo/Logo.vue';
 import { userStore } from "@/stores/userStore";
-
+import Input from '@/components/Common/Input.vue';
 export default {
     name: "App",
     components: {
-        Logo
+        Logo,
+        Input
     },
     data() {
         return {
