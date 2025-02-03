@@ -1,7 +1,8 @@
 <template>
   <div>
-    <input :disabled="disabled" :type="type" :value="modelValue"
-      @input="$emit('update:modelValue', $event.target.value)" :class="inputClasses+ customClass" :placeholder="placeholder" />
+    <input :disabled="disabled" :type="type" :value="modelValue" :required="required"
+      @input="$emit('update:modelValue', $event.target.value)" :class="inputClasses + customClass"
+      :placeholder="placeholder" />
   </div>
 </template>
 
@@ -15,6 +16,10 @@ export default {
     type: {
       type: String,
       default: 'text',
+    },
+    required: {
+      type: Boolean,
+      default: false,
     },
     placeholder: {
       type: String,
@@ -32,24 +37,28 @@ export default {
 
   computed: {
     inputClasses() {
-      const baseClasses = 'border p-2 w-full bg-gray-200 dark:bg-gray-800 text-black dark:text-white rounded-lg h-10 focus:ring focus:ring-[#206BDE] focus:outline-none transition-colors duration-300 ease-in-out';
+      const baseClasses =
+        'block w-full h-10 px-3 py-2 border rounded-lg transition-all duration-500 focus:ring focus:ring-blue-500 focus:outline-none text-black dark:text-white bg-gray-200 dark:bg-gray-800 border-gray-400 dark:border-gray-700 ';
 
       const stylesByType = {
         text: 'text-base',
         password: 'text-base',
         email: 'text-base',
         number: 'text-base',
-        color: 'h-10',
+        color: 'w-full p-1 cursor-pointer rounded-md',
         date: 'text-base',
         datetime: 'text-base',
         time: 'text-base',
-        c: 'text-base',
+        checkbox: 'checkbox-item peer hidden',
+        radio: 'w-20 h-auto text-blue-600 border-gray-400 rounded-full focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 cursor-pointer',
+        file: 'w-full px-3 py-2 border rounded-lg cursor-pointer text-black dark:text-white bg-gray-300 dark:bg-gray-700  focus:ring-2 focus:ring-blue-500 focus:outline-none file:bg-white dark:file:bg-black file:text-black dark:file:text-white transition-all duration-200',
       };
 
-      const disabledClasses = this.disabled ? 'bg-gray-300 cursor-not-allowed' : '';
+      const disabledClasses = this.disabled ? 'cursor-not-allowed opacity-50 hover:bg-gray-300 dark:hover:bg-gray-600' : '';
 
-      return `${baseClasses} ${stylesByType[this.type] || 'text-base'} ${disabledClasses}`;
+      return `${baseClasses} ${stylesByType[this.type] || stylesByType.text} ${disabledClasses} ${this.customClass}`;
     },
   },
+
 };
 </script>

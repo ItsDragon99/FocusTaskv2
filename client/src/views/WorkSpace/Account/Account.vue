@@ -5,10 +5,11 @@
 
         <div class="w-full  flex items-center justify-center" :style="{ backgroundColor: user.background || '' }">
 
-            <div class=" w-48 h-48     flex items-center justify-center ">
+            <div class=" w-48 h-48     flex items-center justify-center  ">
                 <img v-if="user.photo" :src="user.photo" alt="user"
                     class="-mb-20 shadow-lg border-4 border-gray-700 rounded-full w-48 h-48 object-cover" />
-                <p v-else class="border-gray-700 rounded-full text-gray-700 dark:text-gray-300 text-4xl font-semibold">
+                <p v-else
+                    class="-mb-20 shadow-lg border-4 border-gray-700 rounded-full w-48 h-48 object-cover text-gray-700  font-semibold">
                     {{ user.name ? user.name.charAt(0).toUpperCase() : "N/A" }}
                 </p>
             </div>
@@ -35,25 +36,26 @@
             </div>
 
             <form @submit.prevent="saveChanges" class="space-y-4">
-                
+
                 <div class="text-center">
                     <div v-if="!editMode" class="text-2xl font-semibold">
                         {{ user.nickname ? user.nickname : user.name }}
                     </div>
                     <div v-if="editMode">
-                        <Input :customClass="`text-center`" v-model="user.nickname" placeholder="Ingresa tu apodo" />
+                        <Input :customClass="`text-center`" v-model="user.nickname" placeholder="Ingresa tu apodo"
+                            type="text" />
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label for="name" class="block text-sm mb-1">Nombre:</label>
-                        <Input v-model="user.name" :disabled="!editMode" placeholder="Nombre completo" />
+                        <Input v-model="user.name" :disabled="!editMode" required placeholder="Nombre completo" />
                     </div>
 
                     <div>
                         <label for="email" class="block text-sm mb-1">Email:</label>
-                        <Input v-model="user.email" :type="`email`" :disabled="!editMode"
+                        <Input required v-model="user.email" :type="`email`" :disabled="!editMode"
                             placeholder="Correo electrónico" />
                     </div>
 
@@ -65,15 +67,11 @@
                     <div>
                         <label for="background" class="block text-sm mb-1">Color de Fondo:</label>
                         <Input v-model="user.background" :disabled="!editMode" :type="`color`" />
-                        <!-- <input id="background" v-model="user.background" :disabled="!editMode" type="color"
-                            class="border w-full h-10 rounded-lg cursor-pointer bg-gray-200 dark:bg-gray-800 p-1" /> -->
                     </div>
 
                     <div>
                         <label for="image" class="block text-sm mb-1">Foto:</label>
-                        <input id="image" type="file" @change="onFileChange" :disabled="!editMode"
-                            class="border w-full bg-gray-200 dark:bg-gray-800 rounded-lg h-10 cursor-pointer file:cursor-pointer file:bg-gray-300 dark:file:bg-slate-800
-                                 file:text-black dark:file:text-white file:rounded-lg file:px-3 file:py-1.5 hover:file:bg-gray-400 dark:hover:file:bg-slate-600 transition translate-x-0" />
+                        <Input type="file" @change="onFileChange" :disabled="!editMode" />
                     </div>
                 </div>
 
@@ -107,7 +105,7 @@ export default {
         const store = userStore();
         const user = store.getUser;
         const editMode = ref(false);
-
+        user.background = user.background || '#ffffff';
         const toggleEditMode = () => {
             editMode.value = !editMode.value;
         };
@@ -117,7 +115,6 @@ export default {
             editMode.value = false;
 
         };
-
         const onFileChange = async (event) => {
             const file = event.target.files[0];
             if (file) {

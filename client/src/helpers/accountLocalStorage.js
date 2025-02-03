@@ -15,3 +15,11 @@ export const getAccount = () => {
         return null;
     }
 };
+
+export const removeAccount = () => {
+    try {
+        localStorage.removeItem('account');
+    } catch (error) {
+        console.error(error);
+    }
+};

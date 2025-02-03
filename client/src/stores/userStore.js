@@ -59,7 +59,7 @@ export const userStore = defineStore('user', {
         },
         async updateUser(user) {
             try {
-                // console.log('Updating user', user);
+                console.log('Updating user', user);
                 const response = await updateUser(user);
                 this.user = user;
                 console.log('User updated from databases', response.data);
