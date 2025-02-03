@@ -20,16 +20,15 @@
             <div class="flex justify-between items-center mb-4">
                 <h2 class="text-xl w-full font-semibold">Perfil</h2>
 
-                <div class="flex w-full items-center justify-end space-x-5">
-                    <button @click="toggleEditMode"
-                        class="flex items-center px-4 py-2 bg-[#206BDE] text-white rounded-lg hover:bg-[#1858B0] transition">
-                        <span class="mr-2">{{ editMode ? 'Deshabilitar' : 'Habilitar' }}</span>
+                <div class="flex items-center justify-end space-x-5">
+                    <Button :mode="'primary'" :title="editMode ? 'Deshabilitar' : 'Habilitar'" :action="toggleEditMode">
+
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                                :d="editMode ? 'M5 12h14m-7-7l7 7-7 7' : 'M11 17l-5-5m0 0l5-5m-5 5h12'" />
                         </svg>
-                    </button>
+                    </Button>
                     <ThemeToggle />
                 </div>
 
@@ -82,10 +81,7 @@
                 </div>
 
                 <div v-if="editMode" class="flex justify-end">
-                    <button type="submit"
-                        class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
-                        Guardar Cambios
-                    </button>
+                    <Button :mode="'success'" :title="'Guardar cambios'" :type="submit"/>
                 </div>
             </form>
         </div>
@@ -100,9 +96,11 @@ import { ref, watch } from 'vue';
 import ThemeToggle from '@/components/Common/ThemeToggle.vue';
 import { userStore } from "@/stores/userStore";
 import { encodeFileAsBase64URL } from '@/helpers/imageBase64';
+import Button from '@/components/Common/Button.vue';
 export default {
     components: {
         ThemeToggle,
+        Button
     },
     setup() {
         const store = userStore();

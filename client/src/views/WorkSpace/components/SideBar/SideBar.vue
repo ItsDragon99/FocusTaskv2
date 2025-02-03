@@ -23,6 +23,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 4v16M12 4v16M18 4v16" />
           </svg>
         </button>
+
       </div>
 
 
@@ -94,7 +95,7 @@
     <div v-if="isSidebarOpen" @click="toggleSidebar" class="absolute w-full h-screen ">
     </div>
 
-    <UserProfile v-if="isSidebarOpen" :user="user" />
+    <UserProfile v-if="isDesktop || isSidebarOpen" :user="user" />
   </div>
 
 
@@ -155,7 +156,7 @@ export default {
     },
 
     handleScroll() {
-      console.log(window.scrollY);
+      // console.log(window.scrollY);
       if (window.scrollY > 242) {
         this.isSidebarOpen = false;
       }
