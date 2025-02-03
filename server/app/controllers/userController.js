@@ -23,8 +23,6 @@ exports.getUserByUUID = async (req, res) => {
     }
 };
 
-
-
 exports.updateUser = async (req, res) => {
     const id = req.params.id;
     try {
@@ -50,6 +48,17 @@ exports.deleteUser = async (req, res) => {
         const removeUser = await User.findByIdAndDelete(id);
         if (!removeUser) throw new Error('Eroor, User not deleted');
         res.status(200).send({ message: "User removed successfully", user: removeUser });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+}
+
+exports.searchUser = async (req, res) => {
+    const query = req.query;
+    try {
+        const searchUser = await User.find(query);
+        if (!searchUser.length) throw new Error('No available user with this query');
+        res.status(200).json({ user: searchUser });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

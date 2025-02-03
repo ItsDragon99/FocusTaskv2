@@ -19,7 +19,7 @@ export default {
         },
         action: {
             type: Function,
-            required: true
+            required: false
         },
         type: {
             type: String,

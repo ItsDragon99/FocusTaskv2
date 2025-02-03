@@ -35,41 +35,38 @@
             </div>
 
             <form @submit.prevent="saveChanges" class="space-y-4">
+                
                 <div class="text-center">
                     <div v-if="!editMode" class="text-2xl font-semibold">
                         {{ user.nickname ? user.nickname : user.name }}
                     </div>
-                    <input v-if="editMode" v-model="user.nickname"
-                        class="w-full text-center font-semibold bg-gray-200 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 p-2 rounded-lg focus:ring focus:ring-[#206BDE]"
-                        placeholder="Ingresa tu nickname" />
+                    <div v-if="editMode">
+                        <Input :customClass="`text-center`" v-model="user.nickname" placeholder="Ingresa tu apodo" />
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label for="name" class="block text-sm mb-1">Nombre:</label>
-                        <input id="name" v-model="user.name" :disabled="!editMode"
-                            class="border p-2 w-full bg-gray-200 dark:bg-gray-800 text-black dark:text-white rounded-lg h-10 focus:ring focus:ring-[#206BDE]"
-                            placeholder="Nombre completo" />
+                        <Input v-model="user.name" :disabled="!editMode" placeholder="Nombre completo" />
                     </div>
 
                     <div>
                         <label for="email" class="block text-sm mb-1">Email:</label>
-                        <input id="email" v-model="user.email" :disabled="!editMode" type="email"
-                            class="border p-2 w-full bg-gray-200 dark:bg-gray-800 text-black dark:text-white rounded-lg h-10 focus:ring focus:ring-[#206BDE]"
+                        <Input v-model="user.email" :type="`email`" :disabled="!editMode"
                             placeholder="Correo electrónico" />
                     </div>
 
                     <div class="md:col-span-2">
                         <label for="bio" class="block text-sm mb-1">Biografía:</label>
-                        <textarea id="bio" v-model="user.biography" :disabled="!editMode"
-                            class="border p-2 w-full bg-gray-200 dark:bg-gray-800 text-black dark:text-white rounded-lg resize-none h-20 focus:ring focus:ring-[#206BDE]"
-                            placeholder="Escribe algo sobre ti"></textarea>
+                        <TextArea v-model="user.biography" :disabled="!editMode" placeholder="Escribe algo sobre ti" />
                     </div>
 
                     <div>
                         <label for="background" class="block text-sm mb-1">Color de Fondo:</label>
-                        <input id="background" v-model="user.background" :disabled="!editMode" type="color"
-                            class="border w-full h-10 rounded-lg cursor-pointer bg-gray-200 dark:bg-gray-800 p-1" />
+                        <Input v-model="user.background" :disabled="!editMode" :type="`color`" />
+                        <!-- <input id="background" v-model="user.background" :disabled="!editMode" type="color"
+                            class="border w-full h-10 rounded-lg cursor-pointer bg-gray-200 dark:bg-gray-800 p-1" /> -->
                     </div>
 
                     <div>
@@ -81,7 +78,7 @@
                 </div>
 
                 <div v-if="editMode" class="flex justify-end">
-                    <Button :mode="'success'" :title="'Guardar cambios'" :type="submit"/>
+                    <Button :mode="'success'" :title="'Guardar cambios'" :type="`submit`" />
                 </div>
             </form>
         </div>
@@ -97,10 +94,14 @@ import ThemeToggle from '@/components/Common/ThemeToggle.vue';
 import { userStore } from "@/stores/userStore";
 import { encodeFileAsBase64URL } from '@/helpers/imageBase64';
 import Button from '@/components/Common/Button.vue';
+import Input from '@/components/Common/Input.vue';
+import TextArea from '@/components/Common/TextArea.vue';
 export default {
     components: {
         ThemeToggle,
-        Button
+        Button,
+        Input,
+        TextArea
     },
     setup() {
         const store = userStore();

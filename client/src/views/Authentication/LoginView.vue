@@ -2,9 +2,7 @@
     <main class="w-full h-screen flex flex-col items-center justify-center px-4 dark:bg-black">
         <div class="max-w-sm w-full text-gray-600 space-y-5 dark:text-gray-300">
             <div class="text-center grid justify-center justify-items-center pb-8">
-
                 <Logo></Logo>
-
                 <div class="mt-5">
                     <h3 class="text-gray-800 text-2xl font-bold sm:text-3xl dark:text-gray-100">
                         Log in to your account
@@ -49,14 +47,13 @@
 
             <p class="text-center dark:text-gray-300">
                 Don't have an account?
-                <router-link to="/signup">
-                    <a
-                        class="font-medium text-[#206BDE] hover:text-[#2082de] dark:text-indigo-400 dark:hover:text-indigo-300">Sign
-                        up</a>
+                <router-link :to="{ name: 'signup' }">
+                    <span class="font-medium text-[#206BDE] hover:text-[#2082de] dark:text-indigo-400 dark:hover:text-indigo-300">
+                        Sign up
+                    </span>
                 </router-link>
             </p>
         </div>
-
     </main>
 </template>
 <script>
