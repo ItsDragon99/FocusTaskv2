@@ -14,6 +14,7 @@ const {
     = require('../config/config');
 
 
+const { comparePassword, savePasswordInLocalStorage } = require('../helpers/passwordHelper');
 
 const GOOGLE_CALLBACK_URL = "http://localhost:3000/api/auth/google/callback"
 const GOOGLE_OAUTH_SCOPES = [
@@ -29,17 +30,19 @@ exports.login = async (req, res) => {
         if (!email || !password) throw new Error('No email or password');
         const user = await User.findOne({ email });
         if (!user) throw new Error('User not found');
-        const validationPassword = user.password === password;
-        if (!validationPassword) throw new Error('Password not valid');
 
+        const validationPassword = await comparePassword(password, user.password);
+        // const validationPassword = user.password === password;
+        if (!validationPassword) throw new Error('Password not valid');
         const token = user.generateToken(user);
         saveCookies(res, token);
-        res.status(200).json({ message: 'Authenticated successfully', token });
+        res.status(200).json({ message: 'Authenticated successfully', token, password: user.password });
 
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
 };
+
 
 exports.loginWithGoogle = async (req, res) => {
     try {

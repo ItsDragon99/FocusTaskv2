@@ -1,5 +1,6 @@
 const User = require('../models/User');
 const { saveImage } = require('../helpers/imageHelper');
+const { extractPassword } = require('../helpers/passwordHelper');
 
 
 exports.getAllUsers = async (req, res) => {

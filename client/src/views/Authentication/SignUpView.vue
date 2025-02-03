@@ -20,7 +20,6 @@
             <div class="bg-white dark:bg-black shadow p-4 py-6 sm:p-6 sm:rounded-lg">
 
 
-                <!-- Aqui va la parte de registrarse -->
                 <form class="space-y-5" @submit.prevent="addNewUser">
                     <div>
                         <label class="font-medium dark:text-gray-300">Name</label>
@@ -89,6 +88,7 @@ export default {
         },
         async loginWithGoogle() {
             try {
+                const store = userStore();
                 await store.loginWithGoogle();
             } catch (err) {
                 console.log(err);

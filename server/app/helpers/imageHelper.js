@@ -2,7 +2,6 @@ const fs = require('fs');
 
 exports.saveImage = async (req, base64String, uuid) => {
     await this.deleteImage(`./public/imgs/user-${uuid}.jpg`);
-
     let base64Data = base64String.replace(/^data:image\/\w+;base64,/, '');
     let buffer = Buffer.from(base64Data, 'base64');
 

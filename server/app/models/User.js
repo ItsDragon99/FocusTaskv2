@@ -1,6 +1,7 @@
 
 const { Schema, model, Types } = require('mongoose');
 const jwt = require('jsonwebtoken');
+const { hashPassword } = require('../helpers/passwordHelper');
 const { AUTH_SECRET } = require('../config/config');
 
 const UserSchema = new Schema({
@@ -58,6 +59,20 @@ UserSchema.methods.generateToken = function () {
     });
     return token;
 }
+
+UserSchema.pre('save', async function (next) {
+    const user = this;
+    if (!user.isModified('password')) return next();
+
+    try {
+        user.password = await hashPassword(user.password);
+        next();
+    } catch (err) {
+        next(err);
+    }
+});
+
+
 const User = model('User', UserSchema);
 
 module.exports = User;

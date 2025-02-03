@@ -23,10 +23,16 @@
                 </div>
                 <div class="flex items-center justify-between text-sm">
                     <div class="flex items-center gap-x-3">
-                        <input type="checkbox" id="remember-me-checkbox" class="checkbox-item peer hidden" />
+
+                        <input v-model="passwordRemembered" type="checkbox" id="remember-me-checkbox"
+                            class="checkbox-item peer hidden" />
+
+
                         <label for="remember-me-checkbox"
                             class="relative flex w-5 h-5 bg-white peer-checked:bg-[#206BDE] rounded-md border ring-offset-2 ring-[#206BDE] duration-150 peer-active:ring cursor-pointer after:absolute after:inset-x-0 after:top-[3px] after:m-auto after:w-1.5 after:h-2.5 after:border-r-2 after:border-b-2 after:border-white after:rotate-45 dark:bg-gray-800 dark:border-gray-700"></label>
                         <span class="dark:text-gray-300">Remember me</span>
+
+
                     </div>
                     <a href="javascript:void(0)"
                         class="text-center text-[#206BDE] hover:text-[#67acfa] dark:text-indigo-400 dark:hover:text-indigo-300">Forgot
@@ -48,7 +54,8 @@
             <p class="text-center dark:text-gray-300">
                 Don't have an account?
                 <router-link :to="{ name: 'signup' }">
-                    <span class="font-medium text-[#206BDE] hover:text-[#2082de] dark:text-indigo-400 dark:hover:text-indigo-300">
+                    <span
+                        class="font-medium text-[#206BDE] hover:text-[#2082de] dark:text-indigo-400 dark:hover:text-indigo-300">
                         Sign up
                     </span>
                 </router-link>
@@ -59,6 +66,8 @@
 <script>
 import Logo from '@/components/Logo/Logo.vue';
 import { userStore } from "@/stores/userStore";
+import { getAccount, saveAccount } from "@/helpers/accountLocalStorage";
+
 export default {
     components: {
         Logo
@@ -66,10 +75,23 @@ export default {
     data() {
         return {
             email: '',
-            password: ''
+            password: '',
+            passwordRemembered: false
+        }
+    },
+    async mounted() {
+        const account = getAccount();
+        if (account) {
+            this.email = account.email;
+            this.password = account.password;
+            this.passwordRemembered = true;
         }
     },
     methods: {
+        async rememberPassword() {
+            this.passwordRemembered = !this.passwordRemembered;
+            console.log(this.passwordRemembered);
+        },
         async login() {
             try {
                 const user = {
@@ -78,7 +100,13 @@ export default {
                 }
                 const store = userStore();
                 const response = await store.login(user);
-                if (response === 200) {
+                if (response.status === 200) {
+                    const { password } = response.data;
+                    if (this.passwordRemembered) {
+                        const account = { email: this.email, password };
+                        console.log('saving password', account);
+                        saveAccount(account);
+                    }
                     this.$router.push({ name: 'home' });
                 }
             } catch (err) {
@@ -93,6 +121,7 @@ export default {
                 console.log(err);
             }
         }
-    }
+    },
+
 }
 </script>

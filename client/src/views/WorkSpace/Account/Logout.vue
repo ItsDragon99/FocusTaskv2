@@ -7,7 +7,6 @@
                 {{ action.subtitle }}
             </p>
             <Button :title="action.buttonText" :action="action.action" :mode="action.type" />
-
         </div>
     </div>
 </template>
@@ -47,7 +46,7 @@ export default {
             const store = userStore();
             const response = await store.logout();
             if (response === 200) {
-                window.location.reload(true);
+                this.$router.push('/login');
                 console.log('Sesión cerrada');
             }
         },

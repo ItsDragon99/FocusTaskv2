@@ -1,6 +1,9 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
-import { loginWithGoogle, login, logout, register, getUserFromCookies, updateUser } from "@/api/authApi";
+
+import { loginWithGoogle, login, logout, register, getUserFromCookies } from "@/api/authApi";
+
+import { updateUser } from "@/api/userApi";
 export const userStore = defineStore('user', {
     state: () => ({
         user: ref(null),
@@ -20,7 +23,7 @@ export const userStore = defineStore('user', {
             console.log('Logging in', user);
             try {
                 const response = await login(user);
-                return response.status;
+                return response;
             } catch (error) {
                 console.error('Login failed', error);
             }
@@ -64,9 +67,10 @@ export const userStore = defineStore('user', {
             } catch (error) {
                 console.error('Update user failed', error);
             }
-        }
+        },
     },
     getters: {
         getUser: (state) => state.user,
     },
+
 });
