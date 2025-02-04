@@ -1,5 +1,4 @@
-const {AUTH_SECRET} = require('../config/config'); 
-const jwt = require('jsonwebtoken');
+
 const Comment = require('../models/Comment');
 
 exports.getAllComments = 

@@ -31,7 +31,7 @@ export default {
 
             const disabledClasses = this.disabled ? 'dark:hover:bg-gray-700 hover:bg-gray-200 cursor-not-allowed opacity-50' : '';
 
-            return `${baseClasses}   ${disabledClasses} ${this.customClass}`;
+            return `${baseClasses}   ${disabledClasses} `;
         },
     },
 

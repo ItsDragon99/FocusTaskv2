@@ -1,9 +1,7 @@
 <template>
-  <div>
-    <input :disabled="disabled" :type="type" :value="modelValue" :required="required"
-      @input="$emit('update:modelValue', $event.target.value)" :class="inputClasses + customClass"
-      :placeholder="placeholder" />
-  </div>
+  <input :disabled="disabled" :type="type" :value="modelValue" :required="required"
+    @input="$emit('update:modelValue', $event.target.value)" :class="inputClasses + customClass"
+    :placeholder="placeholder" />
 </template>
 
 <script>
@@ -51,7 +49,7 @@ export default {
         time: 'text-base',
         checkbox: 'checkbox-item peer hidden',
         radio: 'w-20 h-auto text-blue-600 border-gray-400 rounded-full focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 cursor-pointer',
-        file: 'w-full px-3 py-2 border rounded-lg cursor-pointer text-black dark:text-white bg-gray-300 dark:bg-gray-700  focus:ring-2 focus:ring-blue-500 focus:outline-none file:bg-white dark:file:bg-black file:text-black dark:file:text-white transition-all duration-200',
+        file: 'w-full flex items-center justify-center px-3 py-2 border rounded-lg cursor-pointer text-black dark:text-white bg-gray-300 dark:bg-gray-700  focus:ring-2 focus:ring-blue-500 focus:outline-none file:bg-gray-300 dark:file:bg-gray-700 file:text-black dark:file:text-white transition-all duration-200',
       };
 
       const disabledClasses = this.disabled ? 'cursor-not-allowed opacity-50 hover:bg-gray-300 dark:hover:bg-gray-600' : '';

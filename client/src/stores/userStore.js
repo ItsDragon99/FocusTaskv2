@@ -2,8 +2,8 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 
 import { loginWithGoogle, login, logout, register, getUserFromCookies } from "@/api/authApi";
-
 import { updateUser } from "@/api/userApi";
+
 export const userStore = defineStore('user', {
     state: () => ({
         user: ref(null),

@@ -20,26 +20,26 @@ const TaskSchema = new Schema({
     },
     status: {
         type: String,
-        enum: ['pending', 'in-progress', 'completed'], 
+        enum: ['pending', 'in-progress', 'completed'],
     },
     created_at: {
         type: Date,
-        default: Date.now 
+        default: Date.now
     },
     updated_at: {
         type: Date,
-        default: Date.now 
+        default: Date.now
     },
     user_id: {
         type: Types.ObjectId,
         ref: 'User',
         required: false
     },
-    project_id: {
-        type: Types.ObjectId,
-        ref: 'Project', 
-        required: false
-    }
+    project: {
+        type: Schema.Types.ObjectId,
+        ref: 'Project',
+        required: true
+    },
 });
 
 TaskSchema.pre('save', function (next) {

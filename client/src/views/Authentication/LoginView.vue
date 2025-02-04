@@ -6,7 +6,7 @@
                 <Logo></Logo>
                 <div class="mt-5">
                     <h3 class="text-gray-800 text-2xl font-bold sm:text-3xl dark:text-gray-100">
-                        Log in to your account
+                        Iniciar sesion en tu cuenta
                     </h3>
                 </div>
             </div>
@@ -17,19 +17,20 @@
                     <Input v-model="email" type="email" required />
                 </div>
                 <div>
-                    <label class="font-medium dark:text-gray-300"> Password </label>
+                    <label class="font-medium dark:text-gray-300"> Contraseña </label>
                     <Input v-model="password" type="password" required />
                 </div>
                 <div class="flex items-center justify-between text-sm">
                     <div class="flex items-center gap-x-3">
                         <CheckBox v-model="passwordRemembered" label="remember-me" />
-                        <span class="dark:text-gray-300">Remember me</span>
+                        <span class="dark:text-gray-300">Recordar mi contraseña</span>
 
 
                     </div>
                     <a href="javascript:void(0)"
-                        class="text-center text-[#206BDE] hover:text-[#67acfa] dark:text-indigo-400 dark:hover:text-indigo-300">Forgot
-                        password?</a>
+                        class="text-center text-[#206BDE] hover:text-[#568cdb] transform ease-out duration-500  ">
+                        ¿Olvidaste tu contraseña?
+                    </a>
                 </div>
                 <Button type="submit" mode='primary' title="Iniciar sesion" />
             </form>
@@ -37,11 +38,11 @@
             <ButtonGoogle />
 
             <p class="text-center dark:text-gray-300">
-                Don't have an account?
+                ¿No tienes una cuenta?
                 <router-link :to="{ name: 'signup' }">
                     <span
                         class="font-medium text-[#206BDE] hover:text-[#2082de] dark:text-indigo-400 dark:hover:text-indigo-300">
-                        Sign up
+                        Inicia sesion
                     </span>
                 </router-link>
             </p>

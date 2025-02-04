@@ -16,12 +16,12 @@ const cors = require('cors')
 
 const bodyParser = require('body-parser')
 const cookies= require('cookie-parser')
-const TaskRoute = require('./app/api/taskRoutes')
-const CommentRoute = require('./app/api/commentRoutes')
-const UserRoute = require('./app/api/userRoutes')
-const ProjectRoute = require('./app/api/projectRoutes')
+const TaskRoute = require('./app/routes/api/taskRoutes')
+const CommentRoute = require('./app/routes/api/commentRoutes')
+const UserRoute = require('./app/routes/api/userRoutes')
+const ProjectRoute = require('./app/routes/api/projectRoutes')
 
-const Auth = require('./app/api/authRoutes')
+const Auth = require('./app/routes/api/authRoutes')
 
 const path = require('path')
 

@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const router = Router();
-const { authenticateToken } = require('../middleware/middleware');
-const { getAllUsers, getUserByUUID, updateUser, deleteUser, searchUser } = require('../controllers/userController');
+const {authenticateToken} = require('../../middleware/middleware');
+const { getAllUsers, getUserByUUID, updateUser, deleteUser, searchUser } = require('../../controllers/userController');
 
 
 

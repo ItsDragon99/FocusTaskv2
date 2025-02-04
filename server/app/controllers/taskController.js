@@ -1,6 +1,4 @@
 const Task = require('../models/Task');
-const {AUTH_SECRET} = require('../config/config'); 
-const jwt = require('jsonwebtoken');
 
 exports.getAllTasks = async (req, res) => {
     try {
@@ -12,7 +10,7 @@ exports.getAllTasks = async (req, res) => {
     }
 }
 
-exports.getTaskByUUID =  async (req, res) => {
+exports.getTaskByUUID = async (req, res) => {
     const { id } = req.params;
     try {
         const task = await Task.findById(id);
@@ -23,7 +21,18 @@ exports.getTaskByUUID =  async (req, res) => {
     }
 }
 
-exports.createTask =   async (req, res) => {
+
+exports.getAllTasksByUser = async (req, res) => {
+    const { user } = req.params;
+    try {
+        const todoList = await Task.find({ user });
+        if (!todoList.length) throw new Error('No available task found');
+        res.status(200).json(todoList);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+}
+exports.createTask = async (req, res) => {
     const newTask = new Task(req.body);
     try {
         const task = await newTask.save();
@@ -33,12 +42,12 @@ exports.createTask =   async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 }
-exports.updateTask =  async (req, res) => {
+exports.updateTask = async (req, res) => {
     const { id } = req.params;
     try {
         const updatedTask = await Task.findByIdAndUpdate(id, req.body, { new: true });
         if (!updatedTask) throw new Error('Error, task not updated');
-        res.status(200).json({"Task updated ":updatedTask});
+        res.status(200).json({ "Task updated ": updatedTask });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -49,7 +58,7 @@ exports.deleteTask = async (req, res) => {
     try {
         const removedTask = await Task.findByIdAndDelete(id);
         if (!removedTask) throw new Error('Error, task not deleted');
-        res.status(200).json({"Task deleted":removedTask});
+        res.status(200).json({ "Task deleted": removedTask });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
