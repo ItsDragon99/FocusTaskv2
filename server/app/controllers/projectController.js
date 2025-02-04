@@ -14,7 +14,7 @@ exports.getAllProjects = async (req, res) => {
 exports.getProjectByUUID = async (req, res) => {
     const { id } = req.params;
     try {
-        const project = await Project.findOne(id);
+        const project = await Project.findOne({ _id: id }).populate('owner').populate('members'); 
         if (!project) throw new Error('Project not found');
         res.status(200).json(project);
     } catch (error) {
@@ -23,7 +23,8 @@ exports.getProjectByUUID = async (req, res) => {
 }
 exports.createProject = async (req, res) => {
     try {
-        const project = await newProject.save();
+        const project = new Project(req.body);
+         await project.save();
         if (!project) throw new Error('Error, project not saved');
         res.status(200).json(project);
     } catch (error) {
@@ -37,7 +38,7 @@ exports.updateProject = async (req, res) => {
         const updatedProject = await Project.findByIdAndUpdate(id, req.body
             , { new: true });
         if (!updatedProject) throw new Error('Error, project not updated');
-        res.status(200).json(updatedProject);
+        res.status(200).json({updatedProject});
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

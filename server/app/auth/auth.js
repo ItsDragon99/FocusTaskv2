@@ -14,7 +14,7 @@ const {
     = require('../config/config');
 
 
-const { comparePassword, savePasswordInLocalStorage } = require('../helpers/passwordHelper');
+const { comparePassword } = require('../helpers/passwordHelper');
 
 const GOOGLE_CALLBACK_URL = "http://localhost:3000/api/auth/google/callback"
 const GOOGLE_OAUTH_SCOPES = [

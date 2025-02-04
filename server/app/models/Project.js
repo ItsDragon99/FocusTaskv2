@@ -1,5 +1,5 @@
 const { Schema, model } = require('mongoose');
-const Task = require('./Task');
+
 const ProjectSchema = new Schema({
     name: {
         type: String,
@@ -16,8 +16,9 @@ const ProjectSchema = new Schema({
     },
     members: [{
         type: Schema.Types.ObjectId,
-        ref: 'User'
-    }],
+        ref: 'User',
+        required: false
+    }],    
     created_at: {
         type: Date,
         default: Date.now
@@ -31,13 +32,11 @@ ProjectSchema.pre('save', function (next) {
     this.updated_at = Date.now();
     next();
 });
-
 ProjectSchema.pre('findOne', async function (next) {
     const projectId = this.getQuery()._id;
     this.tasks = await Task.find({ project: projectId }); 
     next();
 });
-
 
 const Project = model('Project', ProjectSchema);
 

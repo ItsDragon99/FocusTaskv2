@@ -34,9 +34,6 @@ const UserSchema = new Schema({
         type: String,
         required: false
     },
-    user_id: {
-        type: Types.ObjectId,
-    }
 });
 
 
