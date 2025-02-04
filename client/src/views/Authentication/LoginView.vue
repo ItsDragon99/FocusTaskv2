@@ -1,6 +1,7 @@
 <template>
     <main class="w-full h-screen flex flex-col items-center justify-center px-4 dark:bg-black">
         <div class="max-w-sm w-full text-gray-600 space-y-5 dark:text-gray-300">
+            
             <div class="text-center grid justify-center justify-items-center pb-8">
                 <Logo></Logo>
                 <div class="mt-5">
@@ -30,18 +31,10 @@
                         class="text-center text-[#206BDE] hover:text-[#67acfa] dark:text-indigo-400 dark:hover:text-indigo-300">Forgot
                         password?</a>
                 </div>
-                <button type="submit"
-                    class="w-full px-4 py-2 text-white font-medium bg-[#206BDE] hover:bg-[#2082de] active:bg-[#2082de] rounded-lg duration-150 dark:bg-indigo-600 dark:hover:bg-indigo-500 dark:active:bg-indigo-700">
-                    Sign in
-                </button>
+                <Button type="submit" mode='primary' title="Iniciar sesion" />
             </form>
 
-            <button @click="loginWithGoogle"
-                class="w-full flex items-center justify-center gap-x-3 py-2.5 border rounded-lg text-sm font-medium hover:bg-gray-50 duration-150 active:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800 dark:active:bg-gray-700">
-                <img src="https://raw.githubusercontent.com/sidiDev/remote-assets/7cd06bf1d8859c578c2efbfda2c68bd6bedc66d8/google-icon.svg"
-                    alt="Google" class="w-5 h-5" />
-                Continue with Google
-            </button>
+            <ButtonGoogle />
 
             <p class="text-center dark:text-gray-300">
                 Don't have an account?
@@ -61,9 +54,11 @@ import { userStore } from "@/stores/userStore";
 import { getAccount, saveAccount, removeAccount } from "@/helpers/accountLocalStorage";
 import Input from '@/components/Common/Input.vue';
 import CheckBox from '@/components/Common/CheckBox.vue';
+import Button from '@/components/Common/Button.vue';
+import ButtonGoogle from '@/components/Common/ButtonGoogle.vue';
 export default {
     components: {
-        Logo,
+        Logo, Button, ButtonGoogle,
         Input, CheckBox
     },
     data() {
@@ -109,14 +104,7 @@ export default {
                 console.log(err);
             }
         },
-        async loginWithGoogle() {
-            try {
-                const store = userStore();
-                await store.loginWithGoogle();
-            } catch (err) {
-                console.log(err);
-            }
-        }
+
     },
 
 }

@@ -1,6 +1,6 @@
 <template>
-    <main class="w-full h-screen min-w-96 flex flex-col items-center justify-center bg-gray-50 dark:bg-black sm:px-4">
-        <div class="w-full space-y-6 text-gray-600 dark:text-gray-300 sm:max-w-md">
+    <main class="w-full h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-black sm:px-4">
+        <div class="max-w-sm w-full text-gray-600 space-y-5 dark:text-gray-300">
             <div class="text-center grid justify-items-center">
                 <Logo></Logo>
                 <div class="mt-5 space-y-2">
@@ -17,40 +17,30 @@
                     </p>
                 </div>
             </div>
-            <div class="bg-white dark:bg-black  py-6 sm:p-6 sm:rounded-lg">
 
 
-                <form class="space-y-5" @submit.prevent="addNewUser">
-                    <div>
-                        <label class="font-medium dark:text-gray-300">Name</label>
-                        <Input type="text" required v-model="name" />
-                    </div>
-                    <div>
-                        <label class="font-medium dark:text-gray-300">Email</label>
-                        <Input type="email" required v-model="email" />
 
-                    </div>
-                    <div>
-                        <label class="font-medium dark:text-gray-300">Password</label>
-                        <Input type="password" required v-model="password" />
-                    </div>
-                    <button type="submit"
-                        class="w-full px-4 py-2 text-white font-medium bg-[#206BDE] hover:bg-[#2082de] active:bg-[#2082de] rounded-lg duration-150">
-                        Create account
-                    </button>
-                </form>
+            <form class="space-y-5" @submit.prevent="addNewUser">
+                <div>
+                    <label class="font-medium dark:text-gray-300">Name</label>
+                    <Input type="text" required v-model="name" />
+                </div>
+                <div>
+                    <label class="font-medium dark:text-gray-300">Email</label>
+                    <Input type="email" required v-model="email" />
 
-
-                <div class="mt-5">
-                    <button @click="loginWithGoogle"
-                        class="w-full flex items-center justify-center gap-x-3 py-2.5 mt-5 border dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 duration-150 active:bg-gray-100 dark:active:bg-gray-600">
-                        <img src="https://raw.githubusercontent.com/sidiDev/remote-assets/7cd06bf1d8859c578c2efbfda2c68bd6bedc66d8/google-icon.svg"
-                            alt="Google" class="w-5 h-5" />
-                        Continue with Google
-                    </button>
+                </div>
+                <div>
+                    <label class="font-medium dark:text-gray-300">Password</label>
+                    <Input type="password" required v-model="password" />
                 </div>
 
-            </div>
+                <Button mode="primary" type="submit" title="Crear cuenta" />
+            </form>
+
+
+            <ButtonGoogle />
+
         </div>
     </main>
 </template>
@@ -58,10 +48,12 @@
 import Logo from '@/components/Logo/Logo.vue';
 import { userStore } from "@/stores/userStore";
 import Input from '@/components/Common/Input.vue';
+import ButtonGoogle from '@/components/Common/ButtonGoogle.vue';
+import Button from '@/components/Common/Button.vue';
 export default {
     name: "App",
     components: {
-        Logo,
+        Logo, ButtonGoogle, Button,
         Input
     },
     data() {
