@@ -31,7 +31,6 @@ export const userStore = defineStore('user', {
         async loginWithGoogle() {
             try {
                 console.log('Logging in with Google');
-                // const response = await axios.get("api/auth/");
                 await loginWithGoogle();
                 return response.status;
             } catch (error) {

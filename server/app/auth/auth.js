@@ -49,7 +49,6 @@ exports.loginWithGoogle = async (req, res) => {
         const state = "some_state";
         const scopes = GOOGLE_OAUTH_SCOPES.join(" ");
         const GOOGLE_OAUTH_CONSENT_SCREEN_URL = `${GOOGLE_OAUTH_URL}?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${GOOGLE_CALLBACK_URL}&access_type=offline&response_type=code&state=${state}&scope=${scopes}`;
-
         res.redirect(GOOGLE_OAUTH_CONSENT_SCREEN_URL);
     } catch (error) {
         res.status(500).json({ message: error.message });
