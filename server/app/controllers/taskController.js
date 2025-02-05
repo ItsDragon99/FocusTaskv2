@@ -22,6 +22,18 @@ exports.getTaskByUUID = async (req, res) => {
 }
 
 
+exports.getTaskByProject = async (req, res) => {
+    const { id } = req.params;
+    try {
+        const todoList = await Task.find({ project: id });
+        if (!todoList.length) throw new Error('No available task found');
+        res.status(200).json(todoList);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+}
+
+
 exports.getAllTasksByUser = async (req, res) => {
     const { user } = req.params;
     try {
@@ -32,6 +44,7 @@ exports.getAllTasksByUser = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 }
+
 exports.createTask = async (req, res) => {
     const newTask = new Task(req.body);
     try {

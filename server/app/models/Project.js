@@ -32,11 +32,6 @@ ProjectSchema.pre('save', function (next) {
     this.updated_at = Date.now();
     next();
 });
-ProjectSchema.pre('findOne', async function (next) {
-    const projectId = this.getQuery()._id;
-    this.tasks = await Task.find({ project: projectId }); 
-    next();
-});
 
 const Project = model('Project', ProjectSchema);
 

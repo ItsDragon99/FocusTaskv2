@@ -1,5 +1,5 @@
 
-const { Schema, model, Types } = require('mongoose');
+const { Schema, model } = require('mongoose');
 const jwt = require('jsonwebtoken');
 const { hashPassword } = require('../helpers/passwordHelper');
 const { AUTH_SECRET } = require('../config/config');

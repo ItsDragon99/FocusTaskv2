@@ -14,7 +14,7 @@ exports.getAllProjects = async (req, res) => {
 exports.getProjectByUUID = async (req, res) => {
     const { id } = req.params;
     try {
-        const project = await Project.findOne({ _id: id }).populate('owner').populate('members'); 
+        const project = await Project.findOne({ _id: id }).populate('owner', 'name photo nickname email').populate('members', 'name photo nickname email');
         if (!project) throw new Error('Project not found');
         res.status(200).json(project);
     } catch (error) {
