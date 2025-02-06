@@ -22,7 +22,7 @@ router.get('/user/:id', authenticateToken, getAllTasksByUser);
 //* @access Protected
 //* @returns {Array} List of all tasks by project
 //* @throws {Error} If no tasks are found
-router.get('/project/:id', authenticateToken, getTaskByProject);
+router.get('/project/:projectUUID', authenticateToken, getTaskByProject);
 
 //* @route GET api/task/:id
 //* @desc Get task by id

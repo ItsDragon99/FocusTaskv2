@@ -35,7 +35,7 @@ const TaskSchema = new Schema({
         ref: 'User',
         required: false
     },
-    project: {
+    project_id: {
         type: Schema.Types.ObjectId,
         ref: 'Project',
         required: true
