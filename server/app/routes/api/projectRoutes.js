@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const router = Router();
 
-const {getAllProjects, getProjectByUUID, createProject, deleteProject, updateProject} = require('../../controllers/projectController');
+const {getAllProjects, getProjectByUUID, createProject, deleteProject, updateProject, getProjectByMember, getProjectByUser} = require('../../controllers/projectController');
 const {authenticateToken} = require('../../middleware/middleware');
 
 
@@ -40,5 +40,21 @@ router.put('/:id',authenticateToken, updateProject);
 //* @returns {Object} Project
 //* @throws {Error} If project cannot be deleted
 router.delete('/:id', authenticateToken, deleteProject);
+
+//* @route GET api/project/user/:id
+//* @desc Get project by user id
+//* @access Protected
+//* @returns {Array} List of projects
+//* @throws {Error} If no projects are found
+router.get('/user/:id', authenticateToken, getProjectByUser);
+
+
+//* @route GET api/project/member/:id
+//* @desc Get project by member id
+//* @access Protected
+//* @returns {Array} List of projects
+//* @throws {Error} If no projects are found
+router.get('/member/:id', authenticateToken, getProjectByMember);
+
 
 module.exports = router;
