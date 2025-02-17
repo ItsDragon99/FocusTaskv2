@@ -22,22 +22,16 @@ exports.getProjectByUUID = async (req, res) => {
     }
 }
 
-exports.getProjectByUser = async (req, res) => {
-    const { id } = req.params;
-    try {
-        const project = await Project.find({ owner: id }).populate('owner', 'name photo nickname email').populate('members', 'name photo nickname email');
-        if (!project) throw new Error('Project not found');
-        res.status(200).json(project);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
 
-exports.getProjectByMember = async (req, res) => {
+
+exports.getProjectByUser= async (req, res) => {
     const { id } = req.params;
     try {
-        const project = await Project.find({ members: id }).populate('owner', 'name photo nickname email').populate('members', 'name photo nickname email');
-        if (!project.length) throw new Error('Project not found');
+        var project = await Project.find({ owner: id }).populate('owner', 'name photo nickname email').populate('members', 'name photo nickname email');
+        if (!project.length) {
+            project = await Project.find({ members: id }).populate('owner', 'name photo nickname email').populate('members', 'name photo nickname email');
+        }
+        if (!project.length) throw new Error('No projects found');
         res.status(200).json(project);
     } catch (error) {
         res.status(500).json({ message: error.message });

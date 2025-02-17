@@ -1,12 +1,17 @@
 import { userStore } from "@/stores/userStore";
+import { projectStore } from "@/stores/projectStore";
 
 export default async function checkAuth(to, from, next) {
     const store = userStore();
+    const project = projectStore();
     try {
         console.log("Comprobando usuario logueado...");
         if (!store.getUser) {
             await store.getUserFromCookies();
+            await project.getProjectByUser(store.getUser.id);
             console.log("Usuario logueado:", store.getUser);
+            console.log("Proyectos del usuario:", project.getProjects);
+
         }
         else console.log("Usuario ya logueado:", store.getUser);
     } catch (error) {

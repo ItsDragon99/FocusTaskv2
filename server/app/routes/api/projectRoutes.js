@@ -49,12 +49,5 @@ router.delete('/:id', authenticateToken, deleteProject);
 router.get('/user/:id', authenticateToken, getProjectByUser);
 
 
-//* @route GET api/project/member/:id
-//* @desc Get project by member id
-//* @access Protected
-//* @returns {Array} List of projects
-//* @throws {Error} If no projects are found
-router.get('/member/:id', authenticateToken, getProjectByMember);
-
 
 module.exports = router;
