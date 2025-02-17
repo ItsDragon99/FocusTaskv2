@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const router = Router();
 const { authenticateToken } = require('../../middleware/middleware');
-const {getAllComments, getCommentByUUID, createComment} = require('../../controllers/commentController');
+const { getAllComments, getCommentByUUID, createComment, updateComment, deleteComment } = require('../../controllers/commentController');
 
 //* @route GET api/comment
 //* @desc Get all comments
@@ -25,29 +25,18 @@ router.get('/:id', authenticateToken, getCommentByUUID);
 //* @throws {Error} If comment is not saved
 router.post('/', authenticateToken, createComment);
 
-router.put('/:id', 
-    async (req, res) => {
-    const { id } = req.params;
-    try {
-        const updatedComment = await Comment.findByIdAndUpdate(id, req.body, { new: true });
-        if (!updatedComment) throw new Error('Error, comment not updated');
-        res.status(200).json(updatedComment);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
-);
+//* @route PUT api/comment/:id
+//* @desc Update a comment
+//* @access Protected
+//* @returns {Object} Comment
+//* @throws {Error} If comment is not updated
+router.put('/:id', authenticateToken, updateComment);
 
-
-router.delete(':id', async(req, res) =>{
-    const {id} = req.params;
-    try {
-        const removeComment = await Comment.findByIdAndDelete(id);
-        if(!removeComment) throw new Error('Eroor, comment not deleted');
-        res.status(200).send(removeComment);
-    } catch (error) {
-        res.status(500).json({message: error.message});
-    }
-});
+//* @route DELETE api/comment/:id
+//* @desc Delete a comment
+//* @access Protected
+//* @returns {Object} Comment
+//* @throws {Error} If comment is not deleted
+router.delete(':id', authenticateToken, deleteComment);
 
 module.exports = router;

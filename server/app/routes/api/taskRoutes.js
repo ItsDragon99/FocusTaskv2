@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const router = Router();
 const { authenticateToken } = require('../../middleware/middleware');
-const { getAllTasks, getTaskByUUID, getAllTasksByUser,  createTask, updateTask, deleteTask, getTaskByProject} = require('../../controllers/taskController');
+const { getAllTasks, getTaskByUUID, getAllTasksByUser,  createTask, updateTask, deleteTask, getTasksByProject} = require('../../controllers/taskController');
 
 //* @route GET api/task
 //* @desc Get all tasks
@@ -22,7 +22,7 @@ router.get('/user/:id', authenticateToken, getAllTasksByUser);
 //* @access Protected
 //* @returns {Array} List of all tasks by project
 //* @throws {Error} If no tasks are found
-router.get('/project/:projectUUID', authenticateToken, getTaskByProject);
+router.get('/project/:projectUUID', authenticateToken, getTasksByProject);
 
 //* @route GET api/task/:id
 //* @desc Get task by id
