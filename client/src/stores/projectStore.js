@@ -11,6 +11,8 @@ export const projectStore = defineStore('project', {
         async getProjectByUser(uuid) {
             try {
                 const response = await getProjectByUser(uuid);
+                if (!response.data.length)
+                    return [];
                 this.project = response.data;
                 return this.project;
             } catch (error) {
@@ -27,5 +29,6 @@ export const projectStore = defineStore('project', {
             }
             return { name: project.name, id: project._id, image: project.image }
         }),
+        hasProjects: (state) => state.project && state.project.length > 0,
     }
 });

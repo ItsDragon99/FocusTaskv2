@@ -41,16 +41,22 @@
             <ProjecIcon />
           </template>
 
+
+
           <template v-slot:item-list>
+
+            <div v-if="projects.length< 3" class="text-gray-500 dark:text-gray-300 px-4 py-2">
+              Nuevo Proyecto
+            </div>
+
             <SidebarItem v-for="project in projects" :to="{
               name: 'workspace-project',
-               params: { userId: user.id, projectId: project.id } 
+              params: { userId: user.id, projectId: project.id }
             }" :key="project.id" :text="project.name">
 
               <div class="flex items-center space-x-2">
                 <div class="w-4 h-4 md:w-6 md:h-6 rounded-full" :style="{ backgroundColor: project.image }"></div>
               </div>
-
             </SidebarItem>
           </template>
 
@@ -155,10 +161,13 @@ export default {
   setup() {
     const store = userStore();
     const storeProject = projectStore();
-    const projects = storeProject.getNameProjects;
-    const user = store.user;
 
- 
+    var projects = [];
+    if (storeProject.hasProjects) {
+      projects = storeProject.getNameProjects;
+    } const user = store.user;
+
+
     return { user, projects };
   },
   methods: {

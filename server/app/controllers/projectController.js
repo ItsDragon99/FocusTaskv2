@@ -31,7 +31,6 @@ exports.getProjectByUser= async (req, res) => {
         if (!project.length) {
             project = await Project.find({ members: id }).populate('owner', 'name photo nickname email').populate('members', 'name photo nickname email');
         }
-        if (!project.length) throw new Error('No projects found');
         res.status(200).json(project);
     } catch (error) {
         res.status(500).json({ message: error.message });
