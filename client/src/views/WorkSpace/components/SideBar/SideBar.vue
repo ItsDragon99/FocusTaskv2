@@ -40,6 +40,20 @@
           <template v-slot:icon>
             <ProjecIcon />
           </template>
+
+          <template v-slot:item-list>
+            <SidebarItem v-for="project in projects" :to="{
+              name: 'workspace-project',
+               params: { userId: user.id, projectId: project.id } 
+            }" :key="project.id" :text="project.name">
+
+              <div class="flex items-center space-x-2">
+                <div class="w-4 h-4 md:w-6 md:h-6 rounded-full" :style="{ backgroundColor: project.image }"></div>
+              </div>
+
+            </SidebarItem>
+          </template>
+
         </SidebarDropdown>
 
         <SidebarDropdown title="Herramientas">
@@ -107,17 +121,18 @@ import SidebarItem from "./SideBarItem.vue";
 import SidebarDropdown from "./SidebarDropDown.vue";
 import UserProfile from "../User/UserProfile.vue";
 
-
 import { HomeIcon, ProjecIcon, ToolsIcon, AccountIcon, InboxIcon, CalendarIcon, LogoutIcon, MyAccountIcon, SuscriptionIcon, TasksIcon } from "@/assets/icons/icons";
 
 import { userStore } from "@/stores/userStore";
+import { projectStore } from "@/stores/projectStore";
+
+
 export default {
   components: {
     Logo,
     SidebarItem,
     SidebarDropdown,
     UserProfile,
-
     HomeIcon,
     ProjecIcon,
     ToolsIcon,
@@ -139,8 +154,12 @@ export default {
   },
   setup() {
     const store = userStore();
+    const storeProject = projectStore();
+    const projects = storeProject.getNameProjects;
     const user = store.user;
-    return { user };
+
+ 
+    return { user, projects };
   },
   methods: {
     toggleSidebar() {

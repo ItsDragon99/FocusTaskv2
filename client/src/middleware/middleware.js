@@ -9,8 +9,8 @@ export default async function checkAuth(to, from, next) {
         if (!store.getUser) {
             await store.getUserFromCookies();
             await project.getProjectByUser(store.getUser.id);
-            console.log("Usuario logueado:", store.getUser);
-            console.log("Proyectos del usuario:", project.getProjects);
+            // console.log("Usuario logueado:", store.getUser);
+            // console.log("Proyectos del usuario:", project.getProjects);
 
         }
         else console.log("Usuario ya logueado:", store.getUser);

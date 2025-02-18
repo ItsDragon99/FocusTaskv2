@@ -18,7 +18,11 @@ const ProjectSchema = new Schema({
         type: Schema.Types.ObjectId,
         ref: 'User',
         required: false
-    }],    
+    }],
+    Image: {
+        type: String,
+        required: false
+    },    
     created_at: {
         type: Date,
         default: Date.now

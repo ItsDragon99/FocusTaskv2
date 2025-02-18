@@ -1,6 +1,7 @@
 import { getProjectByUser } from "@/api/projectApi";
 import { defineStore } from "pinia";
 import { ref } from "vue";
+import { randomColor } from "@/helpers/randomColor";
 
 export const projectStore = defineStore('project', {
     state: () => ({
@@ -20,5 +21,11 @@ export const projectStore = defineStore('project', {
     },
     getters: {
         getProjects: (state) => state.project,
+        getNameProjects: (state) => state.project.map(project => {
+            if (!project.image) {
+                project.image = randomColor();
+            }
+            return { name: project.name, id: project._id, image: project.image }
+        }),
     }
 });

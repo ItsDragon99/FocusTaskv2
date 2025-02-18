@@ -37,7 +37,11 @@ export default {
         const isActive = ref(false);
 
         watch(router.currentRoute, (newRoute) => {
-            isActive.value = newRoute.name === props.to.name;
+            if(props.to.params && props.to.params.projectId) {
+                isActive.value = newRoute.params.projectId === props.to.params.projectId;
+            } else {
+                isActive.value = newRoute.name === props.to.name;
+            }
         });
 
         return {
