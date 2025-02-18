@@ -3,7 +3,7 @@
 
 
   <div
-    class="flex md:h-screen md:min-h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e dark:border-gray-900 bg-white dark:bg-black">
+    class="overflow-y-auto flex md:h-screen md:min-h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e dark:border-gray-900 bg-white dark:bg-black">
 
 
     <div class="px-4 py-6 z-20">

@@ -110,7 +110,7 @@ const router = createRouter({
         {
           path: 'project/:projectId([a-fA-F0-9]+)?',
           name: 'workspace-project',
-          component: () => import('@/views/WorkSpace/Projects.vue'),
+          component: () => import('@/views/WorkSpace/Projects/Projects.vue'),
           meta: {
             title: "Project",
             workSpacePath: "workspace-project",
