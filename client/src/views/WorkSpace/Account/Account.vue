@@ -3,15 +3,11 @@
     <div
         class="w-full h-screen bg-slate-50 dark:bg-slate-900 flex flex-col items-center  justify-start overflow-y-auto ">
 
-        <div class="w-full  flex items-center justify-center" :style="{ backgroundColor: user.background || '' }">
+        <div class="w-full  flex items-end  justify-center" :style="{ backgroundColor: user.background || '' }">
 
-            <div class=" w-48 h-48     flex items-center justify-center  ">
-                <img v-if="user.photo" :src="user.photo" alt="user"
-                    class="-mb-20 shadow-lg border-4 border-gray-700 rounded-full w-48 h-48 object-cover" />
-                <p v-else
-                    class="-mb-20 shadow-lg border-4 border-gray-700 rounded-full w-48 h-48 object-cover text-gray-700  font-semibold">
-                    {{ user.name ? user.name.charAt(0).toUpperCase() : "N/A" }}
-                </p>
+            <div
+                class="w-56 h-56 shadow-lg border-4 border-gray-700 rounded-full object-cover text-gray-700 font-semibold flex items-center justify-center  transform translate-y-16 md:translate-y-11 mb-7 md:-mb-3">
+                <Avatar :user="user" />
             </div>
 
         </div>
@@ -91,12 +87,14 @@ import { ref, watch } from 'vue';
 import ThemeToggle from '@/components/Common/ThemeToggle.vue';
 import { userStore } from "@/stores/userStore";
 import { encodeFileAsBase64URL } from '@/helpers/imageBase64';
+import Avatar from '../components/User/Avatar.vue';
 import Button from '@/components/Common/Button.vue';
 import Input from '@/components/Common/Input.vue';
 import TextArea from '@/components/Common/TextArea.vue';
 export default {
     components: {
         ThemeToggle,
+        Avatar,
         Button,
         Input,
         TextArea

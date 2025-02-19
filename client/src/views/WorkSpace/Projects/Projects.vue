@@ -1,10 +1,17 @@
 <template>
-  <div class="w-full h-screen bg-slate-50 dark:bg-slate-900 flex flex-col items-center  justify-start overflow-y-auto ">
+  <div
+    class="w-full h-screen text-2xl font-semibold text-white bg-slate-50 dark:bg-slate-900 flex flex-col items-center  justify-start overflow-y-auto ">
     <Suspense>
       <template #default>
-        <h1 class="text-2xl font-semibold text-white">
-          {{ project.name }}
-        </h1>
+        <div>
+          <h1 class="">
+            {{ project.name }}
+          </h1>
+          <p>
+            {{ project }}
+            {{ project.description }}
+          </p>
+        </div>
       </template>
 
       <template #fallback>
@@ -23,7 +30,7 @@ export default {
   props: ["userId", "projectId"],
   data() {
     return {
-      project:{},
+      project: {},
       loading: false,
     };
   },
