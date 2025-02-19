@@ -1,7 +1,8 @@
-import { getProjectByUser } from "@/api/projectApi";
+import { getProjectByUser, getProjectByUUID } from "@/api/projectApi";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { randomColor } from "@/helpers/randomColor";
+import { logout } from "@/api/authApi";
 
 export const projectStore = defineStore('project', {
     state: () => ({
@@ -19,10 +20,20 @@ export const projectStore = defineStore('project', {
                 console.error('Error en getProjectByUser', error);
                 throw error;
             }
+        }, 
+        async logout() {
+            try {
+                this.project = null;
+            } catch (error) {
+                console.error('Error en logout', error);
+                throw error;
+            }
         }
+
     },
     getters: {
         getProjects: (state) => state.project,
+        getProjectByUUID: (state) => (uuid) => state.project.find(project => project._id === uuid),
         getNameProjects: (state) => state.project.map(project => {
             if (!project.image) {
                 project.image = randomColor();

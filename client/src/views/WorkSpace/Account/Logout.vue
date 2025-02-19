@@ -13,6 +13,7 @@
 
 <script>
 import { userStore } from "@/stores/userStore";
+import { projectStore } from "@/stores/projectStore";
 import Button from "@/components/Common/Button.vue";
 
 export default {
@@ -44,11 +45,15 @@ export default {
     methods: {
         async logout() {
             const store = userStore();
+            const storeProject = projectStore();
             const response = await store.logout();
+            
             if (response === 200) {
+                storeProject.logout();
                 this.$router.push('/login');
                 console.log('Sesión cerrada');
             }
+
         },
         deleteAccount() {
             console.log('Borrando cuenta...');
