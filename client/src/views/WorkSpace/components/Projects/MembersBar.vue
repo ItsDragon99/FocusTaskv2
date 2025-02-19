@@ -1,7 +1,7 @@
 <template>
-    <div class="bg-slate-50 dark:bg-slate-900 p-4 rounded-lg shadow-lg w-full max-w-md">
-        <h2 class="text-2xl font-semibold text-center">Members</h2>
-        <ul class="flex flex-wrap items-center justify-center mt-4 space-x-4">
+    <div class="bg-slate-50 dark:bg-slate-900 p-4 rounded-lg shadow-lg w-full ">
+        <h2 class="text-2xl font-semibold ">Members</h2>
+        <ul class="flex flex-wrap items-center  mt-4 space-x-4">
             <li v-for="member in members" :key="member._id" class="w-12 h-12">
                 <Avatar :user="member" />
             </li>

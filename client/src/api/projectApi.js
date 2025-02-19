@@ -11,4 +11,3 @@ export const updateProject = (project) => axios.put(`/api/project/${project.id}`
 
 export const deleteProject = (uuid) => axios.delete(`/api/project/${uuid}`);
 
-
