@@ -14,12 +14,17 @@ export const projectStore = defineStore('project', {
                 if (!response.data.length)
                     return [];
                 this.project = response.data;
+                this.project.forEach(project => {
+                    if (!project.image) {
+                        project.image = randomColor();
+                    }
+                });
                 return this.project;
             } catch (error) {
                 console.error('Error en getProjectByUser', error);
                 throw error;
             }
-        }, 
+        },
         async logout() {
             try {
                 this.project = null;
@@ -34,9 +39,6 @@ export const projectStore = defineStore('project', {
         getProjects: (state) => state.project,
         getProjectByUUID: (state) => (uuid) => state.project.find(project => project._id === uuid),
         getNameProjects: (state) => state.project.map(project => {
-            if (!project.image) {
-                project.image = randomColor();
-            }
             return { name: project.name, id: project._id, image: project.image }
         }),
         hasProjects: (state) => state.project && state.project.length > 0,

@@ -45,7 +45,7 @@
 
           <template v-slot:item-list>
 
-            <div v-if="projects.length< 3" class="text-gray-500 dark:text-gray-300 px-4 py-2">
+            <div v-if="projects.length < 3" class="text-gray-500 dark:text-gray-300 px-4 py-2">
               Nuevo Proyecto
             </div>
 
@@ -55,7 +55,8 @@
             }" :key="project.id" :text="project.name">
 
               <div class="flex items-center space-x-2">
-                <div class="w-4 h-4 md:w-6 md:h-6 rounded-full" :style="{ backgroundColor: project.image }"></div>
+                <div class="w-4 h-4 md:w-6 md:h-6 rounded-full" :style="{ backgroundColor: project.image }">
+                </div>
               </div>
             </SidebarItem>
           </template>
