@@ -2,8 +2,7 @@
   <div class="w-full h-screen text-2xl font-semibold text-white bg-slate-50 dark:bg-slate-900 flex flex-col p-4">
     <Suspense>
       <template #default>
-        <div>
-          {{ project }}
+        <div v-if="project" class="w-full h-full flex flex-col items-center justify-center">
           <h1 class="text-4xl mb-4">
             {{ project.name }}
           </h1>
@@ -29,6 +28,7 @@
             </ul>
           </div>
         </div>
+
       </template>
 
       <template #fallback>
@@ -49,18 +49,20 @@ export default {
   props: ["userId", "projectId"],
   data() {
     return {
+      project: {},
+      members: [],
       loading: false,
     };
   },
   setup(props) {
     const storeProject = projectStore();
     const project = ref({});
-    const members = ref([]);
-    const updateProject = (newVal) => {
+    const updateProject =  (newVal) => {
       console.log("newVal", newVal);
       project.value = storeProject.getProjectByUUID(newVal);
-      members.v
       console.log("project by id", project.value);
+
+
     };
     watch(() => props.projectId, updateProject, { immediate: true });
 
