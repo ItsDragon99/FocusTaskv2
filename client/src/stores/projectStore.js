@@ -2,7 +2,6 @@ import { getProjectByUser, getProjectByUUID } from "@/api/projectApi";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { randomColor } from "@/helpers/randomColor";
-import { logout } from "@/api/authApi";
 
 export const projectStore = defineStore('project', {
     state: () => ({
