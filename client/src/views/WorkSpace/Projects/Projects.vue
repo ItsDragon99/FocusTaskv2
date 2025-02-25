@@ -1,11 +1,16 @@
 <template>
   <div class="w-full h-screen overflow-y-auto p-6 bg-slate-100 dark:bg-slate-900 text-white flex flex-col">
+
     <div v-if="project" class="flex flex-col h-full space-y-5">
-      <header class="mb-6 flex flex-col items-center w-full space-y-6 border-b pb-4 border-gray-300 dark:border-gray-700">
-        <div v-if="project.photo" class="w-full">
-          <img :src="project.photo" alt="Project Photo" class="h-40 rounded-xl w-full shadow-md object-cover">
+      <header
+        class="mb-6 flex flex-col items-center w-full space-y-6 border-b pb-4 border-gray-300 dark:border-gray-700">
+        <div v-if="isColor(project.image)" :style="{ background: project.image }"
+          class="h-40 rounded-xl w-full shadow-md"></div>
+        <div v-else-if="project.image" class="w-full">
+          <img :src="project.image" alt="Project Photo" class="h-40 rounded-xl w-full shadow-md object-cover">
         </div>
-        <div v-else :style="[`background:${randomColor()}`]" class="h-40 rounded-xl w-full shadow-md"></div>
+
+
         <div class=" bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md flex flex-col  text-start w-full">
           <h1 class="text-4xl font-bold text-gray-900 dark:text-white">{{ project.name }}</h1>
           <p class="text-gray-500 dark:text-gray-300 text-lg">{{ project.description }}</p>
@@ -31,7 +36,12 @@
 
       <div class="flex-grow mt-6 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
         <h2 class="text-2xl font-semibold mb-4">Tasks</h2>
-        <TodoList />
+        <Suspense>
+          <TodoList :projectId="project._id" />
+          <template #fallback>
+            Loading...
+          </template>
+        </Suspense>
       </div>
     </div>
   </div>
@@ -42,8 +52,7 @@ import { projectStore } from "@/stores/projectStore";
 import { watch, ref } from "vue";
 import MembersBar from "../components/Projects/MembersBar.vue";
 import TodoList from "../components/Projects/TodoList.vue";
-import { dateFormat } from "@/helpers/dateFormat";
-import { randomColor } from "@/helpers/randomColor";
+import { isColor } from "@/helpers/randomColor";
 export default {
   name: "Projects",
   props: ["userId", "projectId"],
@@ -51,7 +60,7 @@ export default {
     MembersBar, TodoList
   },
   methods: {
-    randomColor
+    isColor,
   },
   setup(props) {
     const storeProject = projectStore();
@@ -62,7 +71,7 @@ export default {
       (newVal) => {
         if (newVal) {
           project.value = storeProject.getProjectByUUID(newVal) || null;
-          project.value.created_at = dateFormat(project.value.created_at);
+          console.log(project.value)
         }
       },
       { immediate: true }

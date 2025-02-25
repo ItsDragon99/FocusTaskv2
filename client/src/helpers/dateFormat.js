@@ -1,4 +1,4 @@
-export const dateFormat = (date) => {
+export  const  dateFormat = async (date) => {
     date = new Date(date)
     console.log(date.toLocaleString("es-ES"))
     // console.log(date.toLocaleDateString("es-ES") + " " + date.toLocaleTimeString("es-ES"))

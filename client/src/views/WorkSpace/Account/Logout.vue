@@ -45,10 +45,10 @@ export default {
     methods: {
         async logout() {
             const store = userStore();
-            const storeProject = projectStore();
             const response = await store.logout();
             
             if (response === 200) {
+                const storeProject = projectStore();
                 storeProject.logout();
                 this.$router.push('/login');
                 console.log('Sesión cerrada');

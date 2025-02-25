@@ -2,7 +2,7 @@ import { getProjectByUser, getProjectByUUID } from "@/api/projectApi";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { randomColor } from "@/helpers/randomColor";
-
+import { dateFormat } from "@/helpers/dateFormat";
 export const projectStore = defineStore('project', {
     state: () => ({
         project: ref(null),
@@ -14,11 +14,12 @@ export const projectStore = defineStore('project', {
                 if (!response.data.length)
                     return [];
                 this.project = response.data;
-                this.project.forEach(project => {
+                for (const project of this.project) {
                     if (!project.image) {
-                        project.image = randomColor();
+                        project.image = await randomColor();
                     }
-                });
+                    project.created_at = await dateFormat(project.created_at);
+                }
                 return this.project;
             } catch (error) {
                 console.error('Error en getProjectByUser', error);

@@ -58,6 +58,7 @@
                 <div class="w-4 h-4 md:w-6 md:h-6 rounded-full" :style="{ backgroundColor: project.image }">
                 </div>
               </div>
+              
             </SidebarItem>
           </template>
 
@@ -166,7 +167,8 @@ export default {
     var projects = [];
     if (storeProject.hasProjects) {
       projects = storeProject.getNameProjects;
-    } const user = store.user;
+    } 
+    const user = store.user;
 
 
     return { user, projects };

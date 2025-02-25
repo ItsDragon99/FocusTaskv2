@@ -1,5 +1,5 @@
 
-import { getTaskByUUID } from "@/api/taskApi";
+import { getTasksByProject } from "@/api/taskApi";
 
 export const fetchTaskbyUUID = async (uuid) => {
     try {
@@ -11,10 +11,11 @@ export const fetchTaskbyUUID = async (uuid) => {
     }
 }
 
-export const fetchTaskByProject = async (uuid) => {
+export const fetchTasksByProject = async (uuid) => {
     try {
-        const response = await getTaskByProject(uuid);
-        return response.data;
+        const response = await getTasksByProject(uuid);
+        const {data} = response
+        return data;
     } catch (error) {
         console.error('Error en fetchTaskByProject', error);
         throw error;
