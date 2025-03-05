@@ -1,53 +1,58 @@
 <template>
-    <div class="flex">
-      <section v-draggable="[
-        list1,
-        {
-          animation: 150,
-          ghostClass: 'ghost',
-          group: 'people',
-          onUpdate,
-          onAdd,
-          onRemove
-        }
-      ]" class="flex flex-col hover: gap-2 p-4 w-300px h-300px m-auto bg-gray-500/5 rounded overflow-auto"
-        style="cursor: grab;" @mousedown="e => e.target.style.cursor = 'grabbing'"
-        @mouseup="e => e.target.style.cursor = 'grab'">
-        <div v-for="item in list1" :key="item.id" class="h-30 bg-gray-500/5 rounded p-3">
-          {{ item.name }}
+  <div class="flex items-center justify-center gap-4 w-full h-full p-4">
+    <div class="flex-1 h-full grid gap-4 bg-slate-700 p-4 rounded">
+      <h1 class="text-white text-center">Pendientes</h1>
+      <section 
+        v-draggable="[pending, { animation: 150, ghostClass: 'ghost', group: 'tasks', onUpdate, onAdd, onRemove }]"
+        class="flex flex-col gap-2 p-4 min-h-[300px] flex-1 bg-gray-500/5 rounded overflow-auto"
+        style="cursor: grab;"
+        @mousedown="e => e.target.style.cursor = 'grabbing'"
+        @mouseup="e => e.target.style.cursor = 'grab'"
+      >
+        <div v-for="item in pending" :key="item.id" class="h-12 bg-gray-500/5 rounded p-3 text-white">
+          {{ item.title }}
         </div>
       </section>
-      <section v-draggable="[
-        list2,
-        {
-          animation: 150,
-          ghostClass: 'ghost',
-          group: 'people',
-          onUpdate,
-          onAdd,
-          onRemove
-        }
+    </div>
 
-      ]" class="flex flex-col gap-2 p-4 w-300px h-300px m-auto bg-gray-500/5 rounded overflow-auto" style="cursor: grab;"
-        @mousedown="e => e.target.style.cursor = 'grabbing'" @mouseup="e => e.target.style.cursor = 'grab'">
-        <div v-for="item in list2" :key="item.id" class="h-30 bg-gray-500/5 rounded p-3">
-          {{ item.name }}
+    <div class="flex-1 h-full grid gap-4 bg-slate-600 p-4 rounded">
+      <h1 class="text-white text-center">En Progreso</h1>
+      <section 
+        v-draggable="[inProgress, { animation: 150, ghostClass: 'ghost', group: 'tasks', onUpdate, onAdd, onRemove }]"
+        class="flex flex-col gap-2 p-4 min-h-[300px] flex-1 bg-gray-500/5 rounded overflow-auto"
+        style="cursor: grab;"
+        @mousedown="e => e.target.style.cursor = 'grabbing'"
+        @mouseup="e => e.target.style.cursor = 'grab'"
+      >
+        <div v-for="item in inProgress" :key="item.id" class="h-12 bg-gray-500/5 rounded p-3 text-white">
+          {{ item.title }}
         </div>
       </section>
+    </div>
 
+    <div class="flex-1 h-full grid gap-4 bg-slate-500 p-4 rounded">
+      <h1 class="text-white text-center">Completadas</h1>
+      <section 
+        v-draggable="[completed, { animation: 150, ghostClass: 'ghost', group: 'tasks', onUpdate, onAdd, onRemove }]"
+        class="flex flex-col gap-2 p-4 min-h-[300px] flex-1 bg-gray-500/5 rounded overflow-auto"
+        style="cursor: grab;"
+        @mousedown="e => e.target.style.cursor = 'grabbing'"
+        @mouseup="e => e.target.style.cursor = 'grab'"
+      >
+        <div v-for="item in completed" :key="item.id" class="h-12 bg-gray-500/5 rounded p-3 text-white">
+          {{ item.title }}
+        </div>
+      </section>
     </div>
-    <div class="flex justify-between">
-      <preview-list :list="list1" />
-      <preview-list :list="list2" />
-    </div>
+  </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import { vDraggable } from 'vue-draggable-plus'
-
 import { fetchTasksByProject } from '@/services/projectServices';
-var list = ref()
+import { categorizeTasksByProgress } from '@/helpers/taskHelpers';
+import { watch, ref } from 'vue';
+
 const props = defineProps({
   projectId: {
     type: String,
@@ -55,34 +60,23 @@ const props = defineProps({
   }
 });
 
-list.value = await fetchTasksByProject(props.projectId);
+var pending = ref([]);
+var inProgress = ref([]);
+var completed = ref([]);
 
-console.log(list.value)
+watch(() => props.projectId, async (newVal) => {
+  const tasks = await fetchTasksByProject(newVal);
+  const {pending, inProgress, completed} = categorizeTasksByProgress(tasks);
+  pending.value = pending;
+  inProgress.value = inProgress;
+  completed.value = completed;
 
-const list1 = ref([
-  {
-    name: 'Joao',
-    id: '1'
-  },
-  {
-    name: 'Jean',
-    id: '2'
-  },
-  {
-    name: 'Johanna',
-    id: '3'
-  },
-  {
-    name: 'Juan',
-    id: '4'
-  }
-])
-const list2 = ref(
-  list1.value.map(item => ({
-    name: `${item.name}-2`,
-    id: `${item.id}-2`
-  }))
-)
+}, { immediate: true });
+
+console.log(pending)
+  console.log(inProgress)
+  console.log(completed)
+
 function onUpdate() {
   console.log('update')
 }

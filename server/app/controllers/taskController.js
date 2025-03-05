@@ -26,7 +26,9 @@ exports.getTasksByProject = async (req, res) => {
     const { projectUUID } = req.params;
     try {
         const todoList = await Task.find({ project_id: projectUUID });
-        if (!todoList.length) {};
+        if (!todoList.length) {
+            throw new Error('No available task found');
+        };
         res.status(200).json(todoList);
     } catch (error) {
         res.status(500).json({ message: error.message });
