@@ -1,7 +1,7 @@
 const express = require('express')
 const app = express()
 require('dotenv').config();
-const mongoConnection = require('./config/db')
+const mongoConnection = require('./app/config/db')
 
 
 const cors = require('cors')
@@ -16,22 +16,26 @@ const cors = require('cors')
 
 const bodyParser = require('body-parser')
 const cookies= require('cookie-parser')
-const TaskRoute = require('./routes/api/taskRoutes')
-const CommentRoute = require('./routes/api/commentRoutes')
-const UserRoute = require('./routes/api/userRoutes')
-const ProjectRoute = require('./routes/api/projectRoutes')
+const TaskRoute = require('./app/routes/api/taskRoutes')
+const CommentRoute = require('./app/routes/api/commentRoutes')
+const UserRoute = require('./app/routes/api/userRoutes')
+const ProjectRoute = require('./app/routes/api/projectRoutes')
 
-const Auth = require('./routes/api/authRoutes')
+const Auth = require('./app/routes/api/authRoutes')
 
 const path = require('path')
 
-app.use(bodyParser.json())
-app.use(bodyParser.urlencoded({ extended: true }))
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
+
 app.use(cookies())
 app.use(cors())
 // app.use(cors(corsOptions))
+//* Para acceder a los arhcivos publico
+app.use('/public', express.static(path.join(__dirname, 'public')));
 
-mongoConnection();
+
+mongoConnection(); 
 app.use('/api/Task', TaskRoute)
 app.use('/api/Comment', CommentRoute);
 app.use('/api/User', UserRoute);

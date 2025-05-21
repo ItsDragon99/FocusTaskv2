@@ -8,9 +8,9 @@
 
 <script>
 
-import Hero from '@/components/Landing/About/Hero.vue';
-import About from '@/components/Landing/About/About.vue';
-import Team from '@/components/Landing/About/Team.vue';
+import Hero from './components/About/Hero.vue';
+import About from './components/About/About.vue';
+import Team from './components/About/Team.vue';
 
 export default {
     name:'Home',

@@ -6,7 +6,7 @@
 
 <script>
 
-import Pricing from '@/components/Landing/Prices/Pricing.vue';
+import Pricing from './components/Prices/Pricing.vue';
 
 export default {
     name:'Home',

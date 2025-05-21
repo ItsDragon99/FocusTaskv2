@@ -1,12 +1,13 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/Landing/HomeView.vue'
+import { createRouter, createWebHistory, useRoute } from 'vue-router'
 import AppLayout from "../layouts/AppLayout.vue"
 import BlankLayout from '../layouts/BlankLayout.vue'
 import TaskLayout from '@/layouts/TaskLayout.vue'
 import checkAuth from '@/middleware/middleware'
 
+
+
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(),
   routes: [
     {
       path: '/',
@@ -15,7 +16,7 @@ const router = createRouter({
         title: "Home",
         layout: AppLayout
       },
-      component: HomeView
+      component: () => import('../views/Landing/HomeView.vue')
     },
     {
       path: '/features',
@@ -49,9 +50,12 @@ const router = createRouter({
       name: 'login',
       meta: {
         title: "Login",
-        layout: BlankLayout
+        layout: BlankLayout,
+        requiresAuth: true,
+
       },
-      component: () => import('../views/Auth/LoginView.vue')
+
+      component: () => import('../views/Authentication/LoginView.vue')
     },
     {
 
@@ -59,19 +63,63 @@ const router = createRouter({
       name: 'signup',
       meta: {
         title: "Sign Up",
-        layout: BlankLayout
+        layout: BlankLayout,
+        requiresAuth: true,
       },
-      component: () => import('../views/Auth/SignUpView.vue')
+
+      component: () => import('@/views/Authentication/SignUpView.vue')
     },
     {
-      path: '/my-workspace/:id',
-      name: 'workspace',
-      meta: {
-        title: "Workspace",
-        layout: TaskLayout
-      },
-    component: () => import('../views/WokSpace/MySpaceView.vue')
-    }, 
+      path: '/my-workspace/:userId([a-fA-F0-9]+)?',
+      component: TaskLayout,
+      meta: { requiresAuth: true },
+      children: [
+        {
+          path: '',
+          name: 'workspace-home',
+          component: () => import('@/views/WorkSpace/Home.vue'),
+          props: true,
+          meta: {
+            title: "My Workspace",
+            workSpacePath: "workspace-home",
+            requiresAuth: true,
+          },
+        },
+        {
+          path: 'account',
+          name: 'workspace-account',
+          component: () => import('@/views/WorkSpace/Account/Account.vue'),
+          meta: {
+            title: "My Account",
+            workSpacePath: "workspace-account",
+            requiresAuth: true,
+          },
+          props: true,
+        },
+        {
+          path: 'logout',
+          name: 'workspace-logout',
+          component: () => import('@/views/WorkSpace/Account/Logout.vue'),
+          meta: {
+            title: "Logout",
+            workSpacePath: "workspace-logout",
+            requiresAuth: true,
+          },
+          props: true,
+        },
+        {
+          path: 'project/:projectId([a-fA-F0-9]+)?',
+          name: 'workspace-project',
+          component: () => import('@/views/WorkSpace/Projects/Projects.vue'),
+          meta: {
+            title: "Project",
+            workSpacePath: "workspace-project",
+            requiresAuth: true,
+          },
+          props: true,
+        }
+      ],
+    },
     {
       path: '/:pathMatch(.*)*',
       name: '404',
@@ -84,9 +132,12 @@ const router = createRouter({
   ]
 })
 
-// router.beforeEach((to, from, next) => {
-//   const isAuthenticated = localStorage.getItem('auth_token') ? true : false
-//   checkAuth(next, isAuthenticated)
-// });
+router.beforeEach(async (to, from, next) => {
+  if (to.meta.requiresAuth) {
+    await checkAuth(to, from, next);
+  } else {
+    next();
+  }
+});
 
 export default router
