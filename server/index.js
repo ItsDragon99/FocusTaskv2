@@ -31,7 +31,7 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.use(cookies())
 app.use(cors())
 // app.use(cors(corsOptions))
-//* Para acceder a los arhcivos publico
+//* For accessing the public folder
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
 

@@ -22,14 +22,18 @@
 
         <div class="basis-1/3 w-full bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md flex flex-col items-center">
           <h2 class="text-2xl font-semibold mb-4">Owner</h2>
-          <img :src="project.owner.photo" alt="Owner Photo" class="w-20 h-20 rounded-full shadow-lg mb-3 object-cover">
+
+          <div class="w-20 h-20">
+            <Avatar :user="project.owner" />
+          </div>
+
           <p class="text-lg font-medium text-gray-900 dark:text-white">{{ project.owner.name }}</p>
           <p class="text-gray-500 dark:text-gray-300 text-sm">{{ project.owner.email }}</p>
         </div>
 
         <div class="basis-2/3 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md col-span-2">
           <h2 class="text-2xl font-semibold mb-4">Team Members</h2>
-          <MembersBar v-if="project.members?.length" :members="project.members" />
+          <MembersBar  :members="project.members" />
         </div>
 
       </div>
@@ -52,12 +56,13 @@ import { projectStore } from "@/stores/projectStore";
 import { watch, ref } from "vue";
 import MembersBar from "../components/Projects/MembersBar.vue";
 import TodoList from "../components/Projects/TodoList.vue";
+import Avatar from "../components/User/Avatar.vue"
 import { isColor } from "@/helpers/randomColor";
 export default {
   name: "Projects",
   props: ["userId", "projectId"],
   components: {
-    MembersBar, TodoList
+    MembersBar, TodoList, Avatar
   },
   methods: {
     isColor,
