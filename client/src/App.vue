@@ -1,10 +1,7 @@
 <template>
-  <div id="app">
-    <component :is="$route.meta.layout || 'div'">
-      <router-view></router-view>
-    </component>
-  </div>
+  <router-view />
 </template>
+
 
 <script>
 export default {

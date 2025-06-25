@@ -42,7 +42,7 @@
                 <router-link :to="{ name: 'signup' }">
                     <span
                         class="font-medium text-[#206BDE] hover:text-[#2082de] dark:text-indigo-400 dark:hover:text-indigo-300">
-                        Inicia sesion
+                        Registrate
                     </span>
                 </router-link>
             </p>
