@@ -53,10 +53,10 @@
 import Logo from '@/components/Logo/Logo.vue';
 import { userStore } from "@/stores/userStore";
 import { getAccount, saveAccount, removeAccount } from "@/helpers/accountLocalStorage";
-import Input from '@/components/Common/Input.vue';
-import CheckBox from '@/components/Common/CheckBox.vue';
-import Button from '@/components/Common/Button.vue';
-import ButtonGoogle from '@/components/Common/ButtonGoogle.vue';
+import Input from '@/components/Common/Inputs/Input.vue';
+import CheckBox from '@/components/Common/Inputs/CheckBox.vue';
+import Button from '@/components/Common/Buttons/Button.vue';
+import ButtonGoogle from '@/components/Common/Buttons/ButtonGoogle.vue';
 export default {
     components: {
         Logo, Button, ButtonGoogle,

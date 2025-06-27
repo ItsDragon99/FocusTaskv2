@@ -14,7 +14,7 @@
 <script>
 import { userStore } from "@/stores/userStore";
 import { projectStore } from "@/stores/projectStore";
-import Button from "@/components/Common/Button.vue";
+import Button from "@/components/Common/Buttons/Button.vue";
 
 export default {
     components: {

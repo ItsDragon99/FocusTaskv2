@@ -84,13 +84,13 @@
 
 <script>
 import { ref, watch } from 'vue';
-import ThemeToggle from '@/components/Common/ThemeToggle.vue';
+import ThemeToggle from '@/components/Common/Buttons/ThemeToggle.vue';
 import { userStore } from "@/stores/userStore";
 import { encodeFileAsBase64URL } from '@/helpers/imageBase64';
 import Avatar from '../components/User/Avatar.vue';
-import Button from '@/components/Common/Button.vue';
-import Input from '@/components/Common/Input.vue';
-import TextArea from '@/components/Common/TextArea.vue';
+import Button from '@/components/Common/Buttons/Button.vue';
+import Input from '@/components/Common/Inputs/Input.vue';
+import TextArea from '@/components/Common/Inputs/TextArea.vue';
 export default {
     components: {
         ThemeToggle,

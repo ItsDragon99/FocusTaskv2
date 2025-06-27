@@ -47,9 +47,9 @@
 <script>
 import Logo from '@/components/Logo/Logo.vue';
 import { userStore } from "@/stores/userStore";
-import Input from '@/components/Common/Input.vue';
-import ButtonGoogle from '@/components/Common/ButtonGoogle.vue';
-import Button from '@/components/Common/Button.vue';
+import Input from '@/components/Common/Inputs/Input.vue';
+import ButtonGoogle from '@/components/Common/Buttons/ButtonGoogle.vue';
+import Button from '@/components/Common/Buttons/Button.vue';
 export default {
     name: "App",
     components: {
