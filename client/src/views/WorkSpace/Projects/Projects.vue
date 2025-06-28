@@ -33,7 +33,7 @@
 
         <div class="basis-2/3 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md col-span-2">
           <h2 class="text-2xl font-semibold mb-4">Team Members</h2>
-          <MembersBar  :members="project.members" />
+          <MembersBar :members="project.members" />
         </div>
 
       </div>

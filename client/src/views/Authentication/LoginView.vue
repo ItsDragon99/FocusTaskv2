@@ -3,7 +3,9 @@
         <div class="max-w-sm w-full text-gray-600 space-y-5 dark:text-gray-300">
 
             <div class="text-center grid justify-center justify-items-center pb-8">
-                <Logo></Logo>
+                <router-link class="flex items-center justify-between" to="/">
+                    <Logo></Logo>
+                </router-link>
                 <div class="mt-5">
                     <h3 class="text-gray-800 text-2xl font-bold sm:text-3xl dark:text-gray-100">
                         Iniciar sesion en tu cuenta

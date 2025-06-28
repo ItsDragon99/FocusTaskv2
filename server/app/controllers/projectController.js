@@ -24,13 +24,12 @@ exports.getProjectByUUID = async (req, res) => {
 
 
 
-exports.getProjectByUser= async (req, res) => {
+exports.getProjectByUser = async (req, res) => {
     const { id } = req.params;
     try {
-        var project = await Project.find({ owner: id }).populate('owner', 'name photo nickname email').populate('members', 'name photo nickname email');
-        if (!project.length) {
-            project = await Project.find({ members: id }).populate('owner', 'name photo nickname email').populate('members', 'name photo nickname email');
-        }
+        let project = await Project.find({ owner: id })
+            .populate('owner', 'name photo nickname email')
+            .populate('members', 'name photo nickname email');
         res.status(200).json(project);
     } catch (error) {
         res.status(500).json({ message: error.message });

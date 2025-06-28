@@ -42,8 +42,8 @@
 
           <template v-slot:item-list>
 
-            <div v-if="projects.length < 3" class="text-gray-500 dark:text-gray-300 px-4 py-2">
-              Nuevo Proyecto
+            <div v-if="projects.length < 3">
+              <NewProject />
             </div>
 
             <SidebarItem v-for="project in projects" :to="{
@@ -55,7 +55,7 @@
                 <div class="w-4 h-4 md:w-6 md:h-6 rounded-full" :style="{ backgroundColor: project.image }">
                 </div>
               </div>
-              
+
             </SidebarItem>
           </template>
 
@@ -130,7 +130,7 @@ import { HomeIcon, ProjecIcon, ToolsIcon, AccountIcon, InboxIcon, CalendarIcon, 
 
 import { userStore } from "@/stores/userStore";
 import { projectStore } from "@/stores/projectStore";
-
+import NewProject from "../Projects/NewProject.vue";
 
 export default {
   components: {
@@ -147,7 +147,8 @@ export default {
     LogoutIcon,
     MyAccountIcon,
     SuscriptionIcon,
-    TasksIcon
+    TasksIcon,
+    NewProject
 
   },
   data() {
@@ -164,7 +165,7 @@ export default {
     var projects = [];
     if (storeProject.hasProjects) {
       projects = storeProject.getNameProjects;
-    } 
+    }
     const user = store.user;
 
 

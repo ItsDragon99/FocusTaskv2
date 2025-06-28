@@ -1,18 +1,13 @@
-@keyframes workspace-square-in-hesitate {
+@keyframes square-in-hesitate-center {
   0% {
     clip-path: inset(100% 100% 100% 100%);
     opacity: 0;
-    transform: scale(0.85);
+    transform: scale(1.1);
   }
   40% {
-    clip-path: inset(50% 50% 50% 50%);
-    opacity: 0.6;
-    transform: scale(0.9);
-  }
-  70% {
-    clip-path: inset(10% 10% 10% 10%);
-    opacity: 1;
-    transform: scale(0.98);
+    clip-path: inset(30% 30% 30% 30%);
+    opacity: 0.5;
+    transform: scale(1.03);
   }
   100% {
     clip-path: inset(0% 0% 0% 0%);
@@ -21,34 +16,41 @@
   }
 }
 
+@keyframes square-out-hesitate-center {
+  0% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    transform: scale(1);
+  }
+  60% {
+    clip-path: inset(30% 30% 30% 30%);
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  100% {
+    clip-path: inset(100% 100% 100% 100%);
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
 .workspace-transition-enter-active {
-  animation: workspace-square-in-hesitate 0.7s cubic-bezier(0.33, 1, 0.68, 1)
-    both;
-  transition: none;
+  animation: square-in-hesitate-center 0.7s cubic-bezier(0.33, 1, 0.68, 1) both;
 }
 
-.workspace-transition-enter-from {
-  opacity: 0;
-  clip-path: inset(100% 100% 100% 100%);
-  transform: scale(0.85);
-}
-
-.workspace-transition-enter-to {
-  opacity: 1;
-  clip-path: inset(0% 0% 0% 0%);
-  transform: scale(1);
-}
 .workspace-transition-leave-active {
-  animation: workspace-square-in-hesitate 0.7s reverse cubic-bezier(0.33, 1, 0.68, 1) both;
-  transition: none;
+  animation: square-out-hesitate-center 0.7s cubic-bezier(0.33, 1, 0.68, 1) both;
 }
-.workspace-transition-leave-from {
-  opacity: 1;
-  clip-path: inset(0% 0% 0% 0%);
-  transform: scale(1);
-}
+
+.workspace-transition-enter-from,
 .workspace-transition-leave-to {
   opacity: 0;
+  transform: scale(1.1);
   clip-path: inset(100% 100% 100% 100%);
-  transform: scale(0.85);
+}
+
+.workspace-transition-enter-to,
+.workspace-transition-leave-from {
+  opacity: 1;
+  transform: scale(1);
+  clip-path: inset(0% 0% 0% 0%);
 }

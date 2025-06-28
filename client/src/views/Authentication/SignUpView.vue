@@ -2,7 +2,9 @@
     <main class="w-full h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-black sm:px-4">
         <div class="max-w-sm w-full text-gray-600 space-y-5 dark:text-gray-300">
             <div class="text-center grid justify-items-center">
-                <Logo></Logo>
+                <router-link class="flex items-center justify-between" to="/">
+                    <Logo></Logo>
+                </router-link>
                 <div class="mt-5 space-y-2">
                     <h3 class="text-gray-800 dark:text-gray-100 text-2xl font-bold sm:text-3xl">
                         Create an account
