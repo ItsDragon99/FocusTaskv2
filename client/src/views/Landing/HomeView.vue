@@ -1,8 +1,10 @@
 <template>
-    <Hero></Hero>
-    <Features></Features>
-    <Testimonial></Testimonial>
-    <CTA></CTA>
+    <main>
+        <Hero></Hero>
+        <Features></Features>
+        <Testimonial></Testimonial>
+        <CTA></CTA>
+    </main>
 </template>
 
 <script>

@@ -35,7 +35,6 @@
                         </button>
                     </router-link>
 
-
                 </li>
 
                 <li class="flex items-center ">
@@ -49,10 +48,6 @@
                 </li>
 
             </ul>
-
-
-
-
 
             <button class="p-4 lg:hidden" @click="optionsNav = !optionsNav">
                 <svg v-if="!optionsNav" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"

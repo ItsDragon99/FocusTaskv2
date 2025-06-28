@@ -1,7 +1,7 @@
 <template>
     <main class="w-full h-screen flex flex-col items-center justify-center px-4 dark:bg-black">
         <div class="max-w-sm w-full text-gray-600 space-y-5 dark:text-gray-300">
-            
+
             <div class="text-center grid justify-center justify-items-center pb-8">
                 <Logo></Logo>
                 <div class="mt-5">
@@ -28,7 +28,7 @@
 
                     </div>
                     <a href="javascript:void(0)"
-                        class="text-center text-[#206BDE] hover:text-[#568cdb] transform ease-out duration-500  ">
+                        class="text-center text-[#206BDE] dark:text-[#67acfa] transition-colors duration-300 hover:text-[#174a96] dark:hover:text-[#3b82f6] underline underline-offset-2 cursor-pointer ">
                         ¿Olvidaste tu contraseña?
                     </a>
                 </div>
@@ -41,7 +41,7 @@
                 ¿No tienes una cuenta?
                 <router-link :to="{ name: 'signup' }">
                     <span
-                        class="font-medium text-[#206BDE] hover:text-[#2082de] dark:text-indigo-400 dark:hover:text-indigo-300">
+                        class="font-medium text-[#206BDE] dark:text-[#67acfa] transition-colors duration-300 hover:text-[#174a96] dark:hover:text-[#3b82f6] underline underline-offset-2 cursor-pointer">
                         Registrate
                     </span>
                 </router-link>

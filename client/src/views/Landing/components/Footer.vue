@@ -9,7 +9,8 @@
           class="flex items-center justify-center md:justify-between ">
           <Logo></Logo>
         </a>
-        <p class="mt-2 pr-3 text-sm text-black dark:text-white">Todo lo que necesitas para organizarte y mantenerte al día, en un solo
+        <p class="mt-2 pr-3 text-sm text-black dark:text-white">Todo lo que necesitas para organizarte y mantenerte al
+          día, en un solo
           lugar.</p>
       </div>
 
@@ -34,10 +35,10 @@
 
         <div class="flex items-center">
           <p class="text-sm text-center text-white sm:text-left mr-4">
-            ©2024 FocusTask
+            @{{ date }} FocusTask
           </p>
 
-         
+
         </div>
 
         <span class="inline-flex justify-center mt-2 sm:ml-auto sm:mt-0 sm:justify-start">
@@ -97,8 +98,11 @@ export default {
           items: ['Terms of use', 'Privacy policy', 'Cookie policy']
         }
       ],
+      date: ""
     };
   },
-
+  mounted() {
+    this.date = new Date().getFullYear();
+  }
 };
 </script>

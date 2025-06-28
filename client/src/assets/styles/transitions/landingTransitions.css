@@ -1,0 +1,37 @@
+@keyframes square-out-hesitate {
+  0% {
+    clip-path: inset(100% 100% 100% 100%);
+    opacity: 0;
+  }
+  50% {
+    clip-path: inset(30% 30% 30% 30%);
+    opacity: 0.3;
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+}
+
+@keyframes square-in-hesitate {
+  0% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  50% {
+    clip-path: inset(30% 30% 30% 30%);
+    opacity: 0.3;
+  }
+  100% {
+    clip-path: inset(100% 100% 100% 100%);
+    opacity: 0;
+  }
+}
+
+.landing-transition-enter-active {
+  animation: square-out-hesitate 0.5s ease forwards;
+}
+.landing-transition-leave-active {
+  animation: square-in-hesitate 0.5s ease forwards;
+}
+

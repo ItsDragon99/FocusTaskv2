@@ -10,7 +10,8 @@
                     <p class="">
                         Already have an account?
                         <router-link to="/login">
-                            <a class="font-medium text-[#206BDE] dark:text-[#67acfa] hover:text-[#67acfa]">
+                            <a
+                                class="text-[#206BDE] dark:text-[#67acfa] transition-colors duration-300 hover:text-[#174a96] dark:hover:text-[#3b82f6] underline underline-offset-2 cursor-pointer">
                                 Log in
                             </a>
                         </router-link>

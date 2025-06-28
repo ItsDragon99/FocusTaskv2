@@ -11,8 +11,8 @@ export const authRoutes = [
                 meta: {
                     title: "Login",
                     layout: BlankLayout,
-                    requiresAuth: true,
-                    transition: "fade"
+                    transitionName: 'auth-transition',
+                    requiresAuth: true
                 },
                 component: () => import('../views/Authentication/LoginView.vue')
             },
@@ -22,8 +22,8 @@ export const authRoutes = [
                 meta: {
                     title: "Sign Up",
                     layout: BlankLayout,
-                    requiresAuth: true,
-                    transition: "fade"
+                    transitionName: 'auth-transition',
+                    requiresAuth: true
                 },
                 component: () => import('@/views/Authentication/SignUpView.vue')
             },
@@ -33,7 +33,7 @@ export const authRoutes = [
                 meta: {
                     title: "Page Not Found",
                     layout: BlankLayout,
-                    transition: "fade"
+                    transitionName: 'auth-transition',
                 },
                 component: () => import('../views/404View.vue')
             }

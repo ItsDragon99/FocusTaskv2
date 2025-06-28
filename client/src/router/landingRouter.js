@@ -1,4 +1,4 @@
-import AppLayout from '../layouts/AppLayout.vue'
+import AppLayout from '../layouts/LandingLayout.vue'
 
 export const landingRoutes = [
   {
@@ -9,25 +9,37 @@ export const landingRoutes = [
         path: '',
         name: 'home',
         component: () => import('../views/Landing/HomeView.vue'),
-        meta: { title: 'Home', transition: 'slide-bg' }
+        meta: {
+          title: 'Home',
+          transitionName: "landing-transition",
+        }
       },
       {
         path: 'features',
         name: 'features',
         component: () => import('../views/Landing/FeaturesView.vue'),
-        meta: { title: 'Features', transition: 'slide-bg' }
+        meta: {
+          title: 'Features',
+          transitionName: "landing-transition",
+        }
       },
       {
         path: 'about',
         name: 'about',
         component: () => import('../views/Landing/AboutView.vue'),
-        meta: { title: 'About', transition: 'slide-bg' }
+        meta: {
+          title: 'About',
+          transitionName: "landing-transition",
+        }
       },
       {
         path: 'prices',
         name: 'prices',
         component: () => import('../views/Landing/PricingView.vue'),
-        meta: { title: 'Prices', transition: 'slide-bg' }
+        meta: {
+          title: 'Prices',
+          transitionName: "landing-transition",
+        }
       }
     ]
   }

@@ -1,0 +1,28 @@
+@keyframes square-in-top-right {
+  from {
+    clip-path: inset(0 0 100% 100%);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes square-out-top-right {
+  from {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 100% 100%);
+    opacity: 0;
+  }
+}
+
+.auth-transition-enter-active {
+  animation: square-in-top-right 1s cubic-bezier(0.25, 1, 0.3, 1) both;
+}
+.auth-transition-leave-active {
+  animation: square-out-top-right 1s cubic-bezier(0.25, 1, 0.3, 1) both;
+}
