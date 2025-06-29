@@ -8,8 +8,18 @@
             </button>
         </template>
         <template v-slot:content>
-            <Input :required="true" placeholder="Ingresa " />
-            <Button mode="primary" title="Crear Proyecto" @action="closeModal" />
+            <form @submit.prevent="handleSubmit">
+                <Input v-model="project.name.value" :required="true" placeholder="Nombre del proyecto" />
+
+                <Input v-model="project.description.value" placeholder="Descripción del proyecto" label="Descripción" />
+
+                <div>
+                    <label for="image" class="block text-sm mb-1">Foto:</label>
+                    <Input type="file" @change="project.image" />
+                </div> --
+
+                <Button mode="primary" title="Crear Proyecto" type="submit" />
+            </form>
         </template>
     </Modal>
 </template>
@@ -30,5 +40,28 @@ const openModal = () => {
 
 const closeModal = () => {
     modal.show = false;
+};
+
+
+const project = reactive({
+    name: {
+        type: String,
+        value: ''
+    },
+    description: {
+        type: String,
+        value: ''
+    },
+    image: {
+        type: File
+    },
+    members: {
+        type: Array,
+        default: () => []
+    }
+})
+
+const handleSubmit = () => {
+    console.log('Proyecto creado:', project);
 };
 </script>

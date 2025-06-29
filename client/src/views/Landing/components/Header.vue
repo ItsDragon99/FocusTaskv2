@@ -7,7 +7,8 @@
             </router-link>
 
             <ul class="hidden md:flex h-[2vw]  justify-center items-center">
-                <li class="flex items-center w-auto justify-between " v-for="(item) in items.slice(0, 4)" :key="item.index">
+                <li class="flex items-center w-auto justify-between " v-for="(item) in items.slice(0, 4)"
+                    :key="item.index">
                     <router-link :to="item.ref">
                         <p rel="noopener noreferrer" v-if="item.name != 'Home'"
                             :class="actualRoute === itemLowerCase(item.name) ? 'bg-[#246FE0] text-white rounded-lg' : ''"
@@ -18,7 +19,7 @@
                 </li>
             </ul>
 
-            <ul class=" flex-shrink-0  items-center  hidden space-x-2 bg lg:flex">
+            <ul class="flex-shrink-0  items-center  hidden space-x-2 bg lg:flex">
                 <li>
                     <router-link :to="items[4].ref">
                         <button
@@ -38,7 +39,6 @@
                 </li>
 
                 <li class="flex items-center ">
-                    <!-- Aqui se agrega el componente que estaba en el footer -->
                     <DarkToggle></DarkToggle>
                     <select @change="" class="ml-4 p-2 rounded-lg text-gray-700 dark:bg-black dark:text-white">
                         <option value="en">English</option>
@@ -49,23 +49,31 @@
 
             </ul>
 
-            <button class="p-4 lg:hidden" @click="optionsNav = !optionsNav">
-                <svg v-if="!optionsNav" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor" class="w-6 h-6 dark:text-gray-300">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
-                    </path>
-                </svg>
-                <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                    class="w-6 h-6 text-blue-500">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 4v16M12 4v16M18 4v16">
-                    </path>
-                </svg>
-            </button>
+
+            <div class="p-4 space-x-5 lg:hidden">
+                <DarkToggle />
+                <button class="lg:hidden" @click="optionsNav = !optionsNav">
+                    <svg v-if="!optionsNav" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" class="w-6 h-6 dark:text-gray-300">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16">
+                        </path>
+                    </svg>
+                    <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        class="w-6 h-6 text-blue-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 4v16M12 4v16M18 4v16">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+
 
 
         </nav>
 
-        <div v-if="optionsNav" class="md:hidden flex flex-col items-center bg-white dark:bg-black h-auto w-full z-10">
+        <nav v-if="optionsNav" class="md:hidden flex flex-col items-center bg-white dark:bg-black h-auto w-full z-10">
             <ul class="text-center w-1/4">
                 <li class="" v-for="(item) in items.slice(0, 6)"
                     :class="actualRoute === itemLowerCase(item.name) ? 'bg-[#246FE0] text-white w-full rounded' : ''"
@@ -77,7 +85,7 @@
                     </router-link>
                 </li>
             </ul>
-        </div>
+        </nav>
 
 
     </header>

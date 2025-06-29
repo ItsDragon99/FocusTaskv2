@@ -1,0 +1,23 @@
+@keyframes circle-in-center {
+  from {
+    clip-path: circle(0%);
+  }
+  to {
+    clip-path: circle(125%);
+  }
+}
+@keyframes circle-out-center {
+  from {
+    clip-path: circle(125%);
+  }
+  to {
+    clip-path: circle(0%);
+  }
+}
+
+.modal-transition-enter-active {
+  animation: circle-in-center 0.8s ease-in-out forwards;
+}
+.modal-transition-leave-active {
+  animation: circle-out-center 0.8s ease-in-out forwards;
+}

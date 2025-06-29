@@ -1,6 +1,7 @@
 @import url(./landingTransitions.css);
 @import url(./authTransitions.css);
 @import url(./workspaceTransition.css);
+@import url(./modalTransitions.css);
 .page-wrapper {
   position: relative;
   overflow: hidden;
