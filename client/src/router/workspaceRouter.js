@@ -18,6 +18,17 @@ export const workspaceRoutes = [
                 },
             },
             {
+                path: 'calendar',
+                name: 'workspace-calendar',
+                component: () => import('@/views/WorkSpace/Tools/Calendar.vue'),
+                meta:{
+                    title: "Calendar",
+                    workSpacePath: "workspace-calendar",
+                    requiresAuth: true,
+                }
+
+            },
+            {
                 path: 'account',
                 name: 'workspace-account',
                 component: () => import('@/views/WorkSpace/Account/Account.vue'),
