@@ -71,7 +71,7 @@
               <TasksIcon />
             </SidebarItem>
 
-            <SidebarItem text="Calendario">
+            <SidebarItem text="Calendario" :to="{ name: 'workspace-calendar' }">
               <CalendarIcon />
             </SidebarItem>
 
