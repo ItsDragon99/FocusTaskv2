@@ -2,7 +2,7 @@ const { Router } = require('express');
 const router = Router();
 
 const {getAllProjects, getProjectByUUID, createProject, deleteProject, updateProject, getProjectByMember, getProjectByUser} = require('../../controllers/projectController');
-const {authenticateToken} = require('../../middleware/middleware');
+const {authenticateToken} = require('../../middleware/authMiddleware');
 
 
 //* @route GET api/project

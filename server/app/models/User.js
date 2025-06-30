@@ -3,28 +3,39 @@ const { Schema, model } = require('mongoose');
 const jwt = require('jsonwebtoken');
 const { hashPassword } = require('../helpers/passwordHelper');
 const { AUTH_SECRET } = require('../config/config');
+const BaseModelSchema = require('./BaseModel')
+const { EMAIL_REGEX, HEX_COLOR_REGEX, URL_REGEX } = require('../utils/regexUtils')
 
 const UserSchema = new Schema({
     name: {
         type: String,
-        required: true
+        required: [true, "The name field is required."],
     },
     email: {
         type: String,
-        required: true,
-        unique: true
+        required: [true, "The email field is required."],
+        unique: true,
+        match: [
+            EMAIL_REGEX,
+            "Please fill a valid email address"
+        ]
     },
     password: {
         type: String,
-        required: false
+        required: false,
     },
     biography: {
         type: String,
-        required: false
+        required: false,
+
     },
     background: {
         type: String,
-        required: false
+        required: false,
+        match: [
+            HEX_COLOR_REGEX,
+            "Please fill a valid hex color code"
+        ],
     },
     nickname: {
         type: String,
@@ -32,25 +43,16 @@ const UserSchema = new Schema({
     },
     photo: {
         type: String,
-        required: false
+        required: false,
+        match: [
+            URL_REGEX
+        ]
     },
 });
 
-
+UserSchema.add(BaseModelSchema);
 
 UserSchema.methods.generateToken = function () {
-    // const { _doc: { password, _id, ...userWithoutPassword } } = this;
-    // const userWithId = { ...userWithoutPassword, id: _id };
-    // const userFinal = {
-    //     name: userWithId.name || '',
-    //     email: userWithId.email || '',
-    //     biography: userWithId.biography || '',
-    //     background: userWithId.background || '',
-    //     nickname: userWithId.nickname || '',
-    //     photo: userWithId.photo || '',
-    //     id: userWithId.id || ''
-    // };
-
     const token = jwt.sign({ id: this._id }, AUTH_SECRET, {
         expiresIn: '7d',
     });

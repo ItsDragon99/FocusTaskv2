@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const router = Router();
-const { authenticateToken } = require('../../middleware/middleware');
+const { authenticateToken } = require('../../middleware/authMiddleware');
 const { getAllTasks, getTaskByUUID, getAllTasksByUser,  createTask, updateTask, deleteTask, getTasksByProject} = require('../../controllers/taskController');
 
 //* @route GET api/task

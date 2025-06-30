@@ -1,7 +1,7 @@
 const {Router} = require('express');
 const router = Router();
 
-const {authenticateToken} = require('../../middleware/middleware');
+const {authenticateToken} = require('../../middleware/authMiddleware');
 const {getAllMessages, getMessageByUUID, createMessage, updateMessage, deleteMessage} = require('../../controllers/messageController');
 
 

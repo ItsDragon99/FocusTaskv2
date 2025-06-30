@@ -1,7 +1,7 @@
 const User = require('../models/User');
 
 
-const { getUserFromCookies } = require('../middleware/middleware');
+const { getUserFromCookies } = require('../middleware/authMiddleware');
 
 
 const {
