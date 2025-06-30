@@ -1,12 +1,11 @@
-const { handleErrorResponse } = require('./handleErrorUtils');
+const { handleErrorResponse } = require('./handleErrorResponseUtils');
 const { handleSuccessResponse } = require('./handleSuccessResponseUtils');
 
 const tryCatchHttpUtil = async (fn, res, next, meta) => {
     try {
         const data = await fn();
-        var status = (data != null || data != undefined) ? 200 : 201;
-        var message = status === 200 ? 'Successful API call' : 'No data found';
-        return handleSuccessResponse(res, data, message, status, meta);
+        const status = chooseStatus(data, meta);
+        return handleSuccessResponse(res, { data, status, meta });
     } catch (err) {
         const error = handleErrorResponse(err);
         return next(error);
@@ -22,5 +21,26 @@ const tryCatchRawUtil = async (fn) => {
         return [error, null];
     }
 };
+const chooseStatus = (data, meta = {}) => {
+    const { method = 'GET', created = false, isAsync = false } = meta;
+
+    const isEmpty = (
+        data === null ||
+        data === undefined ||
+        (Array.isArray(data) && data.length === 0) ||
+        (typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length === 0)
+    );
+
+    if (isAsync) return 202;
+    if (created) return 201;
+    if (isEmpty) return 204;
+    if (method === 'GET') return 204;
+    if (method === 'DELETE') return 204;
+    if (method === 'PUT' || method === 'PATCH') return 204;
+
+    return 200;
+};
+
+
 
 module.exports = { tryCatchHttpUtil, tryCatchRawUtil };

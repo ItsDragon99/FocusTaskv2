@@ -1,53 +1,51 @@
 const User = require('../models/User');
 const { saveImage } = require('../helpers/imageHelper');
-const { extractPassword } = require('../helpers/passwordHelper');
 const { tryCatchHttpUtil } = require('../utils/tryCatchUtils');
 
-// exports.getAllUsers = async (req, res) => {
-//     try {
-//         const userList = await User.find();
-//         if (!userList.length) throw new Error('No available users');
-//         res.status(200).json(userList);
-//     } catch (error) {
-//         res.status(500).json({ message: error.message });
-//     }
-// };
 exports.getAllUsers = async (req, res, next) => {
-    return tryCatchHttpUtil(() => User.find(), res, next, meta = "Users");
-};
-exports.getUserByUUID = async (req, res) => {
-    const id = req.params.id;
-    try {
-
-        const userFound = await User.findById(id);
-        if (!userFound) throw new Error('No available user with this UUID');
-        res.status(200).json({ "User found:": userFound });
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-};
-
-exports.updateUser = async (req, res) => {
-    const id = req.params.id;
-    try {
-        const photo = req.body.photo ? req.body.photo : null;
-        let path = null;
-        if (photo !== null && photo.includes('data:image')) {
-            path = await saveImage(req, photo, id);
-            req.body.photo = path;
-        } else {
-            req.body.photo = photo;
+    return tryCatchHttpUtil(
+        async () => User.find(),
+        res, next, meta = {
+            method: 'GET',
+            entity: 'user',
         }
-        const updatedUser = await User.findByIdAndUpdate(id, req.body, { new: true });
-        if (!updatedUser) throw new Error('No available user with this UUID');
-        res.status(200).json({ user: updatedUser });
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: error.message });
-    }
+    );
 };
 
+exports.getUserByUUID = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const id = req.params.id;
+            User.findById(id)
+        },
+        res, next, meta = {
+            method: 'GET',
+            entity: 'user'
+        }
+    )
+}
 
+exports.updateUser = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const id = req.params.id;
+            const photo = req.body.photo ?? null;
+            let imagePath = null;
+            if (photo && photo.includes('data:image')) {
+                imagePath = await saveImage(req, photo, id);
+                req.body.photo = imagePath;
+            } else {
+                req.body.photo = photo;
+            }
+            const updatedUser = await User.findByIdAndUpdate(id, req.body, { new: true });
+            return updatedUser;
+        },
+        res, next, meta = {
+            method: 'PUT',
+            entity: 'user'
+        }
+    );
+};
 exports.deleteUser = async (req, res) => {
     const id = req.params.id;
     try {
