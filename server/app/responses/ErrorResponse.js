@@ -1,7 +1,7 @@
-class AppError extends Error {
+class ErrorResponse extends Error {
     constructor(message, status = 500, type = 'INTERNAL_ERROR', meta = null) {
         super(message);
-        this.name = 'AppError';
+        this.name = 'ErrorResponse';
         this.status = status;
         this.type = type;
         this.meta = meta;
@@ -9,4 +9,4 @@ class AppError extends Error {
     }
 }
 
-module.exports = { AppError };
+module.exports = { ErrorResponse };

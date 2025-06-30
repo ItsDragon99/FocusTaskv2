@@ -3,7 +3,6 @@ const { Schema, model } = require('mongoose');
 const jwt = require('jsonwebtoken');
 const { hashPassword } = require('../helpers/passwordHelper');
 const { AUTH_SECRET } = require('../config/config');
-const BaseModelSchema = require('./BaseModel')
 const { EMAIL_REGEX, HEX_COLOR_REGEX, URL_REGEX } = require('../utils/regexUtils')
 
 const UserSchema = new Schema({
@@ -48,9 +47,8 @@ const UserSchema = new Schema({
             URL_REGEX
         ]
     },
-});
+}, { timestamps: true });
 
-UserSchema.add(BaseModelSchema);
 
 UserSchema.methods.generateToken = function () {
     const token = jwt.sign({ id: this._id }, AUTH_SECRET, {

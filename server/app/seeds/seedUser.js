@@ -1,7 +1,7 @@
 const { connectDBForSeed } = require('../config/db')
 const User = require("../models/User");
 const { USER_MOCKS } = require("./mocks/userMocks.json");
-const messageSeedSuccesFull = require("../utils/messagesSuccesfullUtils");
+const messageSeedSuccesFull = require("../utils/messagesSeedersUtils");
 
 const seedUsers = async () => {
     await User.deleteMany();

@@ -1,7 +1,7 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
 const { MONGO_URI } = require('./config');
-const { tryCatchUtil } = require('../utils/tryCatchUtils');
+const { tryCatchRawUtil } = require('../utils/tryCatchUtils');
 
 const connectToDatabase = async () => {
     try {
@@ -21,14 +21,14 @@ const connectToDatabase = async () => {
 };
 
 const connectDBForSeed = async (funSeed) => {
-    const [error, data] = await tryCatchUtil(
+    const [error, data] = await tryCatchRawUtil(
         async () => {
             await connectToDatabase();
             await funSeed();
             await mongoose.connection.close();
         }
     )
-    console.log("Error in connectDBForSeed:", error);
+    if (error) console.log("❌ Error during seeding:", error)
 }
 
 module.exports = { connectToDatabase, connectDBForSeed }; 

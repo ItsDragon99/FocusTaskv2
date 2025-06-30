@@ -1,16 +1,19 @@
 const User = require('../models/User');
 const { saveImage } = require('../helpers/imageHelper');
 const { extractPassword } = require('../helpers/passwordHelper');
+const { tryCatchHttpUtil } = require('../utils/tryCatchUtils');
 
-
-exports.getAllUsers = async (req, res) => {
-    try {
-        const userList = await User.find();
-        if (!userList.length) throw new Error('No available users');
-        res.status(200).json(userList);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+// exports.getAllUsers = async (req, res) => {
+//     try {
+//         const userList = await User.find();
+//         if (!userList.length) throw new Error('No available users');
+//         res.status(200).json(userList);
+//     } catch (error) {
+//         res.status(500).json({ message: error.message });
+//     }
+// };
+exports.getAllUsers = async (req, res, next) => {
+    return tryCatchHttpUtil(() => User.find(), res, next, meta = "Users");
 };
 exports.getUserByUUID = async (req, res) => {
     const id = req.params.id;
