@@ -4,7 +4,8 @@
   "main": "index.js",
   "scripts": {
     "server": "nodemon index.js ",
-    "seed:User": "node ./app/seeds/userSeed.js"
+    "seed:User": "node ./app/seeds/userSeed.js",
+    "seed:Project": "node ./app/seeds/projectSeed.js"
   },
   "keywords": [],
   "author": "",

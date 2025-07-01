@@ -1,7 +1,8 @@
 const User = require('../models/User');
 const { saveImageHelper } = require('../helpers/imageHelper');
 const { tryCatchHttpUtil } = require('../utils/tryCatchUtils');
-const { ErrorResponse } = require('../responses/ErrorResponse')
+const { ErrorResponse } = require('../responses/ErrorResponse');
+
 exports.getAllUsers = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
@@ -17,7 +18,7 @@ exports.getAllUsers = async (req, res, next) => {
 exports.getUserByUUID = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
-            const id = req.params.id;
+            const { id } = req.params;
             return User.findById(id)
         },
         res, next, meta = {
@@ -84,13 +85,3 @@ exports.searchUser = async (req, res, next) => {
         }
     )
 }
-// exports.searchUser = async (req, res) => {
-//     const query = req.query;
-//     try {
-//         const searchUser = await User.find(query);
-//         if (!searchUser.length) throw new Error('No available user with this query');
-//         res.status(200).json({ user: searchUser });
-//     } catch (error) {
-//         res.status(500).json({ message: error.message });
-//     }
-// }

@@ -1,39 +1,64 @@
 const Project = require('../models/Project');
+const { tryCatchHttpUtil, tryCatchRawUtil } = require("../utils/tryCatchUtils")
+
+exports.getAllProjects = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            return Project.find();
+        },
+        res, next, meta = {
+            method: 'GET',
+            entity: 'project',
+        }
+    );
+};
+
+exports.getProjectByUUID = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { id } = req.params;
+            const project = await Project.findOne({ _id: id })
+                .populate('owner', 'name photo nickname email')
+                .populate('members', 'name photo nickname email');
+            return project;
+        },
+        res, next, meta = {
+            method: 'GET/UUID',
+            entity: 'project',
+        }
+    );
+};
 
 
-exports.getAllProjects = async (req, res) => {
-    try {
-        const projectList = await Project.find();
-        if (!projectList.length) throw new Error('No available projects')
-        res.status(200).json(projectList);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
 
-exports.getProjectByUUID = async (req, res) => {
-    const { id } = req.params;
-    try {
-        const project = await Project.findOne({ _id: id }).populate('owner', 'name photo nickname email').populate('members', 'name photo nickname email');
-        if (!project) throw new Error('Project not found');
-        res.status(200).json(project);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
+exports.getProjectByUser = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { id } = req.params;
+            return Project.find({ owner: id })
+                .populate('owner', 'name photo nickname email')
+                .populate('members', 'name photo nickname email');
+        },
+        res, next, meta = {
+            method: 'GET/BY_USER',
+            entity: 'project',
+        }
+    );
+};
 
-
-
-exports.getProjectByUser = async (req, res) => {
-    const { id } = req.params;
-    try {
-        let project = await Project.find({ owner: id })
-            .populate('owner', 'name photo nickname email')
-            .populate('members', 'name photo nickname email');
-        res.status(200).json(project);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+exports.getMyProjects = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { id } = req.user
+            return Project.find({ owner: id })
+                .populate('owner', 'name photo nickname email')
+                .populate('members', 'name photo nickname email');
+        },
+        res, next, meta = {
+            method: 'GET/BY_USER',
+            entity: 'project',
+        }
+    )
 }
 
 exports.createProject = async (req, res) => {
@@ -46,26 +71,46 @@ exports.createProject = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 }
+exports.createProject = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const project = await new Project(req.body).save();
+            return project;
+        },
+        res, next, meta = {
+            method: 'POST',
+            entity: 'project',
+            created: true
+        }
+    );
+};
 
-exports.updateProject = async (req, res) => {
-    const { id } = req.params;
-    try {
-        const updatedProject = await Project.findByIdAndUpdate(id, req.body
-            , { new: true });
-        if (!updatedProject) throw new Error('Error, project not updated');
-        res.status(200).json({ updatedProject });
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
+exports.updateProject = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { id } = req.params;
+            return await Project.findByIdAndUpdate(
+                id, req.body, {
+                new: true,
+                runValidators: true
+            });
+        },
+        res, next, meta = {
+            method: 'PUT',
+            entity: 'project',
+        }
+    );
+};
 
-exports.deleteProject = async (req, res) => {
-    const { id } = req.params;
-    try {
-        const removedProject = await Project.findByIdAndDelete(id);
-        if (!removedProject) throw new Error('Error, project not deleted');
-        res.status(200).send(removedProject);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
+exports.deleteProject = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { id } = req.params;
+            return await Project.findByIdAndDelete(id);
+        },
+        res, next, meta = {
+            method: 'DELETE',
+            entity: 'project',
+        }
+    );
+};

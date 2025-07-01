@@ -1,8 +1,8 @@
 const { Router } = require('express');
 const router = Router();
 
-const {getAllProjects, getProjectByUUID, createProject, deleteProject, updateProject, getProjectByMember, getProjectByUser} = require('../../controllers/projectController');
-const {authenticateToken} = require('../../middleware/authMiddleware');
+const { getAllProjects, getProjectByUUID, createProject, deleteProject, updateProject, getMyProjects, getProjectByUser } = require('../../controllers/projectController');
+const { authenticateToken } = require('../../middleware/authMiddleware');
 
 
 //* @route GET api/project
@@ -17,7 +17,7 @@ router.get('/', authenticateToken, getAllProjects);
 //* @access Protected
 //* @returns {Object} Project
 //* @throws {Error} If no project is found
-router.get('/:id',authenticateToken, getProjectByUUID);
+router.get('/:id', authenticateToken, getProjectByUUID);
 
 //* @route POST api/project
 //* @desc Create a new project
@@ -32,7 +32,7 @@ router.post('/', authenticateToken, createProject);
 //* @access Protected
 //* @returns {Object} Project
 //* @throws {Error} If project cannot be updated
-router.put('/:id',authenticateToken, updateProject);
+router.put('/:id', authenticateToken, updateProject);
 
 //* @route DELETE api/project/:id
 //* @desc Delete a project
@@ -41,12 +41,15 @@ router.put('/:id',authenticateToken, updateProject);
 //* @throws {Error} If project cannot be deleted
 router.delete('/:id', authenticateToken, deleteProject);
 
+router.get('/user/my-projects', authenticateToken, getMyProjects)
+
 //* @route GET api/project/user/:id
 //* @desc Get project by user id
 //* @access Protected
 //* @returns {Array} List of projects
 //* @throws {Error} If no projects are found
 router.get('/user/:id', authenticateToken, getProjectByUser);
+
 
 
 

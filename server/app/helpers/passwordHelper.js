@@ -1,24 +1,33 @@
 const { SHA3 } = require('sha3');
-
+const { tryCatchRawUtil } = require('../utils/tryCatchUtils');
+const { SHA3_REGEX } = require("../utils/regexUtils");
+const { ErrorResponse } = require('../responses/ErrorResponse')
 exports.hashPassword = async (password) => {
-    try {
-        if (exports.isHashed(password)) return password;
-        const hash = new SHA3(512);
-        hash.update(password);
-        return hash.digest('hex');
-    } catch (error) {
-        console.error(error);
-    }
+    const [error, data] = await tryCatchRawUtil(
+        async () => {
+            if (exports.isHashed(password)) return password;
+            const hash = new SHA3(512);
+            return hash.update(password).digest('hex');
+        }
+    )
+    if (error)
+        throw error;
+    else
+        return data;
 };
 exports.comparePassword = async (password, hash) => {
-    try {
-        const newHash = await exports.hashPassword(password);
-        return newHash === hash;
-    } catch (error) {
-        console.error(error);
-    }
+    const [error, data] = await tryCatchRawUtil(
+        async () => {
+            const COMPARE_HASH = await exports.hashPassword(password);
+            if (COMPARE_HASH !== hash)
+                throw new ErrorResponse("The password does not match with the database", 401, "PASSWORD_MISMATCH");
+            return true;
+        }
+    );
+    if (error) throw error;
+    return data;
 };
+
 exports.isHashed = (password) => {
-    const sha3Regex = /^[a-f0-9]{128}$/;
-    return sha3Regex.test(password);
+    return SHA3_REGEX.test(password);
 };

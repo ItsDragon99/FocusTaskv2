@@ -1,0 +1,19 @@
+const { connectDBForSeed } = require('../config/db')
+const Project = require("../models/Project");
+const { PROJECTS_MOCKS } = require("./mocks/projectMocks.json");
+const messageSeedSuccesFull = require("../utils/messagesSeedersUtils");
+
+const seedProjects = async () => {
+    await Project.deleteMany();
+    console.log(messageSeedSuccesFull("projects", "deleted"));
+    await Project.insertMany(
+        PROJECTS_MOCKS.map(user => ({
+            name: user.name,
+            description: user.description,
+            owner: user.owner
+        }))
+    );
+    console.log(messageSeedSuccesFull("projects", "seeded"));
+};
+
+connectDBForSeed(seedProjects);

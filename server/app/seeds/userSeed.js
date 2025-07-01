@@ -6,6 +6,10 @@ const messageSeedSuccesFull = require("../utils/messagesSeedersUtils");
 const seedUsers = async () => {
     await User.deleteMany();
     console.log(messageSeedSuccesFull("users", "deleted"));
+    // USER_MOCKS.map( 
+    //     user =>
+    //     console.log(user.email)
+    // )
     await User.insertMany(
         USER_MOCKS.map(user => ({
             name: user.name,
@@ -18,10 +22,4 @@ const seedUsers = async () => {
     console.log(messageSeedSuccesFull("users", "seeded"));
 };
 
-const SEED_USERS_ACTION = async () => {
-    await connectDBForSeed(
-        seedUsers
-    );
-}
-
-SEED_USERS_ACTION()
+connectDBForSeed(seedUsers);
