@@ -1,7 +1,8 @@
 const { handleErrorResponse } = require('./handleErrorResponseUtils');
 const { handleSuccessResponse } = require('./handleSuccessResponseUtils');
+const { ErrorResponse } = require('../responses/ErrorResponse')
 
-const tryCatchHttpUtil = async (fn, res, next, meta) => {
+const tryCatchHttpUtil = async (fn, res, next, meta = {}) => {
     try {
         const data = await fn();
         const status = chooseStatus(data, meta);
@@ -11,6 +12,7 @@ const tryCatchHttpUtil = async (fn, res, next, meta) => {
         return next(error);
     }
 };
+
 
 const tryCatchRawUtil = async (fn) => {
     try {
@@ -22,25 +24,29 @@ const tryCatchRawUtil = async (fn) => {
     }
 };
 const chooseStatus = (data, meta = {}) => {
-    const { method = 'GET', created = false, isAsync = false } = meta;
+    const {
+        method = 'GET',
+        created = false,
+        isAsync = false,
+        entity = 'resource'
+    } = meta;
 
-    const isEmpty = (
-        data === null ||
-        data === undefined ||
+    const isEmpty =
+        data == null ||
         (Array.isArray(data) && data.length === 0) ||
-        (typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length === 0)
-    );
+        (typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length === 0);
+
+    if (isEmpty) {
+        if (['PUT', 'PATCH', 'DELETE', 'GET/UUID'].includes(method)) {
+            throw new ErrorResponse(`${entity} not found`, 404);
+        }
+    } else if (['PUT', 'PATCH', 'DELETE'].includes(method)) {
+        return 204;
+    }
 
     if (isAsync) return 202;
     if (created) return 201;
-    if (isEmpty) return 204;
-    if (method === 'GET') return 204;
-    if (method === 'DELETE') return 204;
-    if (method === 'PUT' || method === 'PATCH') return 204;
-
     return 200;
 };
-
-
 
 module.exports = { tryCatchHttpUtil, tryCatchRawUtil };
