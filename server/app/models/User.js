@@ -4,6 +4,13 @@ const jwt = require('jsonwebtoken');
 const { hashPassword } = require('../helpers/passwordHelper');
 const { AUTH_SECRET } = require('../config/config');
 const { EMAIL_REGEX, HEX_COLOR_REGEX, URL_REGEX } = require('../utils/regexUtils')
+const { tryCatchRawUtil } = require("../utils/tryCatchUtils")
+
+const Project = require('./Project');
+const Task = require('./Task');
+const Comment = require('./Comment');
+const Message = require('./Message');
+
 
 const UserSchema = new Schema({
     name: {
@@ -59,25 +66,47 @@ const UserSchema = new Schema({
 }, { timestamps: true });
 
 
-UserSchema.methods.generateToken = function () {
-    const token = jwt.sign({ id: this._id }, AUTH_SECRET, {
-        expiresIn: '7d',
-    });
-    return token;
+UserSchema.methods.generateToken = async function () {
+    const [error, data] = await tryCatchRawUtil(
+        async () => {
+            return jwt.sign({ id: this._id }, AUTH_SECRET, {
+                expiresIn: '7d',
+            });
+
+        }
+    )
+    if (error) throw error;
+    return data;
 }
 
 UserSchema.pre('save', async function (next) {
     const user = this;
     if (!user.isModified('password')) return next();
-
-    try {
-        user.password = await hashPassword(user.password);
-        next();
-    } catch (err) {
-        next(err);
-    }
+    const [error, data] = await tryCatchRawUtil(
+        async () => {
+            user.password = await hashPassword(user.password);
+        }
+    )
+    if (error) throw next(error);
+    next();
 });
 
+UserSchema.pre("findOneAndDelete", async function (next) {
+    const userId = this.getQuery()._id;
+    const [error, data] = await tryCatchRawUtil(async () => {
+        await Message.deleteMany({
+            $or: [
+                { sender: userId },
+                { recipient: userId }
+            ]
+        });
+        await Comment.deleteMany({ user_id: userId });
+        await Task.deleteMany({ user_id: userId });
+        await Project.deleteMany({ owner: userId });
+    });
+    if (error) return next(error);
+    next();
+});
 
 const User = model('User', UserSchema);
 

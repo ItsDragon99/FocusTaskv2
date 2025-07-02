@@ -35,7 +35,12 @@ exports.getProjectByUser = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.params;
-            return Project.find({ owner: id })
+            return Project.find({
+                $or: [
+                    { owner: id },
+                    { members: id }
+                ]
+            })
                 .populate('owner', 'name photo nickname email')
                 .populate('members', 'name photo nickname email');
         },
@@ -50,7 +55,12 @@ exports.getMyProjects = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.user
-            return Project.find({ owner: id })
+            return Project.find({
+                $or: [
+                    { owner: id },
+                    { members: id }
+                ]
+            })
                 .populate('owner', 'name photo nickname email')
                 .populate('members', 'name photo nickname email');
         },
@@ -60,22 +70,10 @@ exports.getMyProjects = async (req, res, next) => {
         }
     )
 }
-
-exports.createProject = async (req, res) => {
-    try {
-        const project = new Project(req.body);
-        await project.save();
-        if (!project) throw new Error('Error, project not saved');
-        res.status(200).json(project);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
 exports.createProject = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
-            const project = await new Project(req.body).save();
-            return project;
+            return new Project(req.body).save();
         },
         res, next, meta = {
             method: 'POST',
@@ -89,7 +87,7 @@ exports.updateProject = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.params;
-            return await Project.findByIdAndUpdate(
+            return Project.findByIdAndUpdate(
                 id, req.body, {
                 new: true,
                 runValidators: true
@@ -106,7 +104,7 @@ exports.deleteProject = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.params;
-            return await Project.findByIdAndDelete(id);
+            return Project.findByIdAndDelete(id);
         },
         res, next, meta = {
             method: 'DELETE',

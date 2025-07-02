@@ -1,6 +1,8 @@
 const { Schema, model } = require('mongoose');
-const { URL_REGEX, HEX_COLOR_REGEX } = require("../utils/regexUtils")
-const User = require('../models/User');
+const { URL_REGEX } = require("../utils/regexUtils")
+
+const { validationModelHelper } = require("../helpers/validationsSchemasHelper")
+
 const ProjectSchema = new Schema({
     name: {
         type: String,
@@ -19,9 +21,8 @@ const ProjectSchema = new Schema({
         ref: 'User',
         required: [true, "The project must have an owner."],
         validate: {
-            validator: async function(value) {
-                const user = await User.findById(value);
-                return !!user;
+            validator: function (value) {
+                return validationModelHelper(require("./User"), value);
             },
             message: "The owner must be a valid user."
         }
@@ -31,10 +32,8 @@ const ProjectSchema = new Schema({
         ref: 'User',
         required: false,
         validate: {
-            validator: async function(value) {
-                if (!value) return true;
-                const user = await User.findById(value);
-                return !!user;
+            validator: function (value) {
+                return validationModelHelper(require("./User"), value);
             },
             message: "Each member must be a valid user."
         }
@@ -45,6 +44,7 @@ const ProjectSchema = new Schema({
         match: [URL_REGEX, "The project image must be a valid URL."],
     }
 }, { timestamps: true })
+
 
 const Project = model('Project', ProjectSchema);
 module.exports = Project;

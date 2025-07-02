@@ -28,7 +28,7 @@ exports.login = (req, res, next) => tryCatchHttpUtil(
             new ErrorResponse('User not found', 404, "USER_NOT_FOUND")
         );
         await comparePassword(password, user.password);
-        const token = user.generateToken(user);
+        const token = await user.generateToken(user);
         await saveCookies(res, token);
         return {
             message: 'Authenticated successfully', token

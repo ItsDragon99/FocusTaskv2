@@ -1,4 +1,5 @@
 import Message from "../models/Message";
+const { tryCatchHttpUtil } = require("../utils/tryCatchUtils")
 
 exports.getAllMessages = async (req, res) => {
     try {

@@ -3,26 +3,17 @@ const jwt = require('jsonwebtoken');
 const { AUTH_SECRET } = require('../config/config');
 const { tryCatchRawUtil } = require('../utils/tryCatchUtils');
 const { ErrorResponse } = require("../responses/ErrorResponse")
-
-//? Middleware to authenticate the token, I made a sudden change, I started to think, I already have the cookie so why send it in a bearer format? I leave this function commented to put some other way to do the authentication.
-//* Format of token:
-//* Authorization: Bearer <access_token>
-// const authenticateToken = (req, res, next) => {
-//     const authHeader = req.headers['authorization'];
-//     const token = authHeader && authHeader.split(' ')[1];  
-
-//     if (token == null) return res.status(401).json({message: 'Unauthorized access'});  
-
-//     jwt.verify(token, AUTH_SECRET, (err, user) => {
-//         if (err) return res.status(403).json({message: 'The token is not valid'}). 
-//         req.user = user;
-//         next();
-//     });
-// };
-
-//* Middleware to authenticate the token.
-//* The token is stored in a cookie, so we can access it with req.cookies.auth_token
-//* If the token is not found, the user is not authenticated
+/**
+ * Middleware to authenticate JWT token from cookies.
+ * 
+ * This middleware checks for the presence of an 'auth_token' cookie in the request.
+ * If the token is present, it verifies the token using the AUTH_SECRET.
+ * If verification is successful, the decoded user information is attached to req.user.
+ * If the token is missing or invalid, an ErrorResponse is passed to the next middleware.
+ *
+ * @async
+ * @function authenticateToken 
+ */
 const authenticateToken = async (req, res, next) => {
     const [error, data] = await tryCatchRawUtil(async () => {
         const token = req.cookies.auth_token;
@@ -33,6 +24,17 @@ const authenticateToken = async (req, res, next) => {
     req.user = data
     next();
 };
+
+/**
+ * Middleware to extract and verify the user from the authentication token in cookies.
+ *
+ * @async
+ * @function getUserFromCookiesMiddleware
+ * @param {Object} req - Express request object, expected to contain cookies.
+ * @param {Object} res - Express response object.
+ * @returns {Promise<Object>} Decoded user information from the JWT token.
+ * @throws {ErrorResponse} If no token is found or verification fails.
+ */
 const getUserFromCookiesMiddleware = async (req, res) => {
     const [error, data] = await tryCatchRawUtil(async () => {
         const token = req.cookies.auth_token;

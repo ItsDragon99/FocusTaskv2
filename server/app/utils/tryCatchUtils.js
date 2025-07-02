@@ -13,7 +13,6 @@ const tryCatchHttpUtil = async (fn, res, next, meta = {}) => {
     }
 };
 
-
 const tryCatchRawUtil = async (fn) => {
     try {
         const data = await fn();
@@ -23,6 +22,7 @@ const tryCatchRawUtil = async (fn) => {
         return [error, null];
     }
 };
+
 const chooseStatus = (data, meta = {}) => {
     const {
         method = 'GET',
@@ -37,13 +37,12 @@ const chooseStatus = (data, meta = {}) => {
         (typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length === 0);
 
     if (isEmpty) {
-        if (['PUT', 'PATCH', 'DELETE', 'GET/UUID', 'GET/BY_USER'].includes(method)) {
+        if (['PUT', 'PATCH', 'DELETE'].includes(method) || method.startsWith('GET/')) {
             throw new ErrorResponse(`${entity} not found`, 404, 'NOT_FOUND');
         }
     } else if (['PUT', 'PATCH', 'DELETE'].includes(method)) {
         return 204;
     }
-
     if (isAsync) return 202;
     if (created) return 201;
     return 200;
