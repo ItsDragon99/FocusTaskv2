@@ -8,7 +8,7 @@ exports.getAllProjects = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'GET',
-            entity: 'project',
+            entity: 'Project',
         }
     );
 };
@@ -24,7 +24,7 @@ exports.getProjectByUUID = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'GET/UUID',
-            entity: 'project',
+            entity: 'Project',
         }
     );
 };
@@ -46,7 +46,7 @@ exports.getProjectByUser = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'GET/BY_USER',
-            entity: 'project',
+            entity: 'Project',
         }
     );
 };
@@ -66,7 +66,7 @@ exports.getMyProjects = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'GET/BY_USER',
-            entity: 'project',
+            entity: 'Project',
         }
     )
 }
@@ -77,7 +77,7 @@ exports.createProject = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'POST',
-            entity: 'project',
+            entity: 'Project',
             created: true
         }
     );
@@ -95,7 +95,7 @@ exports.updateProject = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'PUT',
-            entity: 'project',
+            entity: 'Project',
         }
     );
 };
@@ -108,7 +108,7 @@ exports.deleteProject = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'DELETE',
-            entity: 'project',
+            entity: 'Project',
         }
     );
 };

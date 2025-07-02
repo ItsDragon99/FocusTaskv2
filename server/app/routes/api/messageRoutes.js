@@ -1,8 +1,8 @@
-const {Router} = require('express');
+const { Router } = require('express');
 const router = Router();
 
-const {authenticateToken} = require('../../middleware/authMiddleware');
-const {getAllMessages, getMessageByUUID, createMessage, updateMessage, deleteMessage} = require('../../controllers/messageController');
+const { authenticateToken } = require('../../middleware/authMiddleware');
+const { getAllMessages, getMessageByUUID, getMessagesByUser, createMessage, updateMessage, deleteMessage } = require('../../controllers/messageController');
 
 
 //* @route GET api/message
@@ -11,6 +11,9 @@ const {getAllMessages, getMessageByUUID, createMessage, updateMessage, deleteMes
 //* @returns {Array} List of all messages
 //* @throws {Error} If no messages are found
 router.get('/', authenticateToken, getAllMessages);
+
+
+router.get('/user/:userUUID', authenticateToken, getMessagesByUser);
 
 //* @route GET api/message/:id
 //* @desc Get message by id

@@ -10,7 +10,7 @@ exports.getAllUsers = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'GET',
-            entity: 'user',
+            entity: 'User',
         }
     );
 };
@@ -23,7 +23,7 @@ exports.getUserByUUID = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'GET/UUID',
-            entity: 'user'
+            entity: 'User'
         }
     )
 }
@@ -47,7 +47,7 @@ exports.updateUser = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'PUT',
-            entity: 'user'
+            entity: 'User'
         }
     );
 };
@@ -59,7 +59,7 @@ exports.deleteUser = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'DELETE',
-            entity: 'user'
+            entity: 'User'
         }
     )
 }
@@ -81,7 +81,7 @@ exports.searchUser = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'GET/QUERY',
-            entity: 'user'
+            entity: 'User'
         }
     )
 }

@@ -1,15 +1,17 @@
 const { Schema, model, Types } = require('mongoose');
-const User = require('../models/User');
-const Project = require('../models/Project');
-const { validationUserHelper } = require("../helpers/validationsSchemasHelper")
+const { validationModelHelper } = require("../helpers/validationsSchemasHelper")
 
 const TaskSchema = new Schema({
     title: {
         type: String,
+        minLength: [3, "Task title must be at least 3 characters."],
+        maxLength: [100, "Task title cannot exceed 50 characters."],
         required: [true, "Task title is required."],
     },
     description: {
         type: String,
+        minLength: [10, "Task description must be at least 10 characters."],
+        maxLength: [500, "Task description cannot exceed 500 characters."],
         required: [true, "Task description is required."],
     },
     due_date: {
@@ -38,7 +40,7 @@ const TaskSchema = new Schema({
         }
     },
     project: {
-        type: Schema.Types.ObjectId,
+        type: Types.ObjectId,
         ref: 'Project',
         required: [true, "Project ID is required."],
         validate: {

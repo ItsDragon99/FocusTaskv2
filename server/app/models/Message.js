@@ -1,5 +1,6 @@
 const { Schema, model, Types } = require('mongoose');
 const User = require('../models/User');
+const { validationModelHelper } = require("../helpers/validationsSchemasHelper")
 
 const MessageSchema = new Schema({
     content: {
@@ -17,9 +18,8 @@ const MessageSchema = new Schema({
         ref: 'User',
         required: [true, "Sender ID is required."],
         validate: {
-            validator: async function (value) {
-                const user = await User.findById(value);
-                return !!user;
+            validator: function (value) {
+                return validationModelHelper(require("./User"), value);
             },
             message: "Sender user does not exist."
         }
@@ -29,9 +29,8 @@ const MessageSchema = new Schema({
         ref: 'User',
         required: [true, "Recipient ID is required."],
         validate: {
-            validator: async function (value) {
-                const user = await User.findById(value);
-                return !!user;
+            validator: function (value) {
+                return validationModelHelper(require("./User"), value);
             },
             message: "Recipient user does not exist."
         }

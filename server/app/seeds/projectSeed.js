@@ -7,11 +7,13 @@ const seedProjects = async () => {
     await Project.deleteMany();
     console.log(messageSeedSuccesFull("projects", "deleted"));
     await Project.insertMany(
-        PROJECTS_MOCKS.map(user => ({
-            name: user.name,
-            description: user.description,
-            owner: user.owner
-        }))
+        PROJECTS_MOCKS.map(
+            project => ({
+                _id: project._id.$oid,
+                name: project.name,
+                description: project.description,
+                owner: project.owner
+            }))
     );
     console.log(messageSeedSuccesFull("projects", "seeded"));
 };

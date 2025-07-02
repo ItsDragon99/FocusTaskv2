@@ -9,7 +9,7 @@ exports.getAllTasks = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'GET',
-            entity: 'task',
+            entity: 'Task',
         }
     )
 }
@@ -46,7 +46,7 @@ exports.getAllTasksByUser = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { userUUID } = req.params;
-            return Task.findOne({ user: userUUID });
+            return Task.find({ user: userUUID });
         },
         res, next, meta = {
             method: 'GET/BY_USER',
@@ -63,7 +63,7 @@ exports.createTask = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'POST',
-            entity: 'task',
+            entity: 'Task',
             created: true
         }
     )
@@ -80,7 +80,7 @@ exports.updateTask = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'PUT',
-            entity: 'task'
+            entity: 'Task'
         }
     )
 }
@@ -93,7 +93,7 @@ exports.deleteTask = async (req, res, next) => {
         },
         res, next, meta = {
             method: 'DELETE',
-            entity: 'task',
+            entity: 'Task',
         }
     );
 }
