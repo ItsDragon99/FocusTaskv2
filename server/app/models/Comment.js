@@ -6,7 +6,7 @@ const CommentSchema = new Schema({
     content: {
         type: String,
         required: [true, "Comment content is required."],
-        minLength: [10, "Comment must be at least 10 characters."],
+        minLength: [5, "Comment must be at least 5 characters."],
         maxLength: [500, "Comment cannot exceed 500 characters."]
     },
     user: {

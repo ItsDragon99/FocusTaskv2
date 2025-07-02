@@ -1,5 +1,5 @@
 const Project = require('../models/Project');
-const { tryCatchHttpUtil, tryCatchRawUtil } = require("../utils/tryCatchUtils")
+const { tryCatchHttpUtil } = require("../utils/tryCatchUtils")
 
 exports.getAllProjects = async (req, res, next) => {
     return tryCatchHttpUtil(

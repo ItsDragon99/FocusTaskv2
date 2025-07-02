@@ -4,7 +4,11 @@ const { TASKS_MOCKS } = require("./mocks/taskMocks.json");
 const messageSeedSuccesFull = require("../utils/messagesSeedersUtils");
 
 const seedProjects = async () => {
-
+    // let a = "";
+    // TASKS_MOCKS.map(t => {
+    //     a = a + `"${t._id.$oid}", `
+    // })
+    // console.log(a)
     await Task.deleteMany();
     console.log(messageSeedSuccesFull("tasks", "deleted"));
     await Task.insertMany(
