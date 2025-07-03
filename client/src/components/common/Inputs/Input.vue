@@ -1,10 +1,13 @@
 <template>
-  <input :disabled="disabled" :type="type" :value="modelValue" :required="required"
-    @input="$emit('update:modelValue', $event.target.value)" :class="inputClasses + customClass"
-    :placeholder="placeholder" />
-  <p v-if="errorModelValue" class="text-red-500 dark:text-red-400 text-sm mt-1">
-    {{ errorModelValue }}
-  </p>
+  <div>
+    <label class="font-medium dark:text-gray-300">{{ labelValue }}</label>
+    <input :disabled="disabled" :type="type" :value="modelValue" :required="required"
+      @input="$emit('update:modelValue', $event.target.value)" :class="inputClasses + customClass"
+      :placeholder="placeholder" />
+    <p v-if="errorModelValue" class="text-red-500 dark:text-red-400 text-sm mt-1">
+      {{ errorModelValue }}
+    </p>
+  </div>
 
 </template>
 
@@ -18,6 +21,11 @@ export default {
     errorModelValue: {
       type: String,
       default: '',
+    },
+    labelValue: {
+      type: String,
+      default: '',
+      required: false
     },
     type: {
       type: String,

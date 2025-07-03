@@ -32,8 +32,7 @@ export const userStore = defineStore('user', {
             return reponse.status;
         },
         async register(user) {
-            const response = await registerService(user);
-            return response.status;
+            return await registerService(user);
         },
         async updateUser(user) {
             const response = await updateUserService(user);

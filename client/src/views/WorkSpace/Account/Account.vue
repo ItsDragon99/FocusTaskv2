@@ -19,7 +19,6 @@
 
                 <div class="flex items-center justify-end space-x-5">
                     <Button :mode="'primary'" :title="editMode ? 'Deshabilitar' : 'Habilitar'" :action="toggleEditMode">
-
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

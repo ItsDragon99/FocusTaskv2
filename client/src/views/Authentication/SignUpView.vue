@@ -20,36 +20,17 @@
                     </p>
                 </div>
             </div>
-
-
-
             <form class="space-y-5" @submit.prevent="submitForm">
-                <div>
-                    <label class="font-medium dark:text-gray-300">Name</label>
-                    <Input type="text" required v-model="form.name" :errorModelValue="errors.name" />
-                </div>
-                <div>
-                    <label class="font-medium dark:text-gray-300">Email</label>
-                    <Input type="email" required v-model="form.email" :errorModelValue="errors.email" />
-
-                </div>
-                <div>
-                    <label class="font-medium dark:text-gray-300">Password</label>
-                    <Input type="password" required v-model="form.password" :errorModelValue="errors.password" />
-                </div>
-
-                <div>
-                    <label class="font-medium dark:text-gray-300">Confirm password</label>
-                    <Input type="password" required v-model="form.confirmPassword"
-                        :errorModelValue="errors.confirmPassword" />
-                </div>
-
+                <Input type="text" required label-value="Name" v-model="form.name" :error-model-value="errors.name" />
+                <Input type="email" required label-value="Email" v-model="form.email"
+                    :error-model-value="errors.email" />
+                <Input type="password" required label-value="Contraseña" v-model="form.password"
+                    :error-model-value="errors.password" />
+                <Input type="password" required label-value="Repite la contraseña" v-model="form.confirmPassword"
+                    :error-model-value="errors.confirmPassword" />
                 <Button mode="primary" type="submit" title="Crear cuenta" />
             </form>
-
-
             <ButtonGoogle />
-
         </div>
     </main>
 </template>
@@ -65,11 +46,19 @@ import { useFormValidation } from '@/composables/useFormComposable';
 
 const { form, errors, validate } = useFormValidation(registerSchema);
 
+import { useRouter } from 'vue-router';
+const router = useRouter();
+
 const submitForm = () => {
+    const { confirmPassword, ...userDTO } = form.value;
     const isValid = validate();
     if (isValid) {
-    } else {
-        console.log(errors)
+        const { register } = userStore();
+        register(userDTO).then((status) => {
+            if (String(status).startsWith("20")) {
+                router.push('/');
+            }
+        });
     }
 };
 </script>

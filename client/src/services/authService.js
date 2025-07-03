@@ -5,25 +5,26 @@ import {
 import { tryCatchUtil } from "../utils/tryCatchUtil"
 
 export const getUserFromSessionService = () => tryCatchUtil(async () => {
-    const response = await getUserFromCookies();
+    const response = await getUserFromCookiesApi();
     // return response.data.user;
 });
 export const loginService = tryCatchUtil(async (user) => {
-    const response = await login(user);
+
+    const response = await loginApi(user);
     return response;
 });
 
 export const loginWithGoogleService = () => tryCatchUtil(async () => {
-    await loginWithGoogle();
+    await loginWithGoogleApi();
 });
 
 
 export const logoutService = () => tryCatchUtil(async () => {
-    const response = await logout();
+    const response = await logoutApi();
     // return response.status;
 });
 
-export const registerService = (user) => tryCatchUtil(async () => {
-    const response = await register(user);
-    // return response.status;
+export const registerService = tryCatchUtil(async (user) => {
+    const { status } = await registerApi(user);
+    return status;
 });

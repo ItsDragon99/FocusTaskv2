@@ -8,18 +8,9 @@ import { CustomError } from '../errors/CustomError';
 
 export const tryCatchUtil = (fn) => async (...args) => {
     try {
-        return await fn(...args);
+        const data = await fn(...args)
+        return data;
     } catch (error) {
-        if (
-            error instanceof ValidationError ||
-            error instanceof UnauthorizedError ||
-            error instanceof NotFoundError ||
-            error instanceof ForbiddenError ||
-            error instanceof DatabaseError ||
-            error instanceof ConflictError ||
-            error instanceof CustomError
-        )
-            throw error;
-        throw new CustomError('Unexpected error occurred');
+        console.log(error)
     }
 }
