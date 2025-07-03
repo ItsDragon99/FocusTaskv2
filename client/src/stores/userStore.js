@@ -1,71 +1,43 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
-import { loginWithGoogle, login, logout, register, getUserFromCookies } from "@/api/authApi";
-import { updateUser } from "@/api/userApi";
+import {
+    getUserFromSessionService, loginService,
+    loginWithGoogleService, logoutService, registerService
+} from "../services/authService"
+
+
+import { updateUserService } from "@/services/userService";
 
 export const userStore = defineStore('user', {
     state: () => ({
-        user: ref(null),
+        user: null,
     }),
     actions: {
         async getUserFromCookies() {
-            try {
-                const response = await getUserFromCookies();
-                this.user = response.data.user;
-                return this.user;
-            } catch (error) {
-                console.error('Error en getUserFromCookies', error);
-                throw error;
-            }
+            this.user = getUserFromSessionService();
         },
         async login(user) {
-            console.log('Logging in', user);
-            try {
-                const response = await login(user);
-                return response;
-            } catch (error) {
-                console.error('Login failed', error);
-            }
+            return await loginService(user);
         },
         async loginWithGoogle() {
-            try {
-                console.log('Logging in with Google');
-                await loginWithGoogle();
-                return response.status;
-            } catch (error) {
-                console.error('Login with Google failed', error);
-            }
+            const response = await loginWithGoogleService();
+            return response;
         },
         async logout() {
-            try {
-                const reponse = await logout();
-                if (reponse.status === 200) {
-                    this.user = null;
-                }
-                return reponse.status;
-            } catch (error) {
-                console.error('Logout failed', error);
+            const reponse = await logoutService();
+            if (reponse.status === 200) {
+                this.user = null;
             }
+            return reponse.status;
         },
         async register(user) {
-            try {
-                const response = await register(user);
-                return response.status;
-            } catch (error) {
-                console.error('Register failed', error);
-            }
+            const response = await registerService(user);
+            return response.status;
         },
         async updateUser(user) {
-            try {
-                console.log('Updating user', user);
-                const response = await updateUser(user);
-                this.user = user;
-                console.log('User updated from databases', response.data);
-                console.log('User updated from pinia', this.user);
-            } catch (error) {
-                console.error('Update user failed', error);
-            }
+            const response = await updateUserService(user);
+            this.user = user;
         },
     },
     getters: {

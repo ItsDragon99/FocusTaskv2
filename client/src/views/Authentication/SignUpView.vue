@@ -23,19 +23,25 @@
 
 
 
-            <form class="space-y-5" @submit.prevent="addNewUser">
+            <form class="space-y-5" @submit.prevent="submitForm">
                 <div>
                     <label class="font-medium dark:text-gray-300">Name</label>
-                    <Input type="text" required v-model="name" />
+                    <Input type="text" required v-model="form.name" :errorModelValue="errors.name" />
                 </div>
                 <div>
                     <label class="font-medium dark:text-gray-300">Email</label>
-                    <Input type="email" required v-model="email" />
+                    <Input type="email" required v-model="form.email" :errorModelValue="errors.email" />
 
                 </div>
                 <div>
                     <label class="font-medium dark:text-gray-300">Password</label>
-                    <Input type="password" required v-model="password" />
+                    <Input type="password" required v-model="form.password" :errorModelValue="errors.password" />
+                </div>
+
+                <div>
+                    <label class="font-medium dark:text-gray-300">Confirm password</label>
+                    <Input type="password" required v-model="form.confirmPassword"
+                        :errorModelValue="errors.confirmPassword" />
                 </div>
 
                 <Button mode="primary" type="submit" title="Crear cuenta" />
@@ -47,47 +53,23 @@
         </div>
     </main>
 </template>
-<script>
+<script setup>
 import Logo from '@/components/Logo/Logo.vue';
-import { userStore } from "@/stores/userStore";
 import Input from '@/components/Common/Inputs/Input.vue';
 import ButtonGoogle from '@/components/Common/Buttons/ButtonGoogle.vue';
 import Button from '@/components/Common/Buttons/Button.vue';
-export default {
-    name: "App",
-    components: {
-        Logo, ButtonGoogle, Button,
-        Input
-    },
-    data() {
-        return {
-            name: "",
-            email: "",
-            password: ""
-        };
-    },
-    methods: {
-        async addNewUser() {
-            const store = userStore();
-            const user = {
-                name: this.name,
-                email: this.email,
-                password: this.password
-            };
-            // e.preventDefault();
-            const status = await store.register(user);
-            if (status === 200) {
-                this.$router.push("/login");
-            }
-        },
-        async loginWithGoogle() {
-            try {
-                const store = userStore();
-                await store.loginWithGoogle();
-            } catch (err) {
-                console.log(err);
-            }
-        }
+
+import { userStore } from "@/stores/userStore";
+import { registerSchema } from "@/schemas/userSchema"
+import { useFormValidation } from '@/composables/useFormComposable';
+
+const { form, errors, validate } = useFormValidation(registerSchema);
+
+const submitForm = () => {
+    const isValid = validate();
+    if (isValid) {
+    } else {
+        console.log(errors)
     }
 };
 </script>

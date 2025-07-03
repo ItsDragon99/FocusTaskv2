@@ -17,11 +17,12 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to, from, next) => {
-  if (to.meta.requiresAuth) {
-    await checkAuth(to, from, next);
-  } else {
-    next();
-  }
+  // if (to.meta.requiresAuth) {
+  //   await checkAuth(to, from, next);
+  // } else {
+  //   next();
+  // }
+  next();
 });
 
 export default router

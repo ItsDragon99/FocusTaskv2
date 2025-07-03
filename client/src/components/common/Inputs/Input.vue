@@ -2,12 +2,20 @@
   <input :disabled="disabled" :type="type" :value="modelValue" :required="required"
     @input="$emit('update:modelValue', $event.target.value)" :class="inputClasses + customClass"
     :placeholder="placeholder" />
+  <p v-if="errorModelValue" class="text-red-500 dark:text-red-400 text-sm mt-1">
+    {{ errorModelValue }}
+  </p>
+
 </template>
 
 <script>
 export default {
   props: {
     modelValue: {
+      type: String,
+      default: '',
+    },
+    errorModelValue: {
       type: String,
       default: '',
     },
