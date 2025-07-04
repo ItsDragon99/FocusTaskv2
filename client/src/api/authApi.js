@@ -5,7 +5,7 @@ export const loginApi = (user) =>
     axios.post("api/v1/auth/", user);
 
 export const loginWithGoogleApi = () =>
-    window.location.href = `${API_URL}/api/v1/auth`;
+    window.location.href = `localhost:3000/api/v1/auth`;
 
 export const logoutApi = () =>
     axios.post("/api/v1/auth/signout");

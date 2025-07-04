@@ -36,13 +36,20 @@ exports.handleErrorResponse = (err) => {
     }
 
     if (err.code === 11000) {
+        const fields = Object.entries(err.keyValue);
+        const message = fields
+            .map(([field, value]) =>
+                `${field.charAt(0).toLocaleUpperCase()}${field.slice(1)} "${value}" already exists`
+            )
+            .join(', ') + '. Please use different values.';
         return new ErrorResponse(
-            'A record with that value already exists',
+            message,
             409,
             'DUPLICATE_KEY',
             err.keyValue
         );
     }
+
 
     if (err.name === 'DocumentNotFoundError') {
         return new ErrorResponse('Resource not found', 404, 'NOT_FOUND');

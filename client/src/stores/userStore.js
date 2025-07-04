@@ -21,8 +21,7 @@ export const userStore = defineStore('user', {
             return await loginService(user);
         },
         async loginWithGoogle() {
-            const response = await loginWithGoogleService();
-            return response;
+            return await loginWithGoogleService();
         },
         async logout() {
             const reponse = await logoutService();

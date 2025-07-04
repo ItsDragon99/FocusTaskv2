@@ -15,7 +15,8 @@ export const loginService = tryCatchUtil(async (user) => {
 });
 
 export const loginWithGoogleService = () => tryCatchUtil(async () => {
-    await loginWithGoogleApi();
+    console.log("Login in google")
+    return await loginWithGoogleApi();
 });
 
 

@@ -19,10 +19,14 @@ export function useFormValidation(schema) {
 
         return result.success;
     };
+    const clear = () => {
+        Object.keys(form.value).forEach(key => form.value[key] = "");
+    }
 
     return {
         form,
         errors,
         validate,
+        clear
     };
 }

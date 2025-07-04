@@ -1,16 +1,27 @@
-import { ValidationError } from '../errors/ValidationError';
-import { UnauthorizedError } from '../errors/UnauthorizedError';
-import { NotFoundError } from '../errors/NotFoundError';
-import { ForbiddenError } from '../errors/ForbiddenError';
-import { DatabaseError } from '../errors/DatabaseError';
-import { ConflictError } from '../errors/ConflictError';
-import { CustomError } from '../errors/CustomError';
-
+import { handleErrorUtil } from "./handleErrorUtil"
+import { useErrorStore } from '@/stores/errorStore';
+import { useLoadingStore } from '@/stores/loadingStore';
 export const tryCatchUtil = (fn) => async (...args) => {
+    const loadingStore = useLoadingStore();
+    const errorStore = useErrorStore();
+
+    loadingStore.startLoading();
+
     try {
-        const data = await fn(...args)
+        const data = await fn(...args);
         return data;
     } catch (error) {
-        console.log(error)
+        const errorParse = handleErrorUtil(error);
+        loadingStore.stopLoading();
+
+        errorStore.showError({
+            message: errorParse.message,
+            data: errorParse.meta,
+        });
+        return null;
+    } finally {
+        if (!errorStore.modalError) {
+            loadingStore.stopLoading();
+        }
     }
-}
+};

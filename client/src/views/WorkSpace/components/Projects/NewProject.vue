@@ -25,7 +25,7 @@
 </template>
 
 <script setup>
-import Modal from "@/components/Common/Modal.vue";
+import Modal from "@/components/Common/Modal/Modal.vue";
 import { reactive } from 'vue';
 import Button from "@/components/Common/Buttons/Button.vue";
 import Input from "@/components/Common/Inputs/Input.vue";

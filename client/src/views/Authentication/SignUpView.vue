@@ -21,9 +21,10 @@
                 </div>
             </div>
             <form class="space-y-5" @submit.prevent="submitForm">
-                <Input type="text" required label-value="Name" v-model="form.name" :error-model-value="errors.name" />
-                <Input type="email" required label-value="Email" v-model="form.email"
-                    :error-model-value="errors.email" />
+                <Input type="text" required label-value="Name" v-model="form.name" :error-model-value="errors.name"
+                    autofocus />
+                <Input type="email" required label-value="Email" v-model="form.email" :error-model-value="errors.email"
+                    autocomplete="email" />
                 <Input type="password" required label-value="Contraseña" v-model="form.password"
                     :error-model-value="errors.password" />
                 <Input type="password" required label-value="Repite la contraseña" v-model="form.confirmPassword"
@@ -44,7 +45,7 @@ import { userStore } from "@/stores/userStore";
 import { registerSchema } from "@/schemas/userSchema"
 import { useFormValidation } from '@/composables/useFormComposable';
 
-const { form, errors, validate } = useFormValidation(registerSchema);
+const { form, errors, validate, clear } = useFormValidation(registerSchema);
 
 import { useRouter } from 'vue-router';
 const router = useRouter();
@@ -55,10 +56,13 @@ const submitForm = () => {
     if (isValid) {
         const { register } = userStore();
         register(userDTO).then((status) => {
-            if (String(status).startsWith("20")) {
+            if (String(status).startsWith("20"))
                 router.push('/');
-            }
+            else
+                clear()
         });
     }
 };
+
+
 </script>
