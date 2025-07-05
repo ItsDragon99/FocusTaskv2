@@ -4,7 +4,8 @@
         <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-2xl text-center border border-gray-500">
             <div class="flex flex-col items-center">
                 <Attention></Attention>
-                <p class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3 drop-shadow">¡Ha ocurrido un error!</p>
+                <p class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3 drop-shadow">¡Ha ocurrido un error!
+                </p>
                 <p class="text-base text-gray-700 dark:text-gray-300 mb-6">{{ errorMessage }}</p>
                 <Button mode="destroy" type="button" :action="clearErrors">
                     Cerrar
@@ -30,6 +31,10 @@ const props = defineProps({
     }
 })
 const errorMessage = computed(() => {
+    if (!props.modalError || !props.modalError.data || !props.modalError.data.error) {
+        const { message } = props.modalError || { data: { error: { message: 'Un error ha ocurrido prueba mas tarde.' } } };
+        return message;
+    }
     const { message } = props.modalError.data.error
     return message
 })

@@ -41,11 +41,11 @@ import Input from '@/components/Common/Inputs/Input.vue';
 import ButtonGoogle from '@/components/Common/Buttons/ButtonGoogle.vue';
 import Button from '@/components/Common/Buttons/Button.vue';
 
-import { userStore } from "@/stores/userStore";
-import { registerSchema } from "@/schemas/userSchema"
+import { useUserStore } from "@/stores/userStore";
+import { registerUserSchema } from "@/schemas/userSchema"
 import { useFormValidation } from '@/composables/useFormComposable';
 
-const { form, errors, validate, clear } = useFormValidation(registerSchema);
+const { form, errors, validate, clear } = useFormValidation(registerUserSchema);
 
 import { useRouter } from 'vue-router';
 const router = useRouter();
@@ -54,7 +54,7 @@ const submitForm = () => {
     const { confirmPassword, ...userDTO } = form.value;
     const isValid = validate();
     if (isValid) {
-        const { register } = userStore();
+        const { register } = useUserStore();
         register(userDTO).then((status) => {
             if (String(status).startsWith("20"))
                 router.push('/');

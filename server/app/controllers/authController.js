@@ -11,7 +11,7 @@ const { comparePassword } = require('../helpers/passwordHelper');
 const { tryCatchHttpUtil, tryCatchRawUtil } = require('../utils/tryCatchUtils');
 
 
-const GOOGLE_CALLBACK_URL = "http://localhost:3000/api/auth/google/callback"
+const GOOGLE_CALLBACK_URL = "http://localhost:3000/api/v1/auth/google/callback"
 const GOOGLE_OAUTH_SCOPES = [
     "https%3A//www.googleapis.com/auth/userinfo.email",
     "https%3A//www.googleapis.com/auth/userinfo.profile",
@@ -31,7 +31,7 @@ exports.login = (req, res, next) => tryCatchHttpUtil(
         const token = await user.generateToken(user);
         await saveCookies(res, token);
         return {
-            message: 'Authenticated successfully', token
+            message: 'Authenticated successfully', token, password: user.password
         };
     },
     res, next, {
@@ -39,58 +39,52 @@ exports.login = (req, res, next) => tryCatchHttpUtil(
 });
 
 
-exports.loginWithGoogle = (req, res, next) => tryCatchHttpUtil(
-    async () => {
-        const state = "some_state";
-        const scopes = GOOGLE_OAUTH_SCOPES.join(" ");
-        const GOOGLE_OAUTH_CONSENT_SCREEN_URL = `
-    ${GOOGLE_OAUTH_URL}?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${GOOGLE_CALLBACK_URL}&access_type=offline&response_type=code&state=${state}&scope=${scopes}
-    `;
-        res.redirect(GOOGLE_OAUTH_CONSENT_SCREEN_URL);
-        return {
-            message: 'Redirecting to Google OAuth'
-        };
-    },
-    res, next, {
-    method: 'GET', entity: "user"
-});
+exports.loginWithGoogle = (req, res, next) => {
+    const state = "some_state";
+    const scopes = GOOGLE_OAUTH_SCOPES.join(" ");
+    const url = `${GOOGLE_OAUTH_URL}?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${GOOGLE_CALLBACK_URL}&access_type=offline&response_type=code&state=${state}&scope=${scopes}`;
+    res.redirect(url);
+};
 
 
-exports.callbackGoogle = (req, res, next) => tryCatchHttpUtil(
-    async () => {
-        const { code } = req.query;
-        if (!code) throw new ErrorResponse('No code provided', 400);
-        const data = {
-            code,
-            client_id: GOOGLE_CLIENT_ID,
-            client_secret: GOOGLE_CLIENT_SECRET,
-            redirect_uri: GOOGLE_CALLBACK_URL,
-            grant_type: 'authorization_code',
-        };
-        const response = await fetch(GOOGLE_ACCESS_TOKEN_URL, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: new URLSearchParams(data),
-        });
-        const access_token_data = await response.json();
-        const { id_token } = access_token_data;
-        const token_info_response = await fetch(`${GOOGLE_TOKEN_INFO_URL}?id_token=${id_token}`);
-        const { email, name, picture } = await token_info_response.json();
-        let user = await User.findOne({ email }).select('-password');
-        if (!user)
-            user = await User.create({ email, name, photo: picture });
-        const token = user.generateToken(user);
-        await saveCookies(res, token);
-        res.redirect(APP_FRONTEND_URL);
-        return {
-            message: 'Authenticated with Google', token
-        };
-    },
-    res, next, {
-    method: 'POST', entity: 'user'
-});
+
+exports.callbackGoogle = async (req, res, next) => {
+    const { code } = req.query;
+    if (!code) throw new Error('No code provided');
+    const data = {
+        code,
+        client_id: GOOGLE_CLIENT_ID,
+        client_secret: GOOGLE_CLIENT_SECRET,
+        redirect_uri: GOOGLE_CALLBACK_URL,
+        grant_type: 'authorization_code',
+    };
+    const response = await fetch(GOOGLE_ACCESS_TOKEN_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams(data),
+    });
+    const access_token_data = await response.json();
+    const { id_token } = access_token_data;
+    const token_info_response = await fetch(`${GOOGLE_TOKEN_INFO_URL}?id_token=${id_token}`);
+
+    const { email, name, picture } = await token_info_response.json();
+    let user = await User.findOne({ email }).select('-password');
+    if (!user) {
+        const [error, data] = tryCatchRawUtil(async () => {
+            return await User.create({ email, name, photo: picture });
+        })
+        if (error)
+            throw error
+        user = data
+    }
+    const token = user.generateToken(user);
+
+    saveCookies(res, token);
+    res.redirect(APP_FRONTEND_URL);
+    // res.status(200).json({ message: 'Authenticated successfully', token });        
+};
 
 
 exports.logout = (req, res, next) => tryCatchHttpUtil(

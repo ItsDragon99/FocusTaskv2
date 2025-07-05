@@ -13,7 +13,6 @@ export const tryCatchUtil = (fn) => async (...args) => {
     } catch (error) {
         const errorParse = handleErrorUtil(error);
         loadingStore.stopLoading();
-
         errorStore.showError({
             message: errorParse.message,
             data: errorParse.meta,

@@ -12,20 +12,14 @@
                 </div>
             </div>
             <form @submit.prevent="submitForm" class="space-y-5">
-                <div>
-                    <label class="font-medium dark:text-gray-300"> Email </label>
-                    <Input v-model="form.email" :errorModelValue="errors.email" type="email" required autofocus />
-
-                </div>
-                <div>
-                    <label class="font-medium dark:text-gray-300"> Contraseña </label>
-                    <Input v-model="form.password" :errorModelValue="errors.password" type="password" required />
-                </div>
+                <Input v-model="form.email" labelValue="Email" :error-model-value="errors.email" type="email" required
+                    autofocus />
+                <Input v-model="form.password" labelValue="Contraseña" :error-model-value="errors.password"
+                    type="password" required />
                 <div class="flex items-center justify-between text-sm">
                     <div class="flex items-center gap-x-3">
                         <CheckBox v-model="passwordRemembered" label="remember-me" />
                         <span class="dark:text-gray-300">Recordar mi contraseña</span>
-
                     </div>
                     <a href="javascript:void(0)"
                         class="text-center text-[#206BDE] dark:text-[#67acfa] transition-colors duration-300 hover:text-[#174a96] dark:hover:text-[#3b82f6] underline underline-offset-2 cursor-pointer ">
@@ -55,26 +49,49 @@ import Input from '@/components/Common/Inputs/Input.vue';
 import CheckBox from '@/components/Common/Inputs/CheckBox.vue';
 import Button from '@/components/Common/Buttons/Button.vue';
 import ButtonGoogle from '@/components/Common/Buttons/ButtonGoogle.vue';
+import { useRouter } from 'vue-router';
 
-import { userStore } from "@/stores/userStore";
+import { useUserStore } from "@/stores/userStore";
 import { getAccount, saveAccount, removeAccount } from "@/helpers/accountLocalStorage";
 
 import { useFormValidation } from '@/composables/useFormComposable';
-import { baseUserSchema, schemas } from '@/schemas/userSchema';
+import { baseUserSchema } from '@/schemas/userSchema';
+import { onMounted, ref } from 'vue';
 
-const passwordRemembered = false
+const passwordRemembered = ref(false);
+const router = useRouter();
+const { form, errors, validate, clear } = useFormValidation(baseUserSchema);
 
-const { form, errors, validate } = useFormValidation(baseUserSchema);
 
+
+onMounted(() => {
+    const account = getAccount();
+    if (account) {
+        form.value.email = account.email;
+        form.value.password = account.password;
+        passwordRemembered.value = true;
+    }
+});
 const submitForm = () => {
     const isValid = validate();
-
-
+    const userDTO = form.value
     if (isValid) {
-    } else {
-        console.log(errors)
+        const { login } = useUserStore();
+        login(userDTO).then(({ status, password }) => {
+            console.log(status, password)
+            if (String(status).startsWith("20")) {
+                if (passwordRemembered.value) {
+                    userDTO.password = password; 
+                    saveAccount(userDTO);
+                } else {
+                    removeAccount();
+                }
+                router.push('/');
+            } else {
+                clear();
+            }
+        });
     }
 };
-
 
 </script>

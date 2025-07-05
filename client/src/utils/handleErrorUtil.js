@@ -8,22 +8,22 @@ import { CustomError } from '../errors/CustomError';
 
 
 export const handleErrorUtil = (err) => {
-    const { status, message } = err
+    const { status } = err
     const { data } = err.response
     switch (status) {
         case 400:
-            return new ValidationError(message || 'Invalid data', data);
+            return new ValidationError(data.error.message || 'Invalid data', data);
         case 401:
-            return new UnauthorizedError(message || 'Unauthorized', data);
+            return new UnauthorizedError(data.error.message || 'Unauthorized', data);
         case 403:
-            return new ForbiddenError(message || 'Forbidden', data);
+            return new ForbiddenError(data.error.message || 'Forbidden', data);
         case 404:
-            return new NotFoundError(message || 'Resource not found', data);
+            return new NotFoundError(data.error.message || 'Resource not found', data);
         case 409:
-            return new ConflictError(message || 'Conflict error', data);
+            return new ConflictError(data.error.message || 'Conflict error', data);
         case 500:
-            return new DatabaseError(message || 'Database error', data);
+            return new DatabaseError(data.error.message || 'Database error', data);
         default:
-            return new CustomError(message || 'An unexpected error occurred', data);
+            return new CustomError(data.error.message || 'An unexpected error occurred', data);
     }
 }

@@ -13,11 +13,11 @@
 
 
 <script setup>
-import { userStore } from "@/stores/userStore";
+import { useUserStore } from "@/stores/userStore";
 
-const store = userStore();
+const userStore = useUserStore();
 
 async function loginGoogle() {
-    await store.loginWithGoogle();
+    userStore.loginWithGoogle();
 }
 </script>

@@ -13,7 +13,7 @@ export function useFormValidation(schema) {
         if (!result.success) {
             result.error.issues.forEach((issue) => {
                 const field = issue.path[0];
-                errors[field] = issue.message;
+            errors[field] = issue.message;
             });
         }
 

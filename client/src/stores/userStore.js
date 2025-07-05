@@ -1,17 +1,16 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
 
 import {
     getUserFromSessionService, loginService,
     loginWithGoogleService, logoutService, registerService
 } from "../services/authService"
 
-
+import { defaultUser } from "@/schemas/userSchema"
 import { updateUserService } from "@/services/userService";
 
-export const userStore = defineStore('user', {
+export const useUserStore = defineStore('user', {
     state: () => ({
-        user: null,
+        user: defaultUser
     }),
     actions: {
         async getUserFromCookies() {
@@ -21,7 +20,7 @@ export const userStore = defineStore('user', {
             return await loginService(user);
         },
         async loginWithGoogle() {
-            return await loginWithGoogleService();
+            return loginWithGoogleService();
         },
         async logout() {
             const reponse = await logoutService();

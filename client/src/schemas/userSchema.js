@@ -1,13 +1,5 @@
 import { z } from 'zod/v4';
-
-
-export const SchemaType = {
-    LOGIN: 'login',
-    REGISTER: 'register',
-    UPDATE: 'update',
-    DELETE: 'delete'
-};
-
+import { HEX_COLOR_REGEX } from "@/utils/regexUtils"
 
 export const baseUserSchema = z.object({
     email: z.string()
@@ -16,7 +8,7 @@ export const baseUserSchema = z.object({
         .min(8, 'La contraseña debe tener al menos 8 caracteres').default('')
 });
 
-export const registerSchema = baseUserSchema.extend({
+export const registerUserSchema = baseUserSchema.extend({
     name: z.string()
         .min(2, "El nombre debe sea más grande")
         .max(50, "El nombre no puede tener más de 50 caracteres").default(''),
@@ -27,8 +19,24 @@ export const registerSchema = baseUserSchema.extend({
     path: ["confirmPassword"],
 });
 
+export const fullUserSchema = registerUserSchema.omit({ confirmPassword: true }).extend({
+    biography: z.string()
+        .max(500, "La biografía no puede tener más de 500 caracteres")
+        .optional()
+        .default(''),
+    background: z.string()
+        .regex(HEX_COLOR_REGEX, "El color de fondo debe ser un color hexadecimal válido")
+        .optional()
+        .default('#ffffff'),
+    nickname: z.string()
+        .min(5, "El nicknam debe ser al menos de 5 caracteres")
+        .max(30, "El nickname no debe superar de 30 caracteres")
+        .optional()
+        .default(''),
+    photo: z.base64url()
+        .optional()
+        .default('')
 
-export const schemas = {
-    [SchemaType.LOGIN]: baseUserSchema,
-    [SchemaType.REGISTER]: registerSchema,
-};
+});
+
+export const defaultUser = fullUserSchema.parse({});

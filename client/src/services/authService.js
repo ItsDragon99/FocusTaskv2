@@ -9,15 +9,15 @@ export const getUserFromSessionService = () => tryCatchUtil(async () => {
     // return response.data.user;
 });
 export const loginService = tryCatchUtil(async (user) => {
-
     const response = await loginApi(user);
-    return response;
+    const { status } = response
+    const { password } = response.data.data
+    return { status, password };
 });
 
-export const loginWithGoogleService = () => tryCatchUtil(async () => {
-    console.log("Login in google")
-    return await loginWithGoogleApi();
-});
+export const loginWithGoogleService = () => {
+    return loginWithGoogleApi();
+};
 
 
 export const logoutService = () => tryCatchUtil(async () => {

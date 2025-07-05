@@ -5,6 +5,7 @@ export const useErrorStore = defineStore('error', () => {
     const modalError = ref(null);
 
     function showError(errorPayload) {
+        console.log('Error payload:', errorPayload);
         setTimeout(() => {
             modalError.value = errorPayload;
         }, 2000);

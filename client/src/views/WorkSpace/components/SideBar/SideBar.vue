@@ -128,7 +128,7 @@ import UserProfile from "../User/UserProfile.vue";
 
 import { HomeIcon, ProjecIcon, ToolsIcon, AccountIcon, InboxIcon, CalendarIcon, LogoutIcon, MyAccountIcon, SuscriptionIcon, TasksIcon } from "@/assets/icons/icons";
 
-import { userStore } from "@/stores/userStore";
+import { useUserStore } from "@/stores/userStore";
 import { projectStore } from "@/stores/projectStore";
 import NewProject from "../Projects/NewProject.vue";
 
