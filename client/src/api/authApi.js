@@ -1,18 +1,20 @@
 import axios from "axios";
 import { API_URL } from "../conf/config"
 
+const AUTH_ENDPOINT = "/api/v1/auth"
+
 export const loginApi = (user) =>
-    axios.post("api/v1/auth/", user);
+    axios.post(`${AUTH_ENDPOINT}/`, user);
 
 export const loginWithGoogleApi = () =>
-    window.location.href = 'http://localhost:3000/api/v1/auth'; 
+    window.location.href = 'http://localhost:3000/api/v1/auth';
 
 export const logoutApi = () =>
-    axios.post("/api/v1/auth/signout");
+    axios.post(`${AUTH_ENDPOINT}/signout`);
 
 export const registerApi = (user) =>
-    axios.post("api/v1/auth/register", user);
+    axios.post(`${AUTH_ENDPOINT}/register`, user);
 
 export const getUserFromCookiesApi = () =>
-    axios.get("/api/v1/auth/getUserFromCookies");
+    axios.get(`${AUTH_ENDPOINT}/getUserFromCookies`);
 

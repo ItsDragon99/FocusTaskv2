@@ -11,7 +11,7 @@ export const useLoadingStore = defineStore('loading', () => {
     function stopLoading() {
         setTimeout(() => {
             isLoading.value = false;
-        }, 6000);
+        }, 2000);
     }
 
     return { isLoading, startLoading, stopLoading };

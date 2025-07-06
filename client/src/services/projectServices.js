@@ -1,24 +1,35 @@
+import {
+    getMyProjects, getProjectByUUID, getProjectByUser,
+    createProject, deleteProject, updateProject
+} from "@/api/projectApi";
+import { tryCatchUtil } from "@/utils/tryCatchUtil";
 
-import { getTasksByProject } from "@/api/taskApi";
+export const getMyProjectsService = tryCatchUtil(async () => {
+    const response = await getMyProjects();
+    return response.data;
+});
 
-export const fetchTaskbyUUID = async (uuid) => {
-    try {
-        const response = await getTaskByUUID(uuid);
-        return response.data;
-    } catch (error) {
-        console.error('Error en fetchTaskbyUUID', error);
-        throw error;
-    }
-}
+export const getProjectByUUIDService = tryCatchUtil(async (uuid) => {
+    const response = await getProjectByUUID(uuid);
+    return response.data;
+});
 
-export const fetchTasksByProject = async (uuid) => {
-    try {
-        const response = await getTasksByProject(uuid);
-        const {data} = response
-        return data;
-    } catch (error) {
-        console.error('Error en fetchTaskByProject', error);
-        throw error;
-    }
-}
+export const getProjectByUserService = tryCatchUtil(async (uuid) => {
+    const response = await getProjectByUser(uuid);
+    return response.data;
+});
 
+export const createProjectService = tryCatchUtil(async (project) => {
+    const response = await createProject(project);
+    return response.data;
+});
+
+export const updateProjectService = tryCatchUtil(async (project) => {
+    const response = await updateProject(project);
+    return response.data;
+});
+
+export const deleteProjectService = tryCatchUtil(async (uuid) => {
+    const response = await deleteProject(uuid);
+    return response.data;
+});

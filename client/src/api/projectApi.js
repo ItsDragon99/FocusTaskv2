@@ -1,13 +1,21 @@
 import axios from "axios";
 
+const PROJECT_ENDPOINT = '/api/project';
+export const getProjectByUUID = (uuid) =>
+    axios.get(`${PROJECT_ENDPOINT}/${uuid}`);
 
-export const getProjectByUUID = (uuid) => axios.get(`/api/project/${uuid}`);
+export const getMyProjects = () =>
+    axios.get(`${PROJECT_ENDPOINT}/user/my-projects`);
 
-export const getProjectByUser = (uuid) => axios.get(`/api/project/user/${uuid}`);
+export const getProjectByUser = (uuid) =>
+    axios.get(`${PROJECT_ENDPOINT}/user/${uuid}`);
 
-export const createProject = (project) => axios.post("/api/project", project);
+export const createProject = (project) =>
+    axios.post(`${PROJECT_ENDPOINT}`, project);
 
-export const updateProject = (project) => axios.put(`/api/project/${project.id}`, project);
+export const updateProject = (project) =>
+    axios.put(`${PROJECT_ENDPOINT}/${project.id}`, project);
 
-export const deleteProject = (uuid) => axios.delete(`/api/project/${uuid}`);
+export const deleteProject = (uuid) =>
+    axios.delete(`${PROJECT_ENDPOINT}/${uuid}`);
 

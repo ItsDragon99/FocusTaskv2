@@ -14,17 +14,15 @@ export const workspaceRoutes = [
                 meta: {
                     title: "My Workspace",
                     workSpacePath: "workspace-home",
-                    requiresAuth: true,
                 },
             },
             {
                 path: 'calendar',
                 name: 'workspace-calendar',
                 component: () => import('@/views/WorkSpace/Tools/Calendar.vue'),
-                meta:{
+                meta: {
                     title: "Calendar",
                     workSpacePath: "workspace-calendar",
-                    requiresAuth: true,
                 }
 
             },
@@ -35,7 +33,6 @@ export const workspaceRoutes = [
                 meta: {
                     title: "My Account",
                     workSpacePath: "workspace-account",
-                    requiresAuth: true,
                 },
                 props: true,
             },
@@ -46,7 +43,6 @@ export const workspaceRoutes = [
                 meta: {
                     title: "Logout",
                     workSpacePath: "workspace-logout",
-                    requiresAuth: true,
                 },
                 props: true,
             },
@@ -57,7 +53,6 @@ export const workspaceRoutes = [
                 meta: {
                     title: "Project",
                     workSpacePath: "workspace-project",
-                    requiresAuth: true,
                 },
                 props: true,
             }

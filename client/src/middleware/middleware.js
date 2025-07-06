@@ -1,7 +1,7 @@
 import { useUserStore } from "@/stores/userStore";
 import { projectStore } from "@/stores/projectStore";
 
-export default async function checkAuth(to, from, next) {
+export const checkAuth = async (to, from, next) => {
     // const store = userStore();
     // const project = projectStore();
     // try {
@@ -32,5 +32,5 @@ export default async function checkAuth(to, from, next) {
     //     return next({ name: "workspace-home", params: { userId: user.id } });
     // }
 
-    // return next();
+    return next();
 }

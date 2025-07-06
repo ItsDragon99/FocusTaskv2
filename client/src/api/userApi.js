@@ -1,10 +1,12 @@
 import axios from "axios";
 
+const USER_EDNPOINT = "/api/v1/user";
+
 export const getUserByUUIDApi = (uuid) =>
-    axios.get(`/api/user/${uuid}`);
+    axios.get(`${USER_EDNPOINT}/${uuid}`);
 
 export const updateUserApi = (user) =>
-    axios.put(`/api/user/${user.id}`, user);
+    axios.put(`${USER_EDNPOINT}/${user.id}`, user);
 
 // export const searchUser = () =>
 //     axios.get("/api/user/search/:q");

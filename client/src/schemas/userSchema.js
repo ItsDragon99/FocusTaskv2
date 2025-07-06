@@ -29,7 +29,7 @@ export const fullUserSchema = registerUserSchema.omit({ confirmPassword: true })
         .optional()
         .default('#ffffff'),
     nickname: z.string()
-        .min(5, "El nicknam debe ser al menos de 5 caracteres")
+        .min(5, "El nickname debe ser al menos de 5 caracteres")
         .max(30, "El nickname no debe superar de 30 caracteres")
         .optional()
         .default(''),
