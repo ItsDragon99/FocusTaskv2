@@ -78,15 +78,16 @@ const submitForm = () => {
     if (isValid) {
         const { login } = useUserStore();
         login(userDTO).then(({ status, password }) => {
-            console.log(status, password)
             if (String(status).startsWith("20")) {
                 if (passwordRemembered.value) {
-                    userDTO.password = password; 
+                    userDTO.password = password;
                     saveAccount(userDTO);
                 } else {
                     removeAccount();
                 }
-                router.push('/');
+                setTimeout(() => {
+                    router.push('/');
+                }, 2000);
             } else {
                 clear();
             }

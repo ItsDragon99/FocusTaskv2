@@ -6,7 +6,8 @@ import { tryCatchUtil } from "@/utils/tryCatchUtil";
 
 export const getMyProjectsService = tryCatchUtil(async () => {
     const response = await getMyProjects();
-    return response.data;
+    console.log(response)
+    return response.data.data.project;
 });
 
 export const getProjectByUUIDService = tryCatchUtil(async (uuid) => {
@@ -26,10 +27,10 @@ export const createProjectService = tryCatchUtil(async (project) => {
 
 export const updateProjectService = tryCatchUtil(async (project) => {
     const response = await updateProject(project);
-    return response.data;
+    return response.status;
 });
 
 export const deleteProjectService = tryCatchUtil(async (uuid) => {
     const response = await deleteProject(uuid);
-    return response.data;
+    return response.status;
 });

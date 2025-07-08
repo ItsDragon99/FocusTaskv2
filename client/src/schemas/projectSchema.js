@@ -1,6 +1,9 @@
 import { z } from 'zod/v4';
 
 export const baseProjectSchema = z.object({
+    _id: z.uuid("El UUID del proyecto debe ser valido")
+        .default('')
+        .optional(),
     name: z.string()
         .min(5, "El nombre del projecto debe ser al menos de 5 caracteres")
         .max(50, "El nombre del proyecto no debe tener mas de 50 caracteres")

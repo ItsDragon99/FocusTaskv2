@@ -12,7 +12,7 @@ export const landingRoutes = [
         meta: {
           title: 'Home',
           transitionName: "landing-transition",
-          requiresAuth: false, x
+          requiresAuth: false
 
         }
       },
@@ -23,7 +23,7 @@ export const landingRoutes = [
         meta: {
           title: 'Features',
           transitionName: "landing-transition",
-          requiresAuth: false, x
+          requiresAuth: false
         }
       },
       {
@@ -33,7 +33,7 @@ export const landingRoutes = [
         meta: {
           title: 'About',
           transitionName: "landing-transition",
-          requiresAuth: false, x
+          requiresAuth: false
 
         }
       },
@@ -44,7 +44,7 @@ export const landingRoutes = [
         meta: {
           title: 'Prices',
           transitionName: "landing-transition",
-          requiresAuth: false, x
+          requiresAuth: false
 
         }
       }

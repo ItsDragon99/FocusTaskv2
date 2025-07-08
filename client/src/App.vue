@@ -1,12 +1,11 @@
 <template>
-  <div class="bg-white dark:bg-gray-900 min-h-screen">
+  <div class="bg-gray-200 dark:bg-gray-900 min-h-screen">
 
     <Transition :name="$route.meta.transitionName || ''" mode="out-in">
-      <div class="page-wrapper" :key="$route.fullPath">
+      <div class="page-wrapper bg-white dark:bg-black" :key="$route.fullPath">
         <router-view />
       </div>
     </Transition>
-
     <LoadingPage v-if="isLoading && !modalError" />
     <ModalError :clear-errors="clearError" :modal-error="modalError" />
 

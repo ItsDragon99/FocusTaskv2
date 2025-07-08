@@ -14,7 +14,7 @@ export const useUserStore = defineStore('user', {
     }),
     actions: {
         async getUserFromCookies() {
-            this.user = getUserFromSessionService();
+            this.user = await getUserFromSessionService();
         },
         async login(user) {
             return await loginService(user);
@@ -23,11 +23,11 @@ export const useUserStore = defineStore('user', {
             return loginWithGoogleService();
         },
         async logout() {
-            const reponse = await logoutService();
-            if (reponse.status === 200) {
+            const status = await logoutService();
+            if (status == 200) {
                 this.user = null;
             }
-            return reponse.status;
+            return status;
         },
         async register(user) {
             return await registerService(user);

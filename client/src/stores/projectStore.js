@@ -1,17 +1,37 @@
-import { getProjectByUser, getProjectByUUID } from "@/api/projectApi";
+import {
+    createProjectService, deleteProjectService,
+    getMyProjectsService, updateProjectService
+} from "@/services/projectServices";
 import { defineStore } from "pinia";
 import { randomColor } from "@/helpers/randomColor";
 import { dateFormat } from "@/helpers/dateFormat";
 import { defaultProject } from "@/schemas/projectSchema"
+
 export const useProjectStore = defineStore('project', {
     state: () => ({
-        project: defaultProject,
+        projects: [defaultProject],
     }),
     actions: {
         async logout() {
-            this.project = null;
+            this.projects = [defaultProject];
+        },
+        async fetchProjects() {
+            const projects = await getMyProjectsService();
+            this.projects = Array.isArray(projects) ? projects : [];
+        },
+        async deleteProject(uuidProject) {
+            const status = await deleteProjectService(uuidProject);
+            if (status === 204)
+                this.projects = this.projects.filter(project => project._id !== uuidProject);
+        },
+        async updateProject(projectUpdate) {
+            const status = await updateProjectService(projectUpdate)
+            if (status === 204) {
+                this.projects = this.projects.map(project =>
+                    project._id === projectUpdate._id ? { ...project, ...projectUpdate } : project
+                );
+            }
         }
-
     },
     getters: {
         getProjects: (state) => state.project,

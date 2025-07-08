@@ -129,7 +129,7 @@ import UserProfile from "../User/UserProfile.vue";
 import { HomeIcon, ProjecIcon, ToolsIcon, AccountIcon, InboxIcon, CalendarIcon, LogoutIcon, MyAccountIcon, SuscriptionIcon, TasksIcon } from "@/assets/icons/icons";
 
 import { useUserStore } from "@/stores/userStore";
-import { projectStore } from "@/stores/projectStore";
+import { useProjectStore } from "@/stores/projectStore";
 import NewProject from "../Projects/NewProject.vue";
 
 export default {
@@ -159,14 +159,14 @@ export default {
     };
   },
   setup() {
-    const store = userStore();
-    const storeProject = projectStore();
+    const userStore = useUserStore();
+    // const storeProject = useProjectStore();
 
     var projects = [];
-    if (storeProject.hasProjects) {
-      projects = storeProject.getNameProjects;
-    }
-    const user = store.user;
+    // if (storeProject.hasProjects) {
+    //   projects = storeProject.getNameProjects;
+    // }
+    const user = userStore.getUser;
 
 
     return { user, projects };

@@ -12,9 +12,10 @@
 </template>
 
 <script>
-import { userStore } from "@/stores/userStore";
-import { projectStore } from "@/stores/projectStore";
+import { useUserStore } from "@/stores/userStore";
+import { useProjectStore } from "@/stores/projectStore";
 import Button from "@/components/Common/Buttons/Button.vue";
+import { useRouter } from "vue-router";
 
 export default {
     components: {
@@ -44,14 +45,15 @@ export default {
     },
     methods: {
         async logout() {
-            const store = userStore();
+            const router = useRouter();
+
+            const store = useUserStore();
             const response = await store.logout();
-            
-            if (response === 200) {
-                const storeProject = projectStore();
+
+            if (response == 200) {
+                const storeProject = useProjectStore();
                 storeProject.logout();
-                this.$router.push('/login');
-                console.log('Sesión cerrada');
+                router.push('/login');
             }
 
         },

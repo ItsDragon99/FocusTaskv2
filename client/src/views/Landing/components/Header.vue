@@ -1,5 +1,5 @@
 <template>
-    <header class="p-4 bg-white dark:bg-black">
+    <header class="p-4 ">
         <nav class="container flex items-center justify-between h-16 mx-auto">
 
             <router-link class="flex items-center justify-between" :to="items[0].ref">

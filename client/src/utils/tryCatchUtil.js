@@ -6,7 +6,6 @@ export const tryCatchUtil = (fn) => async (...args) => {
     const errorStore = useErrorStore();
 
     loadingStore.startLoading();
-
     try {
         const data = await fn(...args);
         return data;

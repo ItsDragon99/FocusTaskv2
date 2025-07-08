@@ -84,7 +84,7 @@
 <script>
 import { ref, watch } from 'vue';
 import ThemeToggle from '@/components/Common/Buttons/ThemeToggle.vue';
-import { userStore } from "@/stores/userStore";
+import { useUserStore } from "@/stores/userStore";
 import { encodeFileAsBase64URL } from '@/helpers/imageBase64';
 import Avatar from '../components/User/Avatar.vue';
 import Button from '@/components/Common/Buttons/Button.vue';
@@ -99,7 +99,7 @@ export default {
         TextArea
     },
     setup() {
-        const store = userStore();
+        const store = useUserStore();
         const user = store.getUser;
         const editMode = ref(false);
         user.background = user.background || '#ffffff';

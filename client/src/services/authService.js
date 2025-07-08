@@ -4,9 +4,9 @@ import {
 } from "../api/authApi"
 import { tryCatchUtil } from "../utils/tryCatchUtil"
 
-export const getUserFromSessionService = () => tryCatchUtil(async () => {
+export const getUserFromSessionService = tryCatchUtil(async () => {
     const response = await getUserFromCookiesApi();
-    // return response.data.user;
+    return response.data.data.user;
 });
 export const loginService = tryCatchUtil(async (user) => {
     const response = await loginApi(user);
@@ -20,9 +20,9 @@ export const loginWithGoogleService = () => {
 };
 
 
-export const logoutService = () => tryCatchUtil(async () => {
+export const logoutService = tryCatchUtil(async () => {
     const response = await logoutApi();
-    // return response.status;
+    return response.status;
 });
 
 export const registerService = tryCatchUtil(async (user) => {
