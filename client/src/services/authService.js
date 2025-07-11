@@ -4,10 +4,14 @@ import {
 } from "../api/authApi"
 import { tryCatchUtil } from "../utils/tryCatchUtil"
 
-export const getUserFromSessionService = tryCatchUtil(async () => {
-    const response = await getUserFromCookiesApi();
-    return response.data.data.user;
-});
+export const getUserFromSessionService = tryCatchUtil(
+    async () => {
+        const response = await getUserFromCookiesApi();
+        console.log(response)
+        return response.data.data.user;
+    },
+    { setErrorInStore: false }
+);
 export const loginService = tryCatchUtil(async (user) => {
     const response = await loginApi(user);
     const { status } = response

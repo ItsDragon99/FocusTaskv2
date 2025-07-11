@@ -1,7 +1,7 @@
 import { handleErrorUtil } from "./handleErrorUtil"
 import { useErrorStore } from '@/stores/errorStore';
 import { useLoadingStore } from '@/stores/loadingStore';
-export const tryCatchUtil = (fn) => async (...args) => {
+export const tryCatchUtil = (fn, { setErrorInStore = true } = {}) => async (...args) => {
     const loadingStore = useLoadingStore();
     const errorStore = useErrorStore();
 
@@ -12,10 +12,12 @@ export const tryCatchUtil = (fn) => async (...args) => {
     } catch (error) {
         const errorParse = handleErrorUtil(error);
         loadingStore.stopLoading();
-        errorStore.showError({
-            message: errorParse.message,
-            data: errorParse.meta,
-        });
+        if (setErrorInStore) {
+            errorStore.showError({
+                message: errorParse.message,
+                data: errorParse.meta,
+            });
+        }
         return null;
     } finally {
         if (!errorStore.modalError) {

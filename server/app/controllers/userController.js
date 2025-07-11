@@ -1,7 +1,10 @@
 const User = require('../models/User');
-const { saveImageHelper } = require('../helpers/imageHelper');
-const { tryCatchHttpUtil } = require('../utils/tryCatchUtils');
+const { saveImageHelper, deleteImageHelper } = require('../helpers/imageHelper');
+const { tryCatchHttpUtil, tryCatchRawUtil } = require('../utils/tryCatchUtils');
 const { ErrorResponse } = require('../responses/ErrorResponse');
+
+
+const path = require('path');
 
 exports.getAllUsers = async (req, res, next) => {
     return tryCatchHttpUtil(
@@ -51,18 +54,29 @@ exports.updateUser = async (req, res, next) => {
         }
     );
 };
+
 exports.deleteUser = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const id = req.params.id;
-            return deletedUser = await User.findByIdAndDelete(id);
+            const basePath = path.resolve(__dirname, '../../public/imgs');
+            const filePath = path.join(basePath, `user-${id}.jpg`);
+            console.log('[deleteUser] Intentando borrar imagen:', filePath);
+            const [error, _] = await tryCatchRawUtil(
+                async () => {
+                    await deleteImageHelper(filePath);
+                }
+            );
+            if (error) throw error;
+            const deletedUser = await User.findByIdAndDelete(id);
+            return deletedUser;
         },
-        res, next, meta = {
-            method: 'DELETE',
-            entity: 'User'
-        }
-    )
-}
+        res, next, {
+        method: 'DELETE',
+        entity: 'User'
+    }
+    );
+};
 
 exports.searchUser = async (req, res, next) => {
     return tryCatchHttpUtil(

@@ -11,55 +11,47 @@
     </div>
 </template>
 
-<script>
-import { useUserStore } from "@/stores/userStore";
-import { useProjectStore } from "@/stores/projectStore";
-import Button from "@/components/Common/Buttons/Button.vue";
-import { useRouter } from "vue-router";
+<script setup>
+import { useRouter } from 'vue-router'
+import { ref } from 'vue'
+import { useUserStore } from "@/stores/userStore"
+import { useProjectStore } from "@/stores/projectStore"
+import Button from "@/components/Common/Buttons/Button.vue"
 
-export default {
-    components: {
-        Button
-    },
-    data() {
-        return {
-            actions: [
-                {
-                    title: 'Cerrar Sesión',
-                    subtitle: 'Al cerrar sesión, se finalizará tu sesión actual y no tendrás acceso a tus datos guardados hasta que vuelvas a iniciar sesión. Asegúrate de guardar tu trabajo antes de continuar.',
-                    buttonText: 'Cerrar Sesión',
-                    action: this.logout,
-                    type: 'destroy'
+const router = useRouter()
+const userStore = useUserStore()
+const projectStore = useProjectStore()
 
-                },
-                {
-                    title: 'Borrar Cuenta',
-                    subtitle: 'Al borrar tu cuenta, se eliminarán todos los datos asociados de forma permanente, incluyendo configuraciones, publicaciones y cualquier otra información almacenada. Esta acción no se puede deshacer.',
-                    buttonText: 'Borrar Cuenta',
-                    action: this.deleteAccount,
-                    type: 'destroy'
-                }
-            ]
-
-        }
-    },
-    methods: {
-        async logout() {
-            const router = useRouter();
-
-            const store = useUserStore();
-            const response = await store.logout();
-
-            if (response == 200) {
-                const storeProject = useProjectStore();
-                storeProject.logout();
-                router.push('/login');
-            }
-
-        },
-        deleteAccount() {
-            console.log('Borrando cuenta...');
-        }
+const logout = async () => {
+    const response = await userStore.logout()
+    if (response === 200) {
+        projectStore.logout()
+        router.push('/login')
     }
 }
+
+const deleteAccount = async () => {
+    const response = await userStore.deleteUser()
+    if (response === 204) {
+        projectStore.logout()
+        router.push('/login')
+    }
+}
+
+const actions = ref([
+    {
+        title: 'Cerrar Sesión',
+        subtitle: 'Al cerrar sesión, se finalizará tu sesión actual y no tendrás acceso a tus datos guardados hasta que vuelvas a iniciar sesión. Asegúrate de guardar tu trabajo antes de continuar.',
+        buttonText: 'Cerrar Sesión',
+        action: logout,
+        type: 'destroy'
+    },
+    {
+        title: 'Borrar Cuenta',
+        subtitle: 'Al borrar tu cuenta, se eliminarán todos los datos asociados de forma permanente, incluyendo configuraciones, publicaciones y cualquier otra información almacenada. Esta acción no se puede deshacer.',
+        buttonText: 'Borrar Cuenta',
+        action: deleteAccount,
+        type: 'destroy'
+    }
+])
 </script>

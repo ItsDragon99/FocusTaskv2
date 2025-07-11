@@ -79,10 +79,12 @@ exports.callbackGoogle = async (req, res, next) => {
             throw error
         user = data
     }
-    const token = user.generateToken(user);
-
-    saveCookies(res, token);
+    console.log(user)
+    const token = await user.generateToken(user);
+    console.log(token)
+    await saveCookies(res, token);
     res.redirect(APP_FRONTEND_URL);
+
     // res.status(200).json({ message: 'Authenticated successfully', token });        
 };
 

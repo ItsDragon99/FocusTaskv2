@@ -37,7 +37,7 @@ const chooseStatus = (data, meta = {}) => {
         (typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length === 0);
 
     if (isEmpty) {
-        if (['PUT', 'PATCH', 'DELETE'].includes(method) || method.startsWith('GET/')) {
+        if (['PUT', 'PATCH', 'DELETE'].includes(method)) {
             throw new ErrorResponse(`${entity} not found`, 404, 'NOT_FOUND');
         }
     } else if (['PUT', 'PATCH', 'DELETE'].includes(method)) {

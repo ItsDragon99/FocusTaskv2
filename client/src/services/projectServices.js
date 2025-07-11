@@ -4,11 +4,13 @@ import {
 } from "@/api/projectApi";
 import { tryCatchUtil } from "@/utils/tryCatchUtil";
 
-export const getMyProjectsService = tryCatchUtil(async () => {
-    const response = await getMyProjects();
-    console.log(response)
-    return response.data.data.project;
-});
+export const getMyProjectsService = tryCatchUtil(
+    async () => {
+        const response = await getMyProjects();
+        return response.data.data.project;
+    },
+    { setErrorInStore: false }
+);
 
 export const getProjectByUUIDService = tryCatchUtil(async (uuid) => {
     const response = await getProjectByUUID(uuid);

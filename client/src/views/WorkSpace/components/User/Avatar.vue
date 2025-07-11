@@ -1,17 +1,11 @@
 <template>
     <div class="h-full w-full rounded-full relative overflow-hidden">
         <Spinner :condition="shouldShowSpinner" />
-        <img v-if="user.photo" 
-            :src="user.photo" 
-            :alt="user.name" 
-            :title="user.name"
+        <img v-if="user.photo " :src="user.photo" :alt="user.name" :title="user.name"
             class="h-full w-full rounded-full object-cover transition-opacity duration-500"
-            :class="isLoaded ? 'opacity-100 animate-fade-scale' : 'opacity-0'"
-            @load="handleImageLoad" 
-            ref="imageRef"/>
-        <div v-else 
-            :title="user.name" 
-            class="h-full w-full rounded-full bg-neutral-200 dark:bg-neutral-700 flex
+            :class="isLoaded ? 'opacity-100 animate-fade-scale' : 'opacity-0'" @load="handleImageLoad" ref="imageRef" />
+
+        <div v-else :title="user.name" class="h-full w-full rounded-full bg-neutral-200 dark:bg-neutral-700 flex
              items-center justify-center text-neutral-800 dark:text-neutral-200 font-semibold text-lg uppercase">
             {{ user.nickname ? user.nickname.charAt(0) : (user.name ? user.name.charAt(0) : 'N/A') }}
         </div>
@@ -37,6 +31,15 @@ export default {
             isLoaded: false,
             imageStore: useImageStore(),
             isChecking: true
+        }
+    },
+    watch: {
+        'user.photo'(newVal) {
+            if (newVal) {
+                this.isLoaded = false;
+                this.isChecking = true;
+                this.checkImageCache();
+            }
         }
     },
     computed: {

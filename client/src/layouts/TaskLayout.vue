@@ -1,11 +1,11 @@
 <template>
   <main class="flex md:flex-row flex-col min-h-screen">
     <Sidebar />
-    <transition name="workspace-transition" mode="out-in" appear>
-      <router-view v-slot="{ Component }" :key="$route.fullPath">
+    <router-view v-slot="{ Component }" :key="$route.fullPath">
+      <transition name="workspace-transition" mode="out-in" appear>
         <component :is="Component" />
-      </router-view>
-    </transition>
+      </transition>
+    </router-view>
   </main>
 </template>
 
