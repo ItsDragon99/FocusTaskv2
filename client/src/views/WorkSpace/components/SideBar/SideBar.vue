@@ -34,11 +34,10 @@
         </SidebarItem>
 
         <SidebarDropdown title="Proyectos">
+
           <template v-slot:icon>
             <ProjecIcon />
           </template>
-
-
 
           <template v-slot:item-list>
 
@@ -57,6 +56,7 @@
               </div>
 
             </SidebarItem>
+            
           </template>
 
         </SidebarDropdown>
@@ -160,15 +160,13 @@ export default {
   },
   setup() {
     const userStore = useUserStore();
-    // const storeProject = useProjectStore();
+    const projectStore = useProjectStore();
 
     var projects = [];
-    // if (storeProject.hasProjects) {
-    //   projects = storeProject.getNameProjects;
-    // }
+    if (projectStore.hasProjects) {
+      projects = projectStore.getNameProjects;
+    }
     const user = userStore.getUser;
-
-
     return { user, projects };
   },
   methods: {
@@ -185,7 +183,6 @@ export default {
     },
 
     handleScroll() {
-      // console.log(window.scrollY);
       if (window.scrollY > 242) {
         this.isSidebarOpen = false;
       }

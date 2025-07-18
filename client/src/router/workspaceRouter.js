@@ -19,7 +19,7 @@ export const workspaceRoutes = [
             {
                 path: 'calendar',
                 name: 'workspace-calendar',
-                component: () => import('@/views/WorkSpace/Tools/Calendar.vue'),
+                component: () => import('@/views/WorkSpace/Tools/CalendarTools.vue'),
                 meta: {
                     title: "Calendar",
                     workSpacePath: "workspace-calendar",

@@ -1,12 +1,7 @@
 <template>
-  <div class="wrapper">
-    <Calendar
-      :events="events"
-      :editable="true"
-      :droppable="true"
-      @day-clicked="handleDayClick"
-      @event-clicked="handleEventClick"
-    />
+  <div class="">
+    <Calendar :events="events" :editable="true" :droppable="true" @day-clicked="handleDayClick"
+      @event-clicked="handleEventClick" />
   </div>
 </template>
 
@@ -37,9 +32,3 @@ function handleEventClick(event) {
   console.log('Evento clickeado:', event)
 }
 </script>
-
-<style>
-.wrapper {
-  margin: 2rem;
-}
-</style>

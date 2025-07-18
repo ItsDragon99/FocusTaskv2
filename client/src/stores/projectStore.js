@@ -24,6 +24,11 @@ export const useProjectStore = defineStore('project', {
             if (status === 204)
                 this.projects = this.projects.filter(project => project._id !== uuidProject);
         },
+        async createProject(project) {
+            const status = await createProjectService(project);
+            this.projects = [...this.projects, project];
+            return status
+        },
         async updateProject(projectUpdate) {
             const status = await updateProjectService(projectUpdate)
             if (status === 204) {

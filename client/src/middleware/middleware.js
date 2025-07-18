@@ -1,6 +1,5 @@
 import { useUserStore } from "@/stores/userStore";
 import { useProjectStore } from "@/stores/projectStore";
-import { tryCatchUtil } from "@/utils/tryCatchUtil";
 
 export const checkAuth = async (to, from, next) => {
     const userStore = useUserStore();

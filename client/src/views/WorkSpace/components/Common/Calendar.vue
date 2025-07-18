@@ -1,8 +1,6 @@
 <template>
-  <div class="bg-white p-4 rounded shadow">
-     <FullCalendar
-    :options="calendarOptions"
-  />
+  <div class="  bg-white dark:bg-slate-900 text-black dark:text-white p-4 rounded shadow">
+    <FullCalendar :options="calendarOptions" />
   </div>
 </template>
 

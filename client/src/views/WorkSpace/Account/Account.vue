@@ -114,6 +114,7 @@ onMounted(() => {
 const toggleEditMode = () => {
     editMode.value = !editMode.value;
 };
+
 const saveChanges = () => {
     const isValid = validate();
     const { password, ...userDTO } = form.value

@@ -4,7 +4,6 @@ const { tryCatchHttpUtil, tryCatchRawUtil } = require('../utils/tryCatchUtils');
 const { ErrorResponse } = require('../responses/ErrorResponse');
 
 
-const path = require('path');
 
 exports.getAllUsers = async (req, res, next) => {
     return tryCatchHttpUtil(
@@ -59,11 +58,9 @@ exports.deleteUser = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const id = req.params.id;
-            const basePath = path.resolve(__dirname, '../../public/imgs');
-            const filePath = path.join(basePath, `user-${id}.jpg`);
-            console.log('[deleteUser] Intentando borrar imagen:', filePath);
             const [error, _] = await tryCatchRawUtil(
                 async () => {
+                    const filePath = `./public/imgs/user-${uuid}.jpg`;
                     await deleteImageHelper(filePath);
                 }
             );

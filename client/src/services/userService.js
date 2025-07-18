@@ -1,5 +1,5 @@
 import { tryCatchUtil } from "../utils/tryCatchUtil"
-import { getUserByUUIDApi, updateUserApi, deleteUserApi } from "../api/userApi"
+import { getUserByUUIDApi, updateUserApi, deleteUserApi, searchUser } from "../api/userApi"
 
 export const getUserByUUIDService = tryCatchUtil(async (uuid) => {
     const response = await getUserByUUIDApi(uuid);
@@ -14,4 +14,10 @@ export const updateUserService = tryCatchUtil(async (user) => {
 export const deleteUserService = tryCatchUtil(async (user) => {
     const response = await deleteUserApi(user);
     return response.status;
+})
+
+export const searchUserService = tryCatchUtil(async (query) => {
+    const response = await searchUser(query);
+    console.log(response);
+    // return response.data.users;
 })

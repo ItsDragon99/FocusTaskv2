@@ -22,8 +22,6 @@ exports.saveImageHelper = async (req, base64String, uuid) => {
 };
 
 exports.deleteImageHelper = async (path) => {
-    console.log('[deleteImageHelper] Revisando ruta:', path);
-
     const [notExists] = await tryCatchRawUtil(async () => {
         await fs.access(path, constants.F_OK);
     });
