@@ -2,7 +2,7 @@ export const categorizeTasksByProgress = (tasks) => {
     const pending = [];
     const inProgress = [];
     const completed = [];
-    
+
     tasks.forEach(task => {
         if (task.status === 'pending') {
             pending.push(task);
@@ -12,6 +12,6 @@ export const categorizeTasksByProgress = (tasks) => {
             completed.push(task);
         }
     });
-    
+
     return { pending, inProgress, completed };
 }

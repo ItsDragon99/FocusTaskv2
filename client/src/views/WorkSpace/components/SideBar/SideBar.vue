@@ -45,10 +45,14 @@
               name: 'workspace-project',
               params: { userId: user.id, projectId: project.id }
             }" :key="project.id" :text="project.name">
-
               <div class="flex items-center space-x-2">
-                <div class="w-4 h-4 md:w-6 md:h-6 rounded-full" :style="{ backgroundColor: project.image }">
-                </div>
+                <div class="w-4 h-4 md:w-6 md:h-6 rounded-full" :style="{
+                  background: project.image
+                    ? project.image.startsWith('#')
+                      ? project.image
+                      : `url('${project.image}') center/cover no-repeat`
+                    : '#ccc'
+                }"></div>
               </div>
 
             </SidebarItem>

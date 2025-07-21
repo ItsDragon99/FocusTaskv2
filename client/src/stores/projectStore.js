@@ -19,6 +19,14 @@ export const useProjectStore = defineStore('project', {
         async fetchProjects() {
             const projects = await getMyProjectsService();
             this.projects = Array.isArray(projects) ? projects : [];
+            this.projects = this.projects.map(project => {
+                return {
+                    ...project,
+                    image: project.image ? project.image : randomColor(),
+                    createdAt: dateFormat(project.createdAt),
+                    updatedAt: dateFormat(project.updatedAt)
+                }
+            });
         },
         async deleteProject(uuidProject) {
             const status = await deleteProjectService(uuidProject);

@@ -1,89 +1,105 @@
 <template>
-  <div class="flex items-center justify-center gap-4 w-full h-full p-4">
-    <div class="flex-1 h-full grid gap-4 bg-slate-700 p-4 rounded">
-      <h1 class="text-white text-center">Pendientes</h1>
-      <section 
-        v-draggable="[pending, { animation: 150, ghostClass: 'ghost', group: 'tasks', onUpdate, onAdd, onRemove }]"
-        class="flex flex-col gap-2 p-4 min-h-[300px] flex-1 bg-gray-500/5 rounded overflow-auto"
-        style="cursor: grab;"
-        @mousedown="e => e.target.style.cursor = 'grabbing'"
-        @mouseup="e => e.target.style.cursor = 'grab'"
-      >
-        <div v-for="item in pending" :key="item.id" class="h-12 bg-gray-500/5 rounded p-3 text-white">
-          {{ item.title }}
-        </div>
-      </section>
-    </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full h-full p-2 md:p-6 rounded-2xl">
 
-    <div class="flex-1 h-full grid gap-4 bg-slate-600 p-4 rounded">
-      <h1 class="text-white text-center">En Progreso</h1>
-      <section 
-        v-draggable="[inProgress, { animation: 150, ghostClass: 'ghost', group: 'tasks', onUpdate, onAdd, onRemove }]"
-        class="flex flex-col gap-2 p-4 min-h-[300px] flex-1 bg-gray-500/5 rounded overflow-auto"
-        style="cursor: grab;"
-        @mousedown="e => e.target.style.cursor = 'grabbing'"
-        @mouseup="e => e.target.style.cursor = 'grab'"
-      >
-        <div v-for="item in inProgress" :key="item.id" class="h-12 bg-gray-500/5 rounded p-3 text-white">
-          {{ item.title }}
-        </div>
-      </section>
-    </div>
+    <SectionTodo title="Pendientes" :items="pending" group="tasks" status="pending"
+      bgColor="bg-red-50 dark:bg-red-900/20" :onUpdate="onUpdate" :onAdd="onAdd" :onRemove="onRemove" />
 
-    <div class="flex-1 h-full grid gap-4 bg-slate-500 p-4 rounded">
-      <h1 class="text-white text-center">Completadas</h1>
-      <section 
-        v-draggable="[completed, { animation: 150, ghostClass: 'ghost', group: 'tasks', onUpdate, onAdd, onRemove }]"
-        class="flex flex-col gap-2 p-4 min-h-[300px] flex-1 bg-gray-500/5 rounded overflow-auto"
-        style="cursor: grab;"
-        @mousedown="e => e.target.style.cursor = 'grabbing'"
-        @mouseup="e => e.target.style.cursor = 'grab'"
-      >
-        <div v-for="item in completed" :key="item.id" class="h-12 bg-gray-500/5 rounded p-3 text-white">
-          {{ item.title }}
-        </div>
-      </section>
-    </div>
+    <SectionTodo title="En Progreso" :items="inProgress" group="tasks" status="inProgress"
+      bgColor="bg-yellow-50 dark:bg-yellow-900/20" :onUpdate="onUpdate" :onAdd="onAdd" :onRemove="onRemove" />
+
+    <SectionTodo title="Completadas" :items="completed" group="tasks" status="completed"
+      bgColor="bg-green-50 dark:bg-green-900/20" :onUpdate="onUpdate" :onAdd="onAdd" :onRemove="onRemove" />
+
   </div>
 </template>
 
+
 <script setup>
-import { vDraggable } from 'vue-draggable-plus'
-// import { fetchTasksByProject } from '@/services/projectServices';
-import { categorizeTasksByProgress } from '@/helpers/taskHelpers';
-import { watch, ref } from 'vue';
+import { ref, computed } from 'vue'
+import SectionTodo from './SectionTodo.vue'
 
 const props = defineProps({
   projectId: {
     type: String,
     required: true
   }
-});
+})
 
-var pending = ref([]);
-var inProgress = ref([]);
-var completed = ref([]);
+const allTasks = ref([
+  {
+    id: 1,
+    title: 'Diseñar landing page',
+    description: 'Crear el diseño visual de la landing page principal del proyecto.',
+    due_date: new Date('2025-08-05'),
+    priority: 'high',
+    status: 'pending',
+    user: '64b1c2fabc1234567890abcd', // Simulado
+    project: '64a9f5babc1234567890abcd' // Simulado
+  },
+  {
+    id: 2,
+    title: 'Escribir documentación de API',
+    description: 'Documentar todos los endpoints de la API REST del backend.',
+    due_date: new Date('2025-07-25'),
+    priority: 'medium',
+    status: 'in-progress',
+    user: '64b1c2fabc1234567890abcd',
+    project: '64a9f5babc1234567890abcd'
+  },
+  {
+    id: 3,
+    title: 'Probar formularios',
+    description: 'Verificar que los formularios funcionen correctamente en desktop y mobile.',
+    due_date: new Date('2025-07-23'),
+    priority: 'low',
+    status: 'completed',
+    user: '64b1c2fabc1234567890abcd',
+    project: '64a9f5babc1234567890abcd'
+  },
+  {
+    id: 4,
+    title: 'Configurar CI/CD',
+    description: 'Automatizar el proceso de despliegue usando GitHub Actions y Vercel.',
+    due_date: new Date('2025-08-01'),
+    priority: 'high',
+    status: 'pending',
+    user: '64b1c2fabc1234567890abcd',
+    project: '64a9f5babc1234567890abcd'
+  },
+  {
+    id: 5,
+    title: 'Auditoría de accesibilidad',
+    description: 'Revisar accesibilidad en todas las vistas principales con Lighthouse.',
+    due_date: new Date('2025-08-03'),
+    priority: 'medium',
+    status: 'in-progress',
+    user: '64b1c2fabc1234567890abcd',
+    project: '64a9f5babc1234567890abcd'
+  }
+])
 
-watch(() => props.projectId, async (newVal) => {
-  // const tasks = await fetchTasksByProject(newVal);
-  const {pending, inProgress, completed} = categorizeTasksByProgress(tasks);
-  pending.value = pending;
-  inProgress.value = inProgress;
-  completed.value = completed;
 
-}, { immediate: true });
+const pending = computed(() => allTasks.value.filter(task => task.status === 'pending'))
+const inProgress = computed(() => allTasks.value.filter(task => task.status === 'inProgress'))
+const completed = computed(() => allTasks.value.filter(task => task.status === 'completed'))
 
-console.log(pending)
-  console.log(inProgress)
-  console.log(completed)
-
-function onUpdate() {
-  console.log('update')
+function onUpdate(event) {
+  console.log('🔄 update', event)
 }
-function onAdd() {
-  console.log('add')
+function onAdd(event) {
+  const movedId = parseInt(event.item.dataset.id)
+  console.log(movedId)
+  const task = allTasks.value.find(t => t.id === movedId)
+  if (!task) return
+
+  const newStatus = event.to.dataset.status
+  if (newStatus) {
+    task.status = newStatus
+    console.log(`✅ "${task.title}" ahora es ${newStatus}`)
+  }
 }
-function onRemove() {
-  console.log('remove')
+
+function onRemove(event) {
+  console.log('❌ remove', event)
 }
 </script>

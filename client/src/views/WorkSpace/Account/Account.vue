@@ -1,7 +1,7 @@
 <template>
 
     <div
-        class="w-full h-screen bg-slate-50 dark:bg-slate-900 flex flex-col items-center  justify-start overflow-y-auto ">
+        class="w-full h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center  justify-start overflow-y-auto ">
 
         <div class="w-full  flex items-end  justify-center" :style="{ backgroundColor: form.background || '' }">
             <div
@@ -12,7 +12,7 @@
         </div>
 
 
-        <div class="mt-16 w-full max-w-2xl  dark:bg-gray-900 dark:text-white text-black p-6 rounded-lg ">
+        <div class="mt-16 w-full max-w-2xl   dark:text-white text-black p-6 rounded-lg ">
             <div class="flex justify-between items-center mb-4">
                 <h2 class="text-xl w-full font-semibold">Perfil</h2>
 
