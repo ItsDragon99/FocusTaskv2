@@ -41,10 +41,6 @@
 
           <template v-slot:item-list>
 
-            <div v-if="projects.length < 3">
-              <NewProject />
-            </div>
-
             <SidebarItem v-for="project in projects" :to="{
               name: 'workspace-project',
               params: { userId: user.id, projectId: project.id }
@@ -56,7 +52,13 @@
               </div>
 
             </SidebarItem>
-            
+
+            <div v-if="projects.length < 3">
+              <NewProject />
+            </div>
+
+
+
           </template>
 
         </SidebarDropdown>
@@ -138,16 +140,7 @@ export default {
     SidebarItem,
     SidebarDropdown,
     UserProfile,
-    HomeIcon,
-    ProjecIcon,
-    ToolsIcon,
-    AccountIcon,
-    InboxIcon,
-    CalendarIcon,
-    LogoutIcon,
-    MyAccountIcon,
-    SuscriptionIcon,
-    TasksIcon,
+    HomeIcon, ProjecIcon, ToolsIcon, AccountIcon, InboxIcon, CalendarIcon, LogoutIcon, MyAccountIcon, SuscriptionIcon, TasksIcon,
     NewProject
 
   },
@@ -161,7 +154,8 @@ export default {
   setup() {
     const userStore = useUserStore();
     const projectStore = useProjectStore();
-
+    const { fetchProjects } = projectStore;
+    fetchProjects();
     var projects = [];
     if (projectStore.hasProjects) {
       projects = projectStore.getNameProjects;

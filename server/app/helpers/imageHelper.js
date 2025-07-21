@@ -1,8 +1,8 @@
 const fs = require('fs/promises');
 const { tryCatchRawUtil } = require("../utils/tryCatchUtils")
 
-exports.saveImageHelper = async (req, base64String, uuid) => {
-    await exports.deleteImageHelper(`./public/imgs/user-${uuid}.jpg`);
+exports.saveImageHelper = async (req, base64String, uuid, imageEntity = "user") => {
+    await exports.deleteImageHelper(`./public/imgs/${imageEntity}-${uuid}.jpg`);
     const base64Data = base64String.replace(/^data:image\/\w+;base64,/, '');
     const buffer = Buffer.from(base64Data, 'base64');
     const pathResponse = `${req.protocol}://${req.get('host')}/public/imgs/user-${uuid}.jpg`;

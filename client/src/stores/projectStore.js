@@ -6,6 +6,7 @@ import { defineStore } from "pinia";
 import { randomColor } from "@/helpers/randomColor";
 import { dateFormat } from "@/helpers/dateFormat";
 import { defaultProject } from "@/schemas/projectSchema"
+import { useUserStore } from "./userStore";
 
 export const useProjectStore = defineStore('project', {
     state: () => ({
@@ -25,9 +26,14 @@ export const useProjectStore = defineStore('project', {
                 this.projects = this.projects.filter(project => project._id !== uuidProject);
         },
         async createProject(project) {
+            const userStore = useUserStore();
+            let me = userStore.getUser
+            project.owner = me.id;
             const status = await createProjectService(project);
             this.projects = [...this.projects, project];
-            return status
+            if (status === 201)
+                return true
+            return false
         },
         async updateProject(projectUpdate) {
             const status = await updateProjectService(projectUpdate)
@@ -39,19 +45,19 @@ export const useProjectStore = defineStore('project', {
         }
     },
     getters: {
-        getProjects: (state) => state.project,
+        getProjects: (state) => state.projects,
         getProjectByUUID: (state) =>
-            (uuid) => state.project.find(
+            (uuid) => state.projects.find(
                 project => project._id === uuid
             ),
         getNameProjects: (state) =>
-            state.project.map(
+            state.projects.map(
                 project => {
                     return {
                         name: project.name, id: project._id, image: project.image
                     }
                 }),
         hasProjects: (state) =>
-            state.project && state.project.length > 0,
+            state.projects && state.projects.length > 0,
     }
 });

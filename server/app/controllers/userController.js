@@ -78,7 +78,7 @@ exports.deleteUser = async (req, res, next) => {
 exports.searchUser = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
-            const query = req.body.query
+            const query = req.query.q;
             if (!query)
                 throw new ErrorResponse("Query parameter is required", 400, "BAD_REQUEST")
             const regex = new RegExp(query, 'i');

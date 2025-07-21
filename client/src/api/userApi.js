@@ -11,5 +11,5 @@ export const updateUserApi = (user) =>
 export const deleteUserApi = (user) =>
     axios.delete(`${USER_EDNPOINT}/${user.id}`, user);
 
-export const searchUser = () =>
-    axios.get("/api/user/search/:q");
+export const searchUser = (query) =>
+    axios.get(`${USER_EDNPOINT}/search?q=${encodeURIComponent(query)}`);

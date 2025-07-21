@@ -6,7 +6,7 @@ import {
 } from "../services/authService"
 
 import { defaultUser } from "@/schemas/userSchema"
-import { updateUserService, deleteUserService } from "@/services/userService";
+import { updateUserService, deleteUserService, searchUserService } from "@/services/userService";
 
 export const useUserStore = defineStore('user', {
     state: () => ({
@@ -43,6 +43,9 @@ export const useUserStore = defineStore('user', {
             if (status === 204)
                 this.user = { ...defaultUser }
             return status;
+        },
+        async searchUser(query) {
+            return await searchUserService(query);
         }
     },
     getters: {

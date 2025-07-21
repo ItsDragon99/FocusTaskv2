@@ -17,7 +17,7 @@ const {
 router.get('/', authenticateToken, getAllUsers);
 
 /** 
- * @route GET /api/v1/user/search/:q
+ * @route GET /api/v1/user/search
  * @desc Search users by search term
  * @access Protected
  * @returns {Array<User>} 200 - List of found users

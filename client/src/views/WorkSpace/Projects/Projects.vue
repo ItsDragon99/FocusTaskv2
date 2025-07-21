@@ -41,7 +41,7 @@
       <div class="flex-grow mt-6 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
         <h2 class="text-2xl font-semibold mb-4">Tasks</h2>
         <Suspense>
-          <TodoList :projectId="project._id" />
+          <!-- <TodoList :projectId="project._id" /> -->
           <template #fallback>
             Loading...
           </template>
@@ -52,7 +52,7 @@
 </template>
 
 <script>
-import { projectStore } from "@/stores/projectStore";
+import { useProjectStore } from "@/stores/projectStore";
 import { watch, ref } from "vue";
 import MembersBar from "../components/Projects/MembersBar.vue";
 import TodoList from "../components/Projects/TodoList.vue";
@@ -68,7 +68,7 @@ export default {
     isColor,
   },
   setup(props) {
-    const storeProject = projectStore();
+    const storeProject = useProjectStore();
     const project = ref(null);
 
     watch(

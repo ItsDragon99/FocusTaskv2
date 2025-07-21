@@ -18,6 +18,7 @@ export const tryCatchUtil = (fn, { setErrorInStore = true } = {}) => async (...a
                 data: errorParse.meta,
             });
         }
+        console.log(errorParse)
         return null;
     } finally {
         if (!errorStore.modalError) {

@@ -12,12 +12,16 @@
                 </svg>
             </button>
             <div
-                class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg w-full max-w-md md:max-w-xl flex flex-col items-center justify-center relative">
+                class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg w-full max-w-md md:max-w-xl max-h-[75vh] flex flex-col items-center">
                 <slot name="titleModal">
                     <h2 class="text-2xl font-semibold mb-4 text-black dark:text-white">{{ modalProps.title }}</h2>
                 </slot>
-                <slot name="content"></slot>
+
+                <div class="overflow-y-auto md:w-10/12 p-1 md:p-2">
+                    <slot name="content"></slot>
+                </div>
             </div>
+
         </div>
     </transition>
 </template>

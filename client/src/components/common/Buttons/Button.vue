@@ -1,5 +1,5 @@
 <template>
-    <button @type="type" @click="action" :class="buttonClasses"
+    <button :type="type" @click="action" :class="buttonClasses"
         class="w-full flex items-center justify-center font-bold text-white py-3 px-6 rounded-lg transition duration-300 transform hover:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
         <slot></slot>
         {{ title }}
@@ -15,7 +15,8 @@ export default {
         },
         title: {
             type: String,
-            required: true
+            required: false,
+            default: ''
         },
         action: {
             type: Function,

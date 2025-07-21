@@ -11,20 +11,19 @@
             </div>
         </template>
 
-        <template #content>
-            <ProjectBackground v-if="previewProject" :key="previewProject.image" :project="previewProject" />
-
-
+        <template #content class="w-full">
             <form @submit.prevent="handleSubmit" class="space-y-4">
                 <Input v-model="form.name" :errorModelValue="errors.name" labelValue="Nombre del Proyecto:"
                     :required="true" placeholder="Nombre del proyecto" class="w-full" />
 
                 <Input v-model="form.description" :errorModelValue="errors.description"
-                    placeholder="Descripción del proyecto" labelValue="Descripción:" class="w-full" />
+                    placeholder="Descripción del proyecto" labelValue="Descripción:" class="w-full" required />
 
                 <Input type="file" @change="onFileChange" :error-model-value="errors.image" label-value="Foto:"
                     class="w-full" />
 
+                <ProjectBackground v-if="previewProject" :key="previewProject.image" :project="previewProject" />
+                <AddMembersProject @update:members="onMembersUpdate" />
                 <div class="flex justify-end">
                     <Button mode="primary" title="Crear Proyecto" type="submit" />
                 </div>
@@ -42,8 +41,8 @@ import Button from "@/components/Common/Buttons/Button.vue";
 import Input from "@/components/Common/Inputs/Input.vue";
 import AddIcon from "@/assets/icons/AddIcon.vue";
 import ProjectBackground from "./ProjectBackground.vue"
+import AddMembersProject from "./AddMembersProject.vue"
 import { encodeFileAsBase64URL } from '@/helpers/imageBase64';
-
 import { useProjectStore } from "@/stores/projectStore";
 import { useFormValidation } from '@/composables/useFormComposable';
 import {
@@ -54,6 +53,9 @@ import {
 
 const { form, errors, validate } = useFormValidation(fullProjectSchema);
 
+const onMembersUpdate = (ids) => {
+    form.value.members = ids;
+};
 
 const modal = reactive({
     title: 'Nuevo Proyecto',
@@ -86,14 +88,12 @@ const onFileChange = async (event) => {
 const handleSubmit = () => {
     const isValid = validate();
     const projectDTO = form.value
-    console.log(errors)
     if (isValid) {
-        console.log("es valido")
-        // const { createProject } = useProjectStore();
-        // createProject(projectDTO).then(({ status }) => {
-        //     if (status === 200)
-        //         closeModal();
-        // });
+        const { createProject } = useProjectStore();
+        createProject(projectDTO).then(({ status }) => {
+            if (status === true)
+                closeModal();
+        });
     }
 };
 </script>

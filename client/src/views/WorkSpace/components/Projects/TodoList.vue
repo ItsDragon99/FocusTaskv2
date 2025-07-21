@@ -49,7 +49,7 @@
 
 <script setup>
 import { vDraggable } from 'vue-draggable-plus'
-import { fetchTasksByProject } from '@/services/projectServices';
+// import { fetchTasksByProject } from '@/services/projectServices';
 import { categorizeTasksByProgress } from '@/helpers/taskHelpers';
 import { watch, ref } from 'vue';
 
@@ -65,7 +65,7 @@ var inProgress = ref([]);
 var completed = ref([]);
 
 watch(() => props.projectId, async (newVal) => {
-  const tasks = await fetchTasksByProject(newVal);
+  // const tasks = await fetchTasksByProject(newVal);
   const {pending, inProgress, completed} = categorizeTasksByProgress(tasks);
   pending.value = pending;
   inProgress.value = inProgress;

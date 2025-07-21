@@ -16,8 +16,9 @@ export const deleteUserService = tryCatchUtil(async (user) => {
     return response.status;
 })
 
-export const searchUserService = tryCatchUtil(async (query) => {
-    const response = await searchUser(query);
-    console.log(response);
-    // return response.data.users;
-})
+export const searchUserService = tryCatchUtil(
+    async (query) => {
+        const response = await searchUser(query);
+        return response.data.data;
+    }, { setErrorInStore: false }
+)
