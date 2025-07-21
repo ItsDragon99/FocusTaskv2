@@ -26,16 +26,18 @@ export const baseProjectSchema = z.object({
             message: 'La foto debe ser valida como url o imagen nueva',
         })
     ,
-    members: z.array(
-        z.string()
-            .length(24, "El ID debe ser un ObjectId válido")
-            .regex(OBJECT_UUID_MDB_REGEX, "El ID debe ser un ObjectId válido")
-            .refine((membArray) => {
-                const arrayUnique = new Set(membArray)
-                return arrayUnique.length == membArray.length
-            }, {
-                message: "No pueden repetirse los miembros"
-            }))
+    members: z
+        .array(
+            z.string()
+                .length(24, "El ID debe ser un ObjectId válido")
+                .regex(OBJECT_UUID_MDB_REGEX, "El ID debe ser un ObjectId válido")
+        )
+        .refine((arr) => {
+            const unique = new Set(arr);
+            return unique.size === arr.length;
+        }, {
+            message: "No pueden repetirse los miembros"
+        })
         .optional()
 });
 export const fullProjectSchema = baseProjectSchema.extend({

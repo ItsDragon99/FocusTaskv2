@@ -51,7 +51,7 @@ import {
 
 
 
-const { form, errors, validate } = useFormValidation(fullProjectSchema);
+const { form, errors, validate, clear } = useFormValidation(fullProjectSchema);
 
 const onMembersUpdate = (ids) => {
     form.value.members = ids;
@@ -90,9 +90,16 @@ const handleSubmit = () => {
     const projectDTO = form.value
     if (isValid) {
         const { createProject } = useProjectStore();
-        createProject(projectDTO).then(({ status }) => {
-            if (status === true)
+        createProject(projectDTO).then((success) => {
+            console.log(success); // true o false
+            if (success) {
                 closeModal();
+                clear();
+                const { fetchProjects } = useProjectStore();
+                fetchProjects();
+            }
+        }).finally(() => {
+            window.location.reload();
         });
     }
 };

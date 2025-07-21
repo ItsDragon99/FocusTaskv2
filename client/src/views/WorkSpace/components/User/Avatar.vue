@@ -1,7 +1,7 @@
 <template>
     <div class="h-full w-full rounded-full relative overflow-hidden">
         <Spinner :condition="shouldShowSpinner" />
-        <img v-if="user.photo" :src="user.photo" :alt="user.name" :title="user.name"
+        <img v-if="user?.photo" :src="user.photo" :alt="user.name" :title="user.name"
             class="h-full w-full rounded-full object-cover transition-opacity duration-500"
             :class="isLoaded ? 'opacity-100 animate-fade-scale' : 'opacity-0'" @load="handleImageLoad" ref="imageRef" />
 
