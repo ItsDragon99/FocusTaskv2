@@ -1,6 +1,6 @@
 <template>
     <div
-        class="flex-1 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700 text-center">
+b        class="flex-1 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700 text-center">
         <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Miembros</h2>
 
         <div v-if="members.length > 0" class="flex flex-wrap justify-center gap-4">

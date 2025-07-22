@@ -95,6 +95,14 @@ exports.updateProject = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.params;
+            const image = req.body.image ?? null;
+            let imagePath = null;
+            if (image && image.includes('data:image')) {
+                imagePath = await saveImageHelper(req, image, req.body.name, "project");
+                req.body.image = imagePath;
+            } else {
+                req.body.image = image;
+            }
             return Project.findByIdAndUpdate(
                 id, req.body, {
                 new: true,

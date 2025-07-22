@@ -6,7 +6,7 @@ exports.saveImageHelper = async (req, base64String, uuid, imageEntity = "user") 
     const base64Data = base64String.replace(/^data:image\/\w+;base64,/, '');
     const buffer = Buffer.from(base64Data, 'base64');
     const pathResponse = `${req.protocol}://${req.get('host')}/public/imgs/${imageEntity}-${uuid}.jpg`;
-    const pathImage = `./public/imgs/user-${uuid}.jpg`;
+    const pathImage = `./public/imgs/${imageEntity}-${uuid}.jpg`;
 
     const [error, data] = await tryCatchRawUtil(async () => {
         await fs.writeFile(pathImage, buffer);

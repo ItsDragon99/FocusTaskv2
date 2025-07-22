@@ -14,7 +14,6 @@
 
                 <Button v-if="projectInProps && projectInProps._id" mode="secondary" :action="openModal"
                     title="Editar Proyecto">
-                    ✏️ Editar
                 </Button>
             </div>
         </template>
@@ -30,11 +29,12 @@
 
                 <Input type="file" @change="onFileChange" :error-model-value="errors.image" label-value="Foto:"
                     class="w-full" />
-
-                <ProjectBackground v-if="previewProject" :key="previewProject.image" :project="previewProject" />
-                <AddMembersProject @update:members="onMembersUpdate" />
+                <ProjectBackground
+                    v-if="previewProject && previewProject.image && !previewProject.image.startsWith('#')"
+                    :key="previewProject.image" :project="previewProject" />
+                <AddMembersProject :usersInProject="projectInProps.members" @update:members="onMembersUpdate" />
                 <div class="flex justify-end">
-                    <Button mode="primary" title="Crear Proyecto" type="submit" />
+                    <Button mode="primary" :title="titleOfButton" type="submit" />
                 </div>
             </form>
 
@@ -43,7 +43,7 @@
 </template>
 
 <script setup>
-import { defineProps, reactive, ref, onMounted } from 'vue';
+import { defineProps, reactive, ref, onMounted, watch } from 'vue';
 
 import Modal from "@/components/Common/Modal/Modal.vue";
 import Button from "@/components/Common/Buttons/Button.vue";
@@ -70,15 +70,28 @@ const props = defineProps({
         default: () => ({ ...defaultProject })
     }
 });
-
 const projectInProps = props.project;
+const titleOfButton = ref("Crear proyecto");
 
 onMounted(() => {
     if (projectInProps) {
-        console.log(projectInProps)
         Object.keys(errors).forEach(key => delete errors[key]);
-        Object.assign(form.value, projectInProps);
-        console.log(form.value)
+        previewProject.value = { ...projectInProps };
+        const sanitized = {
+            ...projectInProps,
+            owner: projectInProps.owner?._id || '',
+            image:
+                typeof projectInProps.image === 'string' &&
+                    (projectInProps.image.startsWith('data:image/') || projectInProps.image.startsWith('http'))
+                    ? projectInProps.image
+                    : '',
+            members: Array.isArray(projectInProps.members)
+                ? projectInProps.members.map(m => typeof m === 'object' ? m._id : m)
+                : []
+        };
+
+        Object.assign(form.value, sanitized);
+        titleOfButton.value = "Editar Proyecto";
     }
 });
 
@@ -89,6 +102,10 @@ const onMembersUpdate = (ids) => {
 const modal = reactive({
     title: 'Nuevo Proyecto',
     show: false
+});
+
+watch(() => form.value.name, (newName) => {
+    modal.title = newName ? newName : 'Nuevo Proyecto';
 });
 
 const openModal = () => {
@@ -115,18 +132,17 @@ const onFileChange = async (event) => {
 
 
 const handleSubmit = () => {
+    form.value.owner = projectInProps?.owner?._id || '';
     const isValid = validate();
     const projectDTO = form.value
     console.log(errors)
     if (isValid) {
-        if (projectInProps) {
+        if (!projectInProps._id) {
             const { createProject } = useProjectStore();
             createProject(projectDTO).then((success) => {
                 if (success) {
                     closeModal();
                     clear();
-                    const { fetchProjects } = useProjectStore();
-                    fetchProjects();
                 }
             }).finally(() => {
                 window.location.reload();
@@ -137,8 +153,6 @@ const handleSubmit = () => {
                 if (success) {
                     closeModal();
                     clear();
-                    const { fetchProjects } = useProjectStore();
-                    fetchProjects();
                 }
             }).finally(() => {
                 window.location.reload();

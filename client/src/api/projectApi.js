@@ -14,7 +14,7 @@ export const createProject = (project) =>
     axios.post(`${PROJECT_ENDPOINT}`, project);
 
 export const updateProject = (project) =>
-    axios.put(`${PROJECT_ENDPOINT}/${project.id}`, project);
+    axios.put(`${PROJECT_ENDPOINT}/${project._id}`, project);
 
 export const deleteProject = (uuid) =>
     axios.delete(`${PROJECT_ENDPOINT}/${uuid}`);

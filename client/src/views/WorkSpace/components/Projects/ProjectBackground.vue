@@ -3,7 +3,6 @@
         :aria-busy="shouldShowSpinner">
 
         <Spinner :condition="shouldShowSpinner" />
-
         <img v-if="project && project.image" :src="project.image" :alt="project.name" :title="project.name"
             :key="project.image" class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
             :class="isLoaded ? 'opacity-100 animate-fade-scale' : 'opacity-0'" @load="handleImageLoad" />
