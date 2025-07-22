@@ -39,9 +39,7 @@ export const useProjectStore = defineStore('project', {
             project.owner = me.id;
             const status = await createProjectService(project);
             this.projects = [...this.projects, project];
-            if (status === 201)
-                return true
-            return false
+            return status === 201;
         },
         async updateProject(projectUpdate) {
             const status = await updateProjectService(projectUpdate)
@@ -50,6 +48,7 @@ export const useProjectStore = defineStore('project', {
                     project._id === projectUpdate._id ? { ...project, ...projectUpdate } : project
                 );
             }
+            return status === 204
         }
     },
     getters: {

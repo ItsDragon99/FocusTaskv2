@@ -13,24 +13,23 @@
         <h1 class="text-4xl font-bold">{{ project.name }}</h1>
         <p class="text-lg text-gray-700 dark:text-gray-300">{{ project.description }}</p>
         <p class="text-sm text-gray-500 dark:text-gray-400">{{ project.createdAt }}</p>
+        <NewProject :project="project" />
       </div>
 
-      <div class="flex flex-col md:flex-row gap-6">
+      <div class="flex flex-col lg:flex-row gap-6 items-stretch w-full">
         <div
           class="flex-1 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-600 text-center">
-          <h2 class="text-2xl font-semibold mb-4">Owner</h2>
-          <div class="mx-auto mb-3 w-20 h-20">
-            <Avatar :user="project.owner" />
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Propietario</h2>
+          <div class="w-24 h-24 mx-auto mb-3">
+            <Avatar :user="project.owner" class="w-full h-full" />
           </div>
-          <p class="text-lg font-medium">{{ project.owner.name }}</p>
-          <p class="text-sm text-gray-700 dark:text-gray-300">{{ project.owner.email }}</p>
+          <p class="text-lg font-medium text-black dark:text-white">{{ project.owner.name }}</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 truncate">{{ project.owner.email }}</p>
         </div>
-        <div
-          class="flex-[2] bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700">
-          <h2 class="text-2xl font-semibold mb-4">Miembros</h2>
-          <MembersBar :members="project.members" />
-        </div>
+
+        <MembersBar :members="project.members" />
       </div>
+
       <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700">
         <h2 class="text-2xl font-semibold mb-4">Tareas</h2>
         <TodoList :projectId="project._id" />
@@ -47,11 +46,12 @@ import MembersBar from "../components/Projects/MembersBar.vue";
 import TodoList from "../components/Projects/TodoList.vue";
 import Avatar from "../components/User/Avatar.vue"
 import { isColor } from "@/helpers/randomColor";
+import NewProject from "../components/Projects/NewProject.vue";
 export default {
   name: "Projects",
   props: ["userId", "projectId"],
   components: {
-    MembersBar, TodoList, Avatar
+    MembersBar, TodoList, Avatar, NewProject
   },
   methods: {
     isColor,

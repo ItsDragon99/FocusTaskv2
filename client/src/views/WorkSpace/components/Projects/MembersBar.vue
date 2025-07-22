@@ -1,21 +1,22 @@
 <template>
     <div
-        class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700 w-full">
-        <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Members</h2>
+        class="flex-1 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700 text-center">
+        <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Miembros</h2>
 
-        <ul class="flex flex-wrap items-center gap-4">
-            <li v-if="members.length > 0" v-for="member in members.slice(0, 8)" :key="member._id"
-                class="w-14 h-14 flex items-center justify-center rounded-full border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-slate-700">
-                <Avatar :user="member" class="w-12 h-12" />
-            </li>
+        <div v-if="members.length > 0" class="flex flex-wrap justify-center gap-4">
+            <div v-for="member in members.slice(0, 8)" :key="member._id"
+                class="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-slate-700 hover:ring-2 hover:ring-blue-400 transition-shadow"
+                title="Ver perfil">
+                <Avatar :user="member" class="w-14 h-14" />
+            </div>
+        </div>
 
-            <li v-else
-                class="w-full py-6 text-center text-gray-500 dark:text-gray-400 italic bg-gray-50 dark:bg-slate-700 rounded-lg">
-                No hay miembros
-            </li>
-        </ul>
+        <div v-else class="text-gray-500 dark:text-gray-400 italic bg-gray-50 dark:bg-slate-700 py-6 rounded-lg mt-2">
+            No hay miembros
+        </div>
     </div>
 </template>
+
 
 
 <script>

@@ -1,15 +1,24 @@
 <template>
     <Modal :modalProps="modal" @closeModal="closeModal">
         <template #trigger>
-            <div
-                class="flex items-center gap-2 text-black dark:text-gray-300 hover:text-gray-600 dark:hover:text-gray-200 px-4 py-2 cursor-pointer rounded transition-colors">
-                <AddIcon />
-                <button type="button" @click="openModal" class="font-semibold focus:outline-none"
-                    aria-label="Crear nuevo proyecto">
-                    Nuevo Proyecto
-                </button>
+            <div class="flex gap-3 items-center">
+
+                <div v-if="!projectInProps._id"
+                    class="flex items-center gap-2 text-black dark:text-gray-300 hover:text-gray-600 dark:hover:text-gray-200 px-4 py-2 cursor-pointer rounded transition-colors">
+                    <AddIcon />
+                    <button type="button" @click="openModal" class="font-semibold focus:outline-none"
+                        aria-label="Crear nuevo proyecto">
+                        Nuevo Proyecto
+                    </button>
+                </div>
+
+                <Button v-if="projectInProps && projectInProps._id" mode="secondary" :action="openModal"
+                    title="Editar Proyecto">
+                    ✏️ Editar
+                </Button>
             </div>
         </template>
+
 
         <template #content class="w-full">
             <form @submit.prevent="handleSubmit" class="space-y-4">
@@ -34,7 +43,7 @@
 </template>
 
 <script setup>
-import { reactive, ref } from 'vue';
+import { defineProps, reactive, ref, onMounted } from 'vue';
 
 import Modal from "@/components/Common/Modal/Modal.vue";
 import Button from "@/components/Common/Buttons/Button.vue";
@@ -46,12 +55,32 @@ import { encodeFileAsBase64URL } from '@/helpers/imageBase64';
 import { useProjectStore } from "@/stores/projectStore";
 import { useFormValidation } from '@/composables/useFormComposable';
 import {
+    defaultProject,
     fullProjectSchema
 } from '@/schemas/projectSchema';
 
 
 
 const { form, errors, validate, clear } = useFormValidation(fullProjectSchema);
+
+const props = defineProps({
+    project: {
+        type: Object,
+        required: false,
+        default: () => ({ ...defaultProject })
+    }
+});
+
+const projectInProps = props.project;
+
+onMounted(() => {
+    if (projectInProps) {
+        console.log(projectInProps)
+        Object.keys(errors).forEach(key => delete errors[key]);
+        Object.assign(form.value, projectInProps);
+        console.log(form.value)
+    }
+});
 
 const onMembersUpdate = (ids) => {
     form.value.members = ids;
@@ -88,19 +117,33 @@ const onFileChange = async (event) => {
 const handleSubmit = () => {
     const isValid = validate();
     const projectDTO = form.value
+    console.log(errors)
     if (isValid) {
-        const { createProject } = useProjectStore();
-        createProject(projectDTO).then((success) => {
-            console.log(success); // true o false
-            if (success) {
-                closeModal();
-                clear();
-                const { fetchProjects } = useProjectStore();
-                fetchProjects();
-            }
-        }).finally(() => {
-            window.location.reload();
-        });
+        if (projectInProps) {
+            const { createProject } = useProjectStore();
+            createProject(projectDTO).then((success) => {
+                if (success) {
+                    closeModal();
+                    clear();
+                    const { fetchProjects } = useProjectStore();
+                    fetchProjects();
+                }
+            }).finally(() => {
+                window.location.reload();
+            });
+        } else {
+            const { updateProject } = useProjectStore();
+            updateProject(projectDTO).then((success) => {
+                if (success) {
+                    closeModal();
+                    clear();
+                    const { fetchProjects } = useProjectStore();
+                    fetchProjects();
+                }
+            }).finally(() => {
+                window.location.reload();
+            });
+        }
     }
 };
 </script>
