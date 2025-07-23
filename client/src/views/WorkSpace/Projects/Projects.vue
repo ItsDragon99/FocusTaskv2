@@ -7,42 +7,43 @@
         </div>
         <img v-else-if="project.image" :src="project.image" alt="Project Cover" class="w-full h-full object-cover" />
       </div>
-
       <div
-        class="flex items-center justify-between bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700 space-y-3">
-        <div>
-          <h1 class="text-4xl font-bold">{{ project.name }}</h1>
-          <p class="text-lg text-gray-700 dark:text-gray-300">{{ project.description }}</p>
-          <p class="text-sm text-gray-500 dark:text-gray-400">{{ project.createdAt }}</p>
+        class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-between bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700 space-y-4 md:space-y-0 md:space-x-6">
+        <div class="w-full md:w-auto text-center md:text-left">
+          <h1 class="text-3xl md:text-4xl font-bold break-words">{{ project.name }}</h1>
+          <p class="text-base md:text-lg text-gray-700 dark:text-gray-300 break-words">{{ project.description }}</p>
+          <p class="text-xs md:text-sm text-gray-500 dark:text-gray-400">{{ project.createdAt }}</p>
         </div>
-        <div class="grid justify-items-center justify-self-auto gap-2">
-
+        <div class="flex flex-col-reverse  items-center gap-2 w-full md:w-auto justify-center md:justify-end">
           <ModalWarning :modalProps="modalConfirmation" :clearConfirmation="clearConfirmation"
             @confirm="handleDeleteProject" />
-
-
           <NewProject :project="project" />
         </div>
       </div>
 
-      <div class="flex flex-col lg:flex-row gap-6 items-stretch w-full">
+      <div class="flex flex-col h-auto lg:flex-row gap-6 items-stretch w-full">
         <div
-          class="flex-1 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-600 text-center">
-          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Propietario</h2>
+          class="flex-1  flex flex-col  justify-around bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-600 text-center">
+
+          <h2 class="text-2xl font-bold text-gray-800 dark:text-white flex items-center gap-2">
+            Propietario
+          </h2>
+
           <div class="w-24 h-24 mx-auto mb-3">
-            <Avatar :user="project.owner" class="w-full h-full" />
+            <Avatar :user="project.owner"
+              class="w-full h-full border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-slate-700 hover:ring-4 hover:ring-blue-300 dark:hover:ring-blue-500 transition-all duration-300 transform hover:scale-11" />
           </div>
+
           <p class="text-lg font-medium text-black dark:text-white">{{ project.owner.name }}</p>
           <p class="text-sm text-gray-600 dark:text-gray-400 truncate">{{ project.owner.email }}</p>
         </div>
 
-        <MembersBar :members="project.members" />
+        <div class="flex-none md:w-3/4">
+          <MembersBar :members="project.members" />
+        </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700">
-        <h2 class="text-2xl font-semibold mb-4">Tareas</h2>
-        <TodoList :projectId="project._id" />
-      </div>
+      <TodoList :projectId="project._id" />
     </div>
   </div>
 </template>
@@ -50,7 +51,7 @@
 import { useProjectStore } from "@/stores/projectStore";
 import { watch, ref } from "vue";
 import MembersBar from "../components/Projects/MembersBar.vue";
-import TodoList from "../components/Projects/TodoList.vue";
+import TodoList from "../components/Tasks/TodoList.vue";
 import Avatar from "../components/User/Avatar.vue";
 import { isColor } from "@/helpers/randomColor";
 import NewProject from "../components/Projects/NewProject.vue";
@@ -84,6 +85,7 @@ export default {
       },
       { immediate: true }
     );
+
     const clearConfirmation = () => {
       modalConfirmation.value.show = false;
     };
@@ -99,11 +101,11 @@ export default {
       }
     };
 
-    const titleOfModalWarning = `proyecto: ${project.value?.name}`;
+    const subjectOfModal = `proyecto: ${project.value?.name}`;
     const modalConfirmation = ref({
       show: false,
       title: "Eliminar proyecto",
-      entity: titleOfModalWarning,
+      entity: subjectOfModal,
     });
 
     return {

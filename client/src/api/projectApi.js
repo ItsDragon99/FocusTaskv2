@@ -1,6 +1,7 @@
 import axios from "axios";
 
 const PROJECT_ENDPOINT = '/api/v1/project';
+
 export const getProjectByUUID = (uuid) =>
     axios.get(`${PROJECT_ENDPOINT}/${uuid}`);
 

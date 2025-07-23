@@ -7,7 +7,7 @@
             <Button mode="secondary" :action="(e) => { e.preventDefault(); e.stopPropagation(); onSearch(); }"
                 :type="'button'" class="h-10 w-full md:w-28 flex items-center justify-center px-3">
 
-                <SearchIcon class="w-5 h-5 text-gray-500 hover:text-black" />
+                <SearchIcon class="w-5 h-5  text-white font-bold hover:text-slate-100" />
             </Button>
 
         </div>
@@ -36,10 +36,11 @@
 
         <label class=" font-medium text-gray-700 dark:text-gray-200">Miembros seleccionados:</label>
         <div v-if="selectedUsers.length > 0"
-            class="w-full space-y-2 pt-4 border-t border-gray-200 dark:border-gray-700 max-h-48 overflow-y-auto">
+            class="w-full space-y-2 pt-2 border-t border-gray-200 dark:border-gray-700 max-h-48 overflow-y-auto">
+
             <div class="flex flex-wrap gap-2 w-full">
                 <div v-for="user in selectedUsers" :key="user._id"
-                    class="w-full flex items-center gap-4 p-3 rounded-xl border border-gray-900 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 transition cursor-pointer">
+                    class="w-full flex items-center gap-4 p-3 rounded-xl border border-gray-900 dark:border-gray-600 hover:bg-slate-100 dark:hover:bg-gray-700 transition cursor-pointer">
                     <div class="flex-shrink-0 h-10 w-10 md:h-14 md:w-14">
                         <Avatar :user="user" />
                     </div>

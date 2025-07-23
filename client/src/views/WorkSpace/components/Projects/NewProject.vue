@@ -12,12 +12,8 @@
                     </button>
                 </div>
 
-                <Button
-                    v-if="projectInProps && projectInProps._id"
-                    mode="secondary"
-                    :action="openModal"
-                    :title="`Editar ${projectInProps.name}`"
-                />
+                <Button v-if="projectInProps && projectInProps._id" mode="secondary" :action="openModal"
+                    :title="`Editar ${projectInProps.name}`" />
             </div>
         </template>
 
@@ -37,7 +33,7 @@
                     :key="previewProject.image" :project="previewProject" />
                 <AddMembersProject :usersInProject="projectInProps.members" @update:members="onMembersUpdate" />
                 <div class="flex justify-end">
-                    <Button mode="success" :title="titleOfButton" type="submit" />
+                    <Button mode="primary" :title="titleOfButton" type="submit" />
                 </div>
             </form>
 

@@ -1,16 +1,22 @@
 <template>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full h-full p-2 md:p-6 rounded-2xl">
+  <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700">
+    <h2 class="text-2xl font-semibold mb-4">Tareas</h2>
+    <p class="mb-4 text-gray-600 dark:text-gray-300">
+      Aquí puedes ver y organizar todas las tareas asociadas a este proyecto. Arrastra y suelta para cambiar el estado de cada tarea según su progreso.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full h-full p-2 md:p-6 rounded-2xl">
 
-    <SectionTodo title="Pendientes" :items="pending" group="tasks" status="pending"
-      bgColor="bg-red-50 dark:bg-red-900/20" :onUpdate="onUpdate" :onAdd="onAdd" :onRemove="onRemove" />
+      <SectionTodo title="Pendientes" :items="pending" group="tasks" status="pending"
+        bgColor="bg-red-50 dark:bg-red-900/20" :onUpdate="onUpdate" :onAdd="onAdd" :onRemove="onRemove" />
 
-    <SectionTodo title="En Progreso" :items="inProgress" group="tasks" status="inProgress"
-      bgColor="bg-yellow-50 dark:bg-yellow-900/20" :onUpdate="onUpdate" :onAdd="onAdd" :onRemove="onRemove" />
+      <SectionTodo title="En Progreso" :items="inProgress" group="tasks" status="inProgress"
+        bgColor="bg-yellow-50 dark:bg-yellow-900/20" :onUpdate="onUpdate" :onAdd="onAdd" :onRemove="onRemove" />
 
-    <SectionTodo title="Completadas" :items="completed" group="tasks" status="completed"
-      bgColor="bg-green-50 dark:bg-green-900/20" :onUpdate="onUpdate" :onAdd="onAdd" :onRemove="onRemove" />
-
+      <SectionTodo title="Completadas" :items="completed" group="tasks" status="completed"
+        bgColor="bg-green-50 dark:bg-green-900/20" :onUpdate="onUpdate" :onAdd="onAdd" :onRemove="onRemove" />
+    </div>
   </div>
+
 </template>
 
 
@@ -33,8 +39,8 @@ const allTasks = ref([
     due_date: new Date('2025-08-05'),
     priority: 'high',
     status: 'pending',
-    user: '64b1c2fabc1234567890abcd', // Simulado
-    project: '64a9f5babc1234567890abcd' // Simulado
+    user: '64b1c2fabc1234567890abcd',
+    project: '64a9f5babc1234567890abcd'
   },
   {
     id: 2,

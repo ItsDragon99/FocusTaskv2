@@ -6,12 +6,11 @@
         <h1 class="text-xl font-semibold text-center text-black dark:text-white tracking-wide">
             {{ title }}
         </h1>
-
         <section v-draggable="dragOptions" :data-status="status"
-            class="flex flex-col gap-4 min-h-[320px] bg-gray-100 dark:bg-gray-800 rounded-xl p-4 overflow-auto" :class="[
+            class="flex flex-col gap-4 min-h-[400px] h-full bg-gray-100 dark:bg-gray-800 rounded-xl p-4 overflow-auto" :class="[
                 'touch-pan-y',
-                'md:min-h-[400px]',
-                'max-h-[60vh]',
+                'md:min-h-[400px] ',
+                'max-h-[40vh]',
                 'overscroll-contain'
             ]" style="cursor: grab;" @mousedown="e => e.target.style.cursor = 'grabbing'"
             @mouseup="e => e.target.style.cursor = 'grab'">
@@ -27,9 +26,7 @@
                         {{ item.status }}
                     </span>
                 </div>
-
                 <p class="text-sm text-gray-600 dark:text-gray-300 line-clamp-2">{{ item.description }}</p>
-
                 <div class="flex justify-between items-center mt-4 text-xs">
                     <span class="text-gray-500 dark:text-gray-400">
                         🗓️ {{ item.due_date ? new Date(item.due_date).toLocaleDateString() : 'Sin fecha' }}
