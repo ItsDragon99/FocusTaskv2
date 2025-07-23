@@ -1,7 +1,7 @@
 <template>
     <Modal :modalProps="modal" @closeModal="closeModal">
         <template #trigger>
-            <div class="flex gap-3 items-center">
+            <div class="flex gap-3 items-center w-full">
 
                 <div v-if="!projectInProps._id"
                     class="flex items-center gap-2 text-black dark:text-gray-300 hover:text-gray-600 dark:hover:text-gray-200 px-4 py-2 cursor-pointer rounded transition-colors">
@@ -12,9 +12,12 @@
                     </button>
                 </div>
 
-                <Button v-if="projectInProps && projectInProps._id" mode="secondary" :action="openModal"
-                    title="Editar Proyecto">
-                </Button>
+                <Button
+                    v-if="projectInProps && projectInProps._id"
+                    mode="secondary"
+                    :action="openModal"
+                    :title="`Editar ${projectInProps.name}`"
+                />
             </div>
         </template>
 
@@ -34,7 +37,7 @@
                     :key="previewProject.image" :project="previewProject" />
                 <AddMembersProject :usersInProject="projectInProps.members" @update:members="onMembersUpdate" />
                 <div class="flex justify-end">
-                    <Button mode="primary" :title="titleOfButton" type="submit" />
+                    <Button mode="success" :title="titleOfButton" type="submit" />
                 </div>
             </form>
 
@@ -121,15 +124,10 @@ const previewProject = ref(null)
 const onFileChange = async (event) => {
     const file = event.target.files[0];
     if (!file) return;
-
     const base64 = await encodeFileAsBase64URL(file);
     form.value.image = base64;
-
     previewProject.value = { ...form.value };
 };
-
-
-
 
 const handleSubmit = () => {
     form.value.owner = projectInProps?.owner?._id || '';

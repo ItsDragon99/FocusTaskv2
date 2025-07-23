@@ -9,11 +9,20 @@
       </div>
 
       <div
-        class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700 space-y-3">
-        <h1 class="text-4xl font-bold">{{ project.name }}</h1>
-        <p class="text-lg text-gray-700 dark:text-gray-300">{{ project.description }}</p>
-        <p class="text-sm text-gray-500 dark:text-gray-400">{{ project.createdAt }}</p>
-        <NewProject :project="project" />
+        class="flex items-center justify-between bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700 space-y-3">
+        <div>
+          <h1 class="text-4xl font-bold">{{ project.name }}</h1>
+          <p class="text-lg text-gray-700 dark:text-gray-300">{{ project.description }}</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">{{ project.createdAt }}</p>
+        </div>
+        <div class="grid justify-items-center justify-self-auto gap-2">
+
+          <ModalWarning :modalProps="modalConfirmation" :clearConfirmation="clearConfirmation"
+            @confirm="handleDeleteProject" />
+
+
+          <NewProject :project="project" />
+        </div>
       </div>
 
       <div class="flex flex-col lg:flex-row gap-6 items-stretch w-full">
@@ -37,21 +46,27 @@
     </div>
   </div>
 </template>
-
-
 <script>
 import { useProjectStore } from "@/stores/projectStore";
 import { watch, ref } from "vue";
 import MembersBar from "../components/Projects/MembersBar.vue";
 import TodoList from "../components/Projects/TodoList.vue";
-import Avatar from "../components/User/Avatar.vue"
+import Avatar from "../components/User/Avatar.vue";
 import { isColor } from "@/helpers/randomColor";
 import NewProject from "../components/Projects/NewProject.vue";
+import Button from "@/components/Common/Buttons/Button.vue";
+import ModalWarning from "@/components/Common/Modal/ModalWarning.vue";
+
 export default {
   name: "Projects",
   props: ["userId", "projectId"],
   components: {
-    MembersBar, TodoList, Avatar, NewProject
+    Button,
+    MembersBar,
+    TodoList,
+    Avatar,
+    NewProject,
+    ModalWarning
   },
   methods: {
     isColor,
@@ -69,8 +84,34 @@ export default {
       },
       { immediate: true }
     );
+    const clearConfirmation = () => {
+      modalConfirmation.value.show = false;
+    };
 
-    return { project };
-  }
+    const handleDeleteProject = async () => {
+      if (project.value?._id) {
+        await storeProject.deleteProject(project.value._id).then(() => {
+          storeProject.removeProject(project.value._id);
+          clearConfirmation();
+        }).finally(() => {
+          window.location.reload();
+        });
+      }
+    };
+
+    const titleOfModalWarning = `proyecto: ${project.value?.name}`;
+    const modalConfirmation = ref({
+      show: false,
+      title: "Eliminar proyecto",
+      entity: titleOfModalWarning,
+    });
+
+    return {
+      project,
+      modalConfirmation,
+      clearConfirmation,
+      handleDeleteProject,
+    };
+  },
 };
 </script>

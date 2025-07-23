@@ -31,13 +31,13 @@ export default {
     computed: {
         buttonClasses() {
             const styles = {
-                primary: 'bg-[#206BDE] hover:bg-[#2082de] focus:ring-blue-500',
-                secondary: 'bg-[#637D92] hover:bg-[#7a93a8] focus:ring-gray-500',
-                neutral: 'bg-[#726C6C] hover:bg-[#857878] focus:ring-neutral-500',
-                success: 'bg-[#0B7B69] hover:bg-[#0d8c79] focus:ring-green-500',
-                warning: 'bg-[#EDA145] hover:bg-[#f0b15f] focus:ring-yellow-500',
-                destroy: 'bg-[#C03744] hover:bg-[#d04a57]',
-                default: 'bg-gray-500 hover:bg-gray-700 focus:ring-gray-400'
+                primary: 'bg-[#206BDE] hover:bg-[#4785e5] focus:ring-[#c0d5f6]',
+                secondary: 'bg-[#3c20de] hover:bg-[#7966e9] focus:ring-[#a2e0dd]',
+                neutral: 'bg-[#a320de] hover:bg-[#c470ea] focus:ring-[#e5c0f6]',
+                success: 'bg-[#339793] hover:bg-[#5ec8c4] focus:ring-[#a2e0dd]',
+                warning: 'bg-[#EDA145] hover:bg-[#eaa570] focus:ring-[#f6d8c0]',
+                destroy: 'bg-[#d22b51] hover:bg-[#db5070] focus:ring-[#f3c2cd]',
+                default: 'bg-[#444655] hover:bg-[#6d7088] focus:ring-[#9fa1b2]',
             };
             return styles[this.mode] || styles.default;
         }

@@ -1,6 +1,6 @@
 <template>
     <div
-        class="p-11 md:p-0 w-full bg-gray-100 dark:bg-gray-900  min-h-screen flex flex-col items-center justify-center space-y-24">
+        class="p-11 md:p-0 w-full bg-gray-100 dark:bg-slate-950 min-h-screen flex flex-col items-center justify-center space-y-24">
         <div class=" w-full md:w-7/12 " v-for="action in actions" :key="action.title">
             <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ action.title }}</h2>
             <p class="text-gray-700 dark:text-gray-300 mb-4">
