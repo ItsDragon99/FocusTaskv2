@@ -1,6 +1,6 @@
 <template>
-    <section class="mx-auto w-full px-5 py-12 flex items-center justify-center md:px-10 md:py-16 dark:bg-black lg:py-20">
-        <div class="flex flex-col w-9/12 items-center justify-center gap-14 lg:gap-20">
+    <section class="mx-auto w-full  px-5 text-center md:text-justify  py-12 flex items-center justify-center md:px-10 md:py-16 dark:bg-black lg:py-20">
+        <div class="flex flex-col w-10/12 items-center justify-center gap-14 lg:gap-20">
             <div class="flex flex-col md:flex-row items-center justify-center gap-5">
                 <h2 class="text-3xl md:text-5xl font-bold flex-1 text-[#0F172A] dark:text-white">Nuestra Historia</h2>
                 <p class="flex-1 text-lg md:text-xl leading-relaxed text-[#0F172A] dark:text-white">

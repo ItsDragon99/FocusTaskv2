@@ -11,7 +11,7 @@ const { comparePassword } = require('../helpers/passwordHelper');
 const { tryCatchHttpUtil, tryCatchRawUtil } = require('../utils/tryCatchUtils');
 
 
-const GOOGLE_CALLBACK_URL = "http://localhost:3000/api/v1/auth/google/callback"
+const GOOGLE_CALLBACK_URL = "http://192.168.1.67:3000/api/v1/auth/google/callback"
 const GOOGLE_OAUTH_SCOPES = [
     "https%3A//www.googleapis.com/auth/userinfo.email",
     "https%3A//www.googleapis.com/auth/userinfo.profile",

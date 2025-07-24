@@ -16,11 +16,11 @@
 
                     <template #content>
                         <div class="w-full flex flex-col gap-6">
-                            <div v-if="members.length > 0" class="grid grid-cols-3 gap-4">
+                            <div v-if="members.length > 0" class="grid grid-cols-2 md:grid-cols-3  gap-2 md:gap-4">
                                 <div v-for="member in members" :key="member._id"
                                     class="flex flex-col items-center bg-gradient-to-br from-white to-gray-50 dark:from-slate-800 dark:to-slate-700 rounded-xl shadow p-4 gap-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-transparent hover:border-blue-300 dark:hover:border-blue-600">
                                     <Avatar :user="member"
-                                        class="w-16 h-16 rounded-full border-2 border-blue-400 dark:border-blue-500 shadow transform hover:scale-105 transition-transform" />
+                                        class=" rounded-full border-2 border-blue-400 dark:border-blue-500 shadow transform hover:scale-105 transition-transform" />
                                     <div class="text-center">
                                         <h3 class="text-base font-semibold text-gray-900 dark:text-white">
                                             {{ member.name }}
@@ -47,7 +47,7 @@
                             </div>
                         </div>
                     </template>
-                </Modal> 
+                </Modal>
             </div>
         </div>
 

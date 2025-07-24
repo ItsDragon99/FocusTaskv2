@@ -1,5 +1,5 @@
 <template>
-    <main class="w-full h-screen flex flex-col items-center justify-center   sm:px-4">
+    <main class="w-full h-screen flex flex-col items-center justify-center  p-2 sm:px-4">
         <div class="max-w-sm w-full text-gray-600 space-y-5 dark:text-gray-300">
             <div class="text-center grid justify-items-center">
                 <router-link class="flex items-center justify-between" to="/">

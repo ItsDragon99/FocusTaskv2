@@ -10,6 +10,7 @@ export const checkAuth = async (to, from, next) => {
         await projectStore.fetchProjects();
         userMiddleware = userStore.getUser
     }
+    console.log(userMiddleware)
     const pathsAuth = ['login', 'signup']
     if (!userMiddleware && to.name === "workspace-home") {
         return next({ name: "login" });

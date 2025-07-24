@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "client": "vite",
+    "client": "vite --host",
     "build": "vite build",
     "preview": "vite preview"
   },
