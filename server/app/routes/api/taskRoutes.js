@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const router = Router();
 const { authenticateToken } = require('../../middleware/authMiddleware');
-const { getAllTasks, getTaskByUUID, getAllTasksByUser, createTask, updateTask, deleteTask, getAllTasksByProject } = require('../../controllers/taskController');
+const { getAllTasks, getTaskByUUID, getAllTasksByUser, createTask, updateTask, deleteTask, getAllTasksByProject, getAllMyTasks } = require('../../controllers/taskController');
 
 /**
  * @route GET /api/v1/task
@@ -13,6 +13,17 @@ const { getAllTasks, getTaskByUUID, getAllTasksByUser, createTask, updateTask, d
  * @throws {Error} 500 - Internal server error
  */
 router.get('/', authenticateToken, getAllTasks);
+
+/**
+ * @route GET /api/v1/task/user/my-tasks
+ * @desc Get all tasks by user in cookis
+ * @access Protected
+ * @returns {Array<Task>} 200 - List of all tasks by user in cookies
+ * @returns {Empty} 204 - No tasks found for user in cookies
+ * @throws {Error} 401 - Unauthorized access
+ * @throws {Error} 500 - Internal server error
+ */
+router.get('/user/my-tasks', authenticateToken, getAllMyTasks);
 
 /**
  * @route GET /api/v1/task/user/:userUUID

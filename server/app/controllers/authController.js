@@ -11,7 +11,7 @@ const { comparePassword } = require('../helpers/passwordHelper');
 const { tryCatchHttpUtil, tryCatchRawUtil } = require('../utils/tryCatchUtils');
 
 
-const GOOGLE_CALLBACK_URL = "http://192.168.1.67:3000/api/v1/auth/google/callback"
+const GOOGLE_CALLBACK_URL = "http://localhost:3000/api/v1/auth/google/callback"
 const GOOGLE_OAUTH_SCOPES = [
     "https%3A//www.googleapis.com/auth/userinfo.email",
     "https%3A//www.googleapis.com/auth/userinfo.profile",
@@ -68,11 +68,10 @@ exports.callbackGoogle = async (req, res, next) => {
     const access_token_data = await response.json();
     const { id_token } = access_token_data;
     const token_info_response = await fetch(`${GOOGLE_TOKEN_INFO_URL}?id_token=${id_token}`);
-
-    const { email, name, picture } = await token_info_response.json();
+    const { email, name, picture } = await token_info_response.json();  
     let user = await User.findOne({ email }).select('-password');
     if (!user) {
-        const [error, data] = tryCatchRawUtil(async () => {
+        const [error, data] = await tryCatchRawUtil(async () => {
             return await User.create({ email, name, photo: picture });
         })
         if (error)

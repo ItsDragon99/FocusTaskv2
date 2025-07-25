@@ -1,3 +1,4 @@
+import { HEX_COLOR_REGEX } from "@/utils/regexUtils";
 export const randomColor = () => {
     const letters = '0123456789ABCDEF';
     let color = '#';

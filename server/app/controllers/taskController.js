@@ -55,6 +55,18 @@ exports.getAllTasksByUser = async (req, res, next) => {
     )
 }
 
+exports.getAllMyTasks = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { id } = req.user
+            return Task.find({ user: id });
+        },
+        res, next, meta = {
+            method: 'GET/BY_USER',
+            entity: 'Task'
+        }
+    )
+}
 
 exports.createTask = async (req, res, next) => {
     return tryCatchHttpUtil(

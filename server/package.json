@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "server": "nodemon index.js ",
+    "server": "nodemon index.js --host ",
     "seed:User": "node ./app/seeds/userSeed.js",
     "seed:Project": "node ./app/seeds/projectSeed.js",
     "seed:Task": "node ./app/seeds/taskSeed.js",
