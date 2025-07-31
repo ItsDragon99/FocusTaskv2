@@ -7,7 +7,8 @@
     "seed:User": "node ./app/seeds/userSeed.js",
     "seed:Project": "node ./app/seeds/projectSeed.js",
     "seed:Task": "node ./app/seeds/taskSeed.js",
-    "seed:Comment": "node ./app/seeds/commentSeed.js"
+    "seed:Comment": "node ./app/seeds/commentSeed.js",
+    "seed": "npm run seed:User && npm run seed:Project && npm run seed:Task && npm run seed:Comment"
   },
   "keywords": [],
   "author": "",
