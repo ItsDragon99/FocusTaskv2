@@ -51,6 +51,7 @@ const UserSchema = new Schema({
     nickname: {
         type: String,
         unique: true,
+        sparse: true,
         required: false,
         trim: true,
         minlength: [5, "Nickname must be at least 5 characters long."],
