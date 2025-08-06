@@ -68,7 +68,6 @@ onMounted(() => {
     const account = getAccount();
     if (account) {
         form.value.email = account.email;
-        form.value.password = account.password;
         passwordRemembered.value = true;
     }
 });
@@ -77,11 +76,10 @@ const submitForm = () => {
     const userDTO = form.value
     if (isValid) {
         const { login } = useUserStore();
-        login(userDTO).then(({ status, password }) => {
+        login(userDTO).then(({ status }) => {
             if (String(status).startsWith("20")) {
                 if (passwordRemembered.value) {
-                    userDTO.password = password;
-                    saveAccount(userDTO);
+                    saveAccount({ email: userDTO.email });
                 } else {
                     removeAccount();
                 }

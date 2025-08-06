@@ -30,9 +30,7 @@ exports.login = (req, res, next) => tryCatchHttpUtil(
         await comparePassword(password, user.password);
         const token = await user.generateToken(user);
         await saveCookies(res, token);
-        return {
-            message: 'Authenticated successfully', token, password: user.password
-        };
+        return { message: 'Authenticated successfully' };
     },
     res, next, {
     method: 'POST', entity: 'user'
@@ -114,7 +112,7 @@ exports.register = (req, res, next) => tryCatchHttpUtil(
 exports.getUserFromCookies = (req, res, next) => tryCatchHttpUtil(
     async () => {
         var INFO_USER_COOKIES = await getUserFromCookiesMiddleware(req, res);
-        var user = await User.findById(INFO_USER_COOKIES.id);
+        var user = await User.findById(INFO_USER_COOKIES.id).select('-password');
         user = user.toObject();
         user.id = user._id;
         delete user._id;

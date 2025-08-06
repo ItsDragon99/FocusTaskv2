@@ -65,7 +65,15 @@ const UserSchema = new Schema({
             "Please provide a valid URL for the photo."
         ]
     },
-}, { timestamps: true });
+}, {
+    timestamps: true,
+    toJSON: {
+        transform: (doc, ret) => {
+            delete ret.password;
+            return ret;
+        }
+    }
+});
 
 
 UserSchema.methods.generateToken = async function () {
