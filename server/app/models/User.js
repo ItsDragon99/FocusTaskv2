@@ -110,9 +110,10 @@ UserSchema.pre("findOneAndDelete", async function (next) {
                 { recipient: userId }
             ]
         });
-        await Comment.deleteMany({ user_id: userId });
-        await Task.deleteMany({ user_id: userId });
+        await Comment.deleteMany({ user: userId });
+        await Task.deleteMany({ user: userId });
         await Project.deleteMany({ owner: userId });
+        await Project.updateMany({ members: userId }, { $pull: { members: userId } });
     });
     if (error) return next(error);
     next();

@@ -20,7 +20,7 @@ const authenticateToken = async (req, res, next) => {
         if (!token) throw new ErrorResponse("No active session found. Please log in to continue.", 401, "UNAUTHORIZED");
         return jwt.verify(token, AUTH_SECRET);
     });
-    if (error) next(error);
+    if (error) return next(error);
     req.user = data
     next();
 };

@@ -63,6 +63,6 @@ router.put('/:id', authenticateToken, updateComment);
  * @throws {Error} 404 - Comment not found
  * @throws {Error} 500 - Internal server error
  */
-router.delete(':id', authenticateToken, deleteComment);
+router.delete('/:id', authenticateToken, deleteComment);
 
 module.exports = router;
