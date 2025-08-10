@@ -2,19 +2,8 @@ const { Router } = require('express');
 const router = Router();
 const { authenticateToken } = require('../../middleware/authMiddleware');
 const {
-    getAllUsers, getUserByUUID, updateUser, deleteUser, searchUser
+    getUserByUUID, updateUser, deleteUser, searchUser
 } = require('../../controllers/userController');
-
-/** 
- * @route GET /api/v1/user
- * @desc Get all users
- * @access Protected
- * @returns {Array<User>} 200 - List of users
- * @return {Empty} 204 - No content if no users found
- * @throws {Error} 401 - Unauthorized access
- * @throws {Error} 500 - Internal server error
- */
-router.get('/', authenticateToken, getAllUsers);
 
 /** 
  * @route GET /api/v1/user/search

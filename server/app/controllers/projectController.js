@@ -1,22 +1,14 @@
 const Project = require('../models/Project');
+const Task = require('../models/Task');
+const { findProjectForUser } = require('../helpers/projectAccessHelper');
 const { tryCatchHttpUtil } = require("../utils/tryCatchUtils")
 const { saveImageHelper, deleteImageHelper } = require('../helpers/imageHelper');
-exports.getAllProjects = async (req, res, next) => {
-    return tryCatchHttpUtil(
-        async () => {
-            return Project.find();
-        },
-        res, next, meta = {
-            method: 'GET',
-            entity: 'Project',
-        }
-    );
-};
 
 exports.getProjectByUUID = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.params;
+            await findProjectForUser(id, req.user.id);
             const project = await Project.findOne({ _id: id })
                 .populate('owner', 'name photo nickname email')
                 .populate('members', 'name photo nickname email');
@@ -81,6 +73,7 @@ exports.createProject = async (req, res, next) => {
             } else {
                 req.body.image = image;
             }
+            req.body.owner = req.user.id;
             return new Project(req.body).save();
         },
         res, next, meta = {
@@ -95,6 +88,8 @@ exports.updateProject = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.params;
+            await findProjectForUser(id, req.user.id, { ownerOnly: true });
+            delete req.body.owner;
             const image = req.body.image ?? null;
             let imagePath = null;
             if (image && image.includes('data:image')) {
@@ -120,6 +115,8 @@ exports.deleteProject = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.params;
+            await findProjectForUser(id, req.user.id, { ownerOnly: true });
+            await Task.deleteMany({ project: id });
             return Project.findByIdAndDelete(id);
         },
         res, next, meta = {

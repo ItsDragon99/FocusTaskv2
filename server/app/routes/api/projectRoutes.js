@@ -2,20 +2,9 @@
 const { Router } = require('express');
 const router = Router();
 
-const { getAllProjects, getProjectByUUID, createProject, deleteProject, updateProject, getMyProjects, getProjectByUser } = require('../../controllers/projectController');
+const { getProjectByUUID, createProject, deleteProject, updateProject, getMyProjects, getProjectByUser } = require('../../controllers/projectController');
 const { authenticateToken } = require('../../middleware/authMiddleware');
 
-
-/**
- * @route GET /api/v1/project
- * @desc Get all projects
- * @access Protected
- * @returns {Array<Project>} 200 - List of all projects
- * @throws {Error} 404 - No projects found
- * @throws {Error} 401 - Unauthorized access
- * @throws {Error} 500 - Internal server error
- */
-router.get('/', authenticateToken, getAllProjects);
 
 /**
  * @route GET /api/v1/project/:id
