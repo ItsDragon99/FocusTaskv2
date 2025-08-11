@@ -44,9 +44,9 @@
 <script setup>
 import { defineProps, reactive, ref, onMounted, watch } from 'vue';
 
-import Modal from "@/components/Common/Modal/Modal.vue";
-import Button from "@/components/Common/Buttons/Button.vue";
-import Input from "@/components/Common/Inputs/Input.vue";
+import Modal from "@/components/common/Modal/Modal.vue";
+import Button from "@/components/common/Buttons/Button.vue";
+import Input from "@/components/common/Inputs/Input.vue";
 import AddIcon from "@/assets/icons/AddIcon.vue";
 import ProjectBackground from "./ProjectBackground.vue"
 import AddMembersProject from "./AddMembersProject.vue"

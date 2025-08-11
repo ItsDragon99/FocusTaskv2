@@ -16,7 +16,7 @@ import { useRouter } from 'vue-router'
 import { ref } from 'vue'
 import { useUserStore } from "@/stores/userStore"
 import { useProjectStore } from "@/stores/projectStore"
-import Button from "@/components/Common/Buttons/Button.vue"
+import Button from "@/components/common/Buttons/Button.vue"
 
 const router = useRouter()
 const userStore = useUserStore()

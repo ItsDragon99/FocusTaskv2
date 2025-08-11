@@ -13,7 +13,7 @@
 </template>
 
 <script>
-import Spinner from "../../../../components/Common/Spinners/PhotoSpinner.vue"
+import Spinner from "../../../../components/common/Spinners/PhotoSpinner.vue"
 import { useImageStore } from '@/stores/imageStore'
 
 export default {

@@ -37,9 +37,9 @@
 </template>
 <script setup>
 import Logo from '@/components/Logo/Logo.vue';
-import Input from '@/components/Common/Inputs/Input.vue';
-import ButtonGoogle from '@/components/Common/Buttons/ButtonGoogle.vue';
-import Button from '@/components/Common/Buttons/Button.vue';
+import Input from '@/components/common/Inputs/Input.vue';
+import ButtonGoogle from '@/components/common/Buttons/ButtonGoogle.vue';
+import Button from '@/components/common/Buttons/Button.vue';
 
 import { useUserStore } from "@/stores/userStore";
 import { registerUserSchema } from "@/schemas/userSchema"

@@ -71,8 +71,8 @@
 
 <script setup>
 import Avatar from "../User/Avatar.vue";
-import Modal from "@/components/Common/Modal/Modal.vue";
-import Button from "@/components/Common/Buttons/Button.vue";
+import Modal from "@/components/common/Modal/Modal.vue";
+import Button from "@/components/common/Buttons/Button.vue";
 import { reactive } from "vue";
 
 const props = defineProps({

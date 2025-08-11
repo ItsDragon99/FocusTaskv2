@@ -17,8 +17,8 @@
 <script>
 import { useErrorStore } from '@/stores/errorStore';
 import { useLoadingStore } from '@/stores/loadingStore';
-import LoadingPage from './components/Common/Modal/ModalLoading.vue';
-import ModalError from './components/Common/Modal/ModalError.vue';
+import LoadingPage from './components/common/Modal/ModalLoading.vue';
+import ModalError from './components/common/Modal/ModalError.vue';
 import { storeToRefs } from 'pinia';
 
 export default {

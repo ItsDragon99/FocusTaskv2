@@ -55,8 +55,8 @@ import TodoList from "../components/Tasks/TodoList.vue";
 import Avatar from "../components/User/Avatar.vue";
 import { isColor } from "@/helpers/randomColor";
 import NewProject from "../components/Projects/NewProject.vue";
-import Button from "@/components/Common/Buttons/Button.vue";
-import ModalWarning from "@/components/Common/Modal/ModalWarning.vue";
+import Button from "@/components/common/Buttons/Button.vue";
+import ModalWarning from "@/components/common/Modal/ModalWarning.vue";
 
 export default {
   name: "Projects",
