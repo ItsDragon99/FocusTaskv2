@@ -68,11 +68,11 @@
 
 <script setup>
 import { onMounted, ref } from "vue";
-import Input from "@/components/Common/Inputs/Input.vue";
+import Input from "@/components/common/Inputs/Input.vue";
 import SearchIcon from "@/assets/icons/SearchIcon.vue";
 import Avatar from "../User/Avatar.vue";
 import { useUserStore } from "@/stores/userStore";
-import Button from "@/components/Common/Buttons/Button.vue";
+import Button from "@/components/common/Buttons/Button.vue";
 
 const props = defineProps({
     usersInProject: {

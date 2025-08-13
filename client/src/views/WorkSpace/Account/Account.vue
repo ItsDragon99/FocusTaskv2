@@ -83,11 +83,11 @@
 <script setup>
 import { ref, watch, onMounted } from 'vue';
 
-import ThemeToggle from '@/components/Common/Buttons/ThemeToggle.vue';
+import ThemeToggle from '@/components/common/Buttons/ThemeToggle.vue';
 import Avatar from '../components/User/Avatar.vue';
-import Button from '@/components/Common/Buttons/Button.vue';
-import Input from '@/components/Common/Inputs/Input.vue';
-import TextArea from '@/components/Common/Inputs/TextArea.vue';
+import Button from '@/components/common/Buttons/Button.vue';
+import Input from '@/components/common/Inputs/Input.vue';
+import TextArea from '@/components/common/Inputs/TextArea.vue';
 
 import { useUserStore } from "@/stores/userStore";
 import { encodeFileAsBase64URL } from '@/helpers/imageBase64';

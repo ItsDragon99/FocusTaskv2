@@ -36,18 +36,17 @@ exports.handleErrorResponse = (err) => {
     }
 
     if (err.code === 11000) {
-        const fields = Object.entries(err.keyValue);
-        const message = fields
-            .map(([field, value]) =>
-                `${field.charAt(0).toLocaleUpperCase()}${field.slice(1)} "${value}" already exists`
-            )
-            .join(', ') + '. Please use different values.';
-        return new ErrorResponse(
-            message,
-            409,
-            'DUPLICATE_KEY',
-            err.keyValue
-        );
+        // Bulk writes (insertMany) don't include keyValue
+        const keyValue = err.keyValue ?? {};
+        const fields = Object.entries(keyValue);
+        const message = fields.length
+            ? fields
+                .map(([field, value]) =>
+                    `${field.charAt(0).toLocaleUpperCase()}${field.slice(1)} "${value}" already exists`
+                )
+                .join(', ') + '. Please use different values.'
+            : 'Duplicate value. Please use different values.';
+        return new ErrorResponse(message, 409, 'DUPLICATE_KEY', keyValue);
     }
 
 

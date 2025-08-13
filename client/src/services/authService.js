@@ -13,9 +13,7 @@ export const getUserFromSessionService = tryCatchUtil(
 );
 export const loginService = tryCatchUtil(async (user) => {
     const response = await loginApi(user);
-    const { status } = response
-    const { password } = response.data.data
-    return { status, password };
+    return { status: response.status };
 });
 
 export const loginWithGoogleService = () => {

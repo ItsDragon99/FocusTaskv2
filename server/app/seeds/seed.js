@@ -1,0 +1,86 @@
+const mongoose = require('mongoose');
+const { connectDBForSeed } = require('../config/db');
+const User = require('../models/User');
+const Project = require('../models/Project');
+const Task = require('../models/Task');
+const Comment = require('../models/Comment');
+const { USER_MOCKS } = require('./mocks/userMocks.json');
+const { PROJECTS_MOCKS } = require('./mocks/projectMocks.json');
+const { TASKS_MOCKS } = require('./mocks/taskMocks.json');
+const { COMMENTS_MOCKS } = require('./mocks/commentMocks.json');
+
+const DEMO_USER = {
+    name: 'Demo User',
+    email: 'demo@focustask.dev',
+    password: 'Demo12345',
+    nickname: 'demouser',
+};
+
+const seed = async () => {
+    await mongoose.connection.dropDatabase();
+    await Promise.all([User, Project, Task, Comment].map(model => model.syncIndexes()));
+
+    // create() instead of insertMany() so the password hashing hook runs
+    const users = await User.create([
+        DEMO_USER,
+        ...USER_MOCKS.map(user => ({
+            _id: user._id.$oid,
+            name: user.name,
+            email: user.email,
+            password: user.password,
+            biography: user.biography,
+            photo: user.photo,
+        })),
+    ]);
+    console.log(`users: ${users.length}`);
+
+    // The mocks reference user ids from an older dataset, map each one to a seeded user
+    const userByOldId = new Map();
+    const resolveUser = (oldId) => {
+        if (!userByOldId.has(oldId)) userByOldId.set(oldId, users[userByOldId.size % users.length]._id);
+        return userByOldId.get(oldId);
+    };
+
+    const projects = await Project.insertMany(PROJECTS_MOCKS.map((project, i) => {
+        const owner = resolveUser(project.owner);
+        const members = [1, 2, 3]
+            .map(k => users[(i * 7 + k) % users.length]._id)
+            .filter(id => !id.equals(owner));
+        if (i % 8 === 0 && !owner.equals(users[0]._id)) members.push(users[0]._id);
+        return {
+            _id: project._id.$oid,
+            name: project.name,
+            description: project.description,
+            owner,
+            members,
+        };
+    }));
+    console.log(`projects: ${projects.length}`);
+
+    const projectById = new Map(projects.map(project => [project.id, project]));
+    const tasks = await Task.insertMany(TASKS_MOCKS.map((task, i) => {
+        const project = projectById.get(task.project);
+        const team = [project.owner, ...project.members];
+        return {
+            _id: task._id.$oid,
+            title: task.title,
+            description: task.description,
+            due_date: task.due_date,
+            status: task.status,
+            priority: ['low', 'medium', 'high'][i % 3],
+            user: team[i % team.length],
+            project: project._id,
+        };
+    }));
+    console.log(`tasks: ${tasks.length}`);
+
+    const taskById = new Map(tasks.map(task => [task.id, task]));
+    const comments = await Comment.insertMany(COMMENTS_MOCKS.map(comment => {
+        const task = taskById.get(comment.task);
+        return { content: comment.content, user: task.user, task: task._id };
+    }));
+    console.log(`comments: ${comments.length}`);
+    console.log(`demo login: ${DEMO_USER.email} / ${DEMO_USER.password}`);
+};
+
+connectDBForSeed(seed);

@@ -45,10 +45,10 @@
 </template>
 <script setup>
 import Logo from '@/components/Logo/Logo.vue';
-import Input from '@/components/Common/Inputs/Input.vue';
-import CheckBox from '@/components/Common/Inputs/CheckBox.vue';
-import Button from '@/components/Common/Buttons/Button.vue';
-import ButtonGoogle from '@/components/Common/Buttons/ButtonGoogle.vue';
+import Input from '@/components/common/Inputs/Input.vue';
+import CheckBox from '@/components/common/Inputs/CheckBox.vue';
+import Button from '@/components/common/Buttons/Button.vue';
+import ButtonGoogle from '@/components/common/Buttons/ButtonGoogle.vue';
 import { useRouter } from 'vue-router';
 
 import { useUserStore } from "@/stores/userStore";
@@ -68,7 +68,6 @@ onMounted(() => {
     const account = getAccount();
     if (account) {
         form.value.email = account.email;
-        form.value.password = account.password;
         passwordRemembered.value = true;
     }
 });
@@ -77,11 +76,10 @@ const submitForm = () => {
     const userDTO = form.value
     if (isValid) {
         const { login } = useUserStore();
-        login(userDTO).then(({ status, password }) => {
+        login(userDTO).then(({ status }) => {
             if (String(status).startsWith("20")) {
                 if (passwordRemembered.value) {
-                    userDTO.password = password;
-                    saveAccount(userDTO);
+                    saveAccount({ email: userDTO.email });
                 } else {
                     removeAccount();
                 }

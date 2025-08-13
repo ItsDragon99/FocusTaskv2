@@ -51,6 +51,7 @@ const UserSchema = new Schema({
     nickname: {
         type: String,
         unique: true,
+        sparse: true,
         required: false,
         trim: true,
         minlength: [5, "Nickname must be at least 5 characters long."],
@@ -64,7 +65,15 @@ const UserSchema = new Schema({
             "Please provide a valid URL for the photo."
         ]
     },
-}, { timestamps: true });
+}, {
+    timestamps: true,
+    toJSON: {
+        transform: (doc, ret) => {
+            delete ret.password;
+            return ret;
+        }
+    }
+});
 
 
 UserSchema.methods.generateToken = async function () {
@@ -101,9 +110,10 @@ UserSchema.pre("findOneAndDelete", async function (next) {
                 { recipient: userId }
             ]
         });
-        await Comment.deleteMany({ user_id: userId });
-        await Task.deleteMany({ user_id: userId });
+        await Comment.deleteMany({ user: userId });
+        await Task.deleteMany({ user: userId });
         await Project.deleteMany({ owner: userId });
+        await Project.updateMany({ members: userId }, { $pull: { members: userId } });
     });
     if (error) return next(error);
     next();

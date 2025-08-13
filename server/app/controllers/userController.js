@@ -3,19 +3,13 @@ const { saveImageHelper, deleteImageHelper } = require('../helpers/imageHelper')
 const { tryCatchHttpUtil, tryCatchRawUtil } = require('../utils/tryCatchUtils');
 const { ErrorResponse } = require('../responses/ErrorResponse');
 
-
-
-exports.getAllUsers = async (req, res, next) => {
-    return tryCatchHttpUtil(
-        async () => {
-            return User.find();
-        },
-        res, next, meta = {
-            method: 'GET',
-            entity: 'User',
-        }
-    );
+const assertSelf = (req) => {
+    if (req.params.id !== req.user.id)
+        throw new ErrorResponse('You can only modify your own account', 403, 'FORBIDDEN');
 };
+
+
+
 
 exports.getUserByUUID = async (req, res, next) => {
     return tryCatchHttpUtil(
@@ -33,7 +27,9 @@ exports.getUserByUUID = async (req, res, next) => {
 exports.updateUser = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
+            assertSelf(req);
             const id = req.params.id;
+            delete req.body.password;
             const photo = req.body.photo ?? null;
             let imagePath = null;
             if (photo && photo.includes('data:image')) {
@@ -57,10 +53,11 @@ exports.updateUser = async (req, res, next) => {
 exports.deleteUser = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
+            assertSelf(req);
             const id = req.params.id;
             const [error, _] = await tryCatchRawUtil(
                 async () => {
-                    const filePath = `./public/imgs/user-${uuid}.jpg`;
+                    const filePath = `./public/imgs/user-${id}.jpg`;
                     await deleteImageHelper(filePath);
                 }
             );
@@ -81,14 +78,15 @@ exports.searchUser = async (req, res, next) => {
             const query = req.query.q;
             if (!query)
                 throw new ErrorResponse("Query parameter is required", 400, "BAD_REQUEST")
-            const regex = new RegExp(query, 'i');
+            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(escaped, 'i');
             return User.find({
                 $or: [
                     { name: regex },
                     { nickname: regex },
                     { email: regex }
                 ]
-            });
+            }).limit(10);
         },
         res, next, meta = {
             method: 'GET/QUERY',
