@@ -2,7 +2,7 @@
 const { Router } = require('express');
 const router = Router();
 
-const { getProjectByUUID, createProject, deleteProject, updateProject, getMyProjects, getProjectByUser } = require('../../controllers/projectController');
+const { getProjectByUUID, createProject, deleteProject, updateProject, getMyProjects, getProjectByUser, removeMember } = require('../../controllers/projectController');
 const { authenticateToken } = require('../../middleware/authMiddleware');
 
 
@@ -73,7 +73,11 @@ router.get('/user/my-projects', authenticateToken, getMyProjects)
  */
 router.get('/user/:id', authenticateToken, getProjectByUser);
 
-
-
+/**
+ * @route DELETE /api/v1/project/:id/members/:userId
+ * @desc Remove a member (owner) or leave the project (the member itself)
+ * @access Protected
+ */
+router.delete('/:id/members/:userId', authenticateToken, removeMember);
 
 module.exports = router;
