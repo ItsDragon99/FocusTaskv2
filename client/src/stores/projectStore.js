@@ -1,6 +1,6 @@
 import {
     createProjectService, deleteProjectService,
-    getMyProjectsService, updateProjectService
+    getMyProjectsService, updateProjectService, removeMemberService
 } from "@/services/projectServices";
 import { defineStore } from "pinia";
 import { randomColor } from "@/helpers/randomColor";
@@ -32,6 +32,12 @@ export const useProjectStore = defineStore('project', {
             const status = await deleteProjectService(uuidProject);
             if (status === 204)
                 this.projects = this.projects.filter(project => project._id !== uuidProject);
+        },
+        async leaveProject(uuidProject, userId) {
+            const status = await removeMemberService(uuidProject, userId);
+            if (status === 204)
+                this.projects = this.projects.filter(project => project._id !== uuidProject);
+            return status === 204;
         },
         async createProject(project) {
             const userStore = useUserStore();

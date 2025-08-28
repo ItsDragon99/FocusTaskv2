@@ -1,7 +1,7 @@
 <template>
     <div class="w-full space-y-4">
         <div class="flex flex-col md:flex-row items-end gap-4 w-full">
-            <Input label-value="Miembros" type="search" v-model="search" placeholder="Buscar miembro..."
+            <Input label-value="Invitar miembros" type="search" v-model="search" placeholder="Buscar miembro..."
                 class="w-full md:flex-1 md:min-w-0" />
 
             <Button mode="secondary" :action="(e) => { e.preventDefault(); e.stopPropagation(); onSearch(); }"
@@ -34,7 +34,7 @@
 
         <p v-if="users === null && search !== null" class="text-sm text-gray-500 italic">No se encontraron usuarios.</p>
 
-        <label class=" font-medium text-gray-700 dark:text-gray-200">Miembros seleccionados:</label>
+        <label class=" font-medium text-gray-700 dark:text-gray-200">Miembros e invitados:</label>
         <div v-if="selectedUsers.length > 0"
             class="w-full space-y-2 pt-2 border-t border-gray-200 dark:border-gray-700 max-h-48 overflow-y-auto">
 

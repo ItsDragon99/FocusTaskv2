@@ -15,9 +15,12 @@
           <p class="text-xs md:text-sm text-gray-500 dark:text-gray-400">{{ project.createdAt }}</p>
         </div>
         <div class="flex flex-col-reverse  items-center gap-2 w-full md:w-auto justify-center md:justify-end">
-          <ModalWarning :modalProps="modalConfirmation" :clearConfirmation="clearConfirmation"
-            @confirm="handleDeleteProject" />
-          <NewProject :project="project" />
+          <template v-if="isOwner">
+            <ModalWarning :modalProps="modalConfirmation" :clearConfirmation="clearConfirmation"
+              @confirm="handleDeleteProject" />
+            <NewProject :project="project" />
+          </template>
+          <Button v-else mode="destroy" :action="handleLeaveProject">Salir del proyecto</Button>
         </div>
       </div>
 
@@ -39,7 +42,7 @@
         </div>
 
         <div class="flex-none md:w-3/4">
-          <MembersBar :members="project.members" />
+          <MembersBar :members="project.members" :projectId="project._id" :isOwner="isOwner" />
         </div>
       </div>
 
@@ -49,7 +52,9 @@
 </template>
 <script>
 import { useProjectStore } from "@/stores/projectStore";
-import { watch, ref } from "vue";
+import { watch, ref, computed } from "vue";
+import { useRouter } from "vue-router";
+import { useUserStore } from "@/stores/userStore";
 import MembersBar from "../components/Projects/MembersBar.vue";
 import TodoList from "../components/Tasks/TodoList.vue";
 import Avatar from "../components/User/Avatar.vue";
@@ -74,7 +79,10 @@ export default {
   },
   setup(props) {
     const storeProject = useProjectStore();
+    const userStore = useUserStore();
+    const router = useRouter();
     const project = ref(null);
+    const isOwner = computed(() => project.value?.owner?._id === userStore.getUser?.id);
 
     watch(
       () => props.projectId,
@@ -93,12 +101,16 @@ export default {
     const handleDeleteProject = async () => {
       if (project.value?._id) {
         await storeProject.deleteProject(project.value._id).then(() => {
-          storeProject.removeProject(project.value._id);
           clearConfirmation();
         }).finally(() => {
           window.location.reload();
         });
       }
+    };
+
+    const handleLeaveProject = async () => {
+      const left = await storeProject.leaveProject(project.value._id, userStore.getUser.id);
+      if (left) router.push({ name: 'workspace-home' });
     };
 
     const subjectOfModal = `proyecto: ${project.value?.name}`;
@@ -110,6 +122,8 @@ export default {
 
     return {
       project,
+      isOwner,
+      handleLeaveProject,
       modalConfirmation,
       clearConfirmation,
       handleDeleteProject,

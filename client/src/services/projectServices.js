@@ -1,6 +1,6 @@
 import {
     getMyProjects, getProjectByUUID, getProjectByUser,
-    createProject, deleteProject, updateProject
+    createProject, deleteProject, updateProject, removeMember
 } from "@/api/projectApi";
 import { tryCatchUtil } from "@/utils/tryCatchUtil";
 
@@ -34,5 +34,9 @@ export const updateProjectService = tryCatchUtil(async (project) => {
 
 export const deleteProjectService = tryCatchUtil(async (uuid) => {
     const response = await deleteProject(uuid);
+    return response.status;
+});
+export const removeMemberService = tryCatchUtil(async (projectId, userId) => {
+    const response = await removeMember(projectId, userId);
     return response.status;
 });
