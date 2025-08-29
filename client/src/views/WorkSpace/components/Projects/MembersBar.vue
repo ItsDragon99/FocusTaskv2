@@ -66,6 +66,23 @@
             class="text-gray-500 dark:text-gray-400 italic bg-gray-50 dark:bg-slate-700 py-8 rounded-xl mt-6 text-center shadow-inner">
             No hay miembros
         </div>
+
+        <div v-if="invitations.length > 0" class="mt-8">
+            <h3 class="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-3">
+                Invitaciones pendientes ({{ invitations.length }})
+            </h3>
+            <ul class="flex flex-wrap gap-3">
+                <li v-for="invitation in invitations" :key="invitation._id"
+                    class="flex items-center gap-2 pl-1 pr-3 py-1 rounded-full border border-dashed border-gray-300 dark:border-gray-600 opacity-80">
+                    <div class="h-8 w-8">
+                        <Avatar :user="invitation.invitee" />
+                    </div>
+                    <span class="text-sm">{{ invitation.invitee.name }}</span>
+                    <button v-if="isOwner" @click="cancel(invitation)" title="Cancelar invitación"
+                        class="text-red-500 hover:text-red-700 text-lg leading-none">&times;</button>
+                </li>
+            </ul>
+        </div>
     </div>
 </template>
 
@@ -73,14 +90,35 @@
 import Avatar from "../User/Avatar.vue";
 import Modal from "@/components/common/Modal/Modal.vue";
 import Button from "@/components/common/Buttons/Button.vue";
-import { reactive } from "vue";
+import { onMounted, reactive, ref } from "vue";
+import { getProjectInvitationsService, cancelInvitationService } from "@/services/invitationService";
 
 const props = defineProps({
     members: {
         type: Array,
         default: () => [],
     },
+    projectId: {
+        type: String,
+        required: false,
+    },
+    isOwner: {
+        type: Boolean,
+        default: false,
+    },
 });
+
+const invitations = ref([]);
+
+onMounted(async () => {
+    if (props.projectId)
+        invitations.value = await getProjectInvitationsService(props.projectId) ?? [];
+});
+
+const cancel = async (invitation) => {
+    if (await cancelInvitationService(invitation._id))
+        invitations.value = invitations.value.filter(i => i._id !== invitation._id);
+};
 
 const modal = reactive({
     title: "Ver todos los miembros",

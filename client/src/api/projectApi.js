@@ -20,3 +20,6 @@ export const updateProject = (project) =>
 export const deleteProject = (uuid) =>
     axios.delete(`${PROJECT_ENDPOINT}/${uuid}`);
 
+
+export const removeMember = (projectId, userId) =>
+    axios.delete(`${PROJECT_ENDPOINT}/${projectId}/members/${userId}`);
