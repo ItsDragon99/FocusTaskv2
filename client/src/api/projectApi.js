@@ -8,9 +8,6 @@ export const getProjectByUUID = (uuid) =>
 export const getMyProjects = () =>
     axios.get(`${PROJECT_ENDPOINT}/user/my-projects`);
 
-export const getProjectByUser = (uuid) =>
-    axios.get(`${PROJECT_ENDPOINT}/user/${uuid}`);
-
 export const createProject = (project) =>
     axios.post(`${PROJECT_ENDPOINT}`, project);
 

@@ -2,7 +2,7 @@
 const { Router } = require('express');
 const router = Router();
 
-const { getProjectByUUID, createProject, deleteProject, updateProject, getMyProjects, getProjectByUser, removeMember } = require('../../controllers/projectController');
+const { getProjectByUUID, createProject, deleteProject, updateProject, getMyProjects, removeMember } = require('../../controllers/projectController');
 const { authenticateToken } = require('../../middleware/authMiddleware');
 
 
@@ -61,17 +61,6 @@ router.delete('/:id', authenticateToken, deleteProject);
  * @throws {Error} 500 - Internal server error
  */
 router.get('/user/my-projects', authenticateToken, getMyProjects)
-
-/**
- * @route GET /api/v1/project/user/:id
- * @desc Get projects by user id
- * @access Protected
- * @returns {Array<Project>} 200 - List of projects for the user
- * @throws {Error} 404 - No projects found
- * @throws {Error} 401 - Unauthorized access
- * @throws {Error} 500 - Internal server error
- */
-router.get('/user/:id', authenticateToken, getProjectByUser);
 
 /**
  * @route DELETE /api/v1/project/:id/members/:userId

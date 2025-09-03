@@ -1,7 +1,7 @@
 import { tryCatchUtil } from "@/utils/tryCatchUtil";
 
 import {
-    getTaskByUUID, getTasksByProject, getTasksByUser,
+    getTaskByUUID, getTasksByProject,
     getAllMyTasks, createTask, updateTask, deleteTask
 } from "@/api/taskApi";
 
@@ -12,11 +12,6 @@ export const getTaskByUUIDService = tryCatchUtil(async (uuid) => {
 
 export const getTasksByProjectService = tryCatchUtil(async (uuid) => {
     const response = await getTasksByProject(uuid);
-    return response.data;
-});
-
-export const getTasksByUserService = tryCatchUtil(async (uuid) => {
-    const response = await getTasksByUser(uuid);
     return response.data;
 });
 

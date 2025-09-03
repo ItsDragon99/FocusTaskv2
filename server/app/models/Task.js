@@ -5,14 +5,14 @@ const TaskSchema = new Schema({
     title: {
         type: String,
         minLength: [3, "Task title must be at least 3 characters."],
-        maxLength: [100, "Task title cannot exceed 50 characters."],
+        maxLength: [100, "Task title cannot exceed 100 characters."],
         required: [true, "Task title is required."],
     },
     description: {
         type: String,
         minLength: [10, "Task description must be at least 10 characters."],
         maxLength: [500, "Task description cannot exceed 500 characters."],
-        required: [true, "Task description is required."],
+        required: false,
     },
     due_date: {
         type: Date,
