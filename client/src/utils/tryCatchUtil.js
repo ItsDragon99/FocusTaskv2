@@ -1,11 +1,11 @@
 import { handleErrorUtil } from "./handleErrorUtil"
 import { useErrorStore } from '@/stores/errorStore';
 import { useLoadingStore } from '@/stores/loadingStore';
-export const tryCatchUtil = (fn, { setErrorInStore = true } = {}) => async (...args) => {
+export const tryCatchUtil = (fn, { setErrorInStore = true, showLoading = true } = {}) => async (...args) => {
     const loadingStore = useLoadingStore();
     const errorStore = useErrorStore();
 
-    loadingStore.startLoading();
+    if (showLoading) loadingStore.startLoading();
     try {
         const data = await fn(...args);
         return data;
