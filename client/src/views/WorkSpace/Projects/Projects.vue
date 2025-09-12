@@ -46,7 +46,7 @@
         </div>
       </div>
 
-      <TodoList :projectId="project._id" />
+      <TodoList :project="project" :isOwner="isOwner" />
     </div>
   </div>
 </template>
