@@ -44,7 +44,7 @@ export default {
     },
     computed: {
         shouldShowSpinner() {
-            return this.user.photo && !this.isLoaded && this.isChecking
+            return !!this.user.photo && !this.isLoaded && this.isChecking
         }
     },
     methods: {
