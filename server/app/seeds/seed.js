@@ -16,6 +16,34 @@ const DEMO_USER = {
     nickname: 'demouser',
 };
 
+// Hand written tasks for the demo account so the board looks like real work
+const DEMO_TASKS = [
+    ['Define the launch checklist', 'pending', 'high', 2],
+    ['Write the onboarding emails', 'pending', 'medium', 5],
+    ['Review the pricing page copy', 'pending', 'low', 9],
+    ['Fix the signup validation bug', 'pending', 'high', -1],
+    ['Prepare the sprint demo', 'in-progress', 'high', 1],
+    ['Design the empty states', 'in-progress', 'medium', 4],
+    ['Migrate images to the CDN', 'in-progress', 'low', 7],
+    ['Set up error monitoring', 'completed', 'medium', -3],
+    ['Interview three beta users', 'completed', 'high', -5],
+    ['Draft the Q4 roadmap', 'completed', 'low', -8],
+];
+
+const DEMO_COMMENTS = [
+    'I can take this one after lunch.',
+    'Blocked until the API changes are merged.',
+    'Pushed a first draft, feedback welcome.',
+    'Moved the deadline after talking with the team.',
+];
+
+const daysFromNow = (days) => {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    date.setHours(17, 0, 0, 0);
+    return date;
+};
+
 const seed = async () => {
     await mongoose.connection.dropDatabase();
     await Promise.all([User, Project, Task, Comment].map(model => model.syncIndexes()));
@@ -73,6 +101,25 @@ const seed = async () => {
         };
     }));
     console.log(`tasks: ${tasks.length}`);
+
+    const demoProjects = projects.filter(project => project.owner.equals(users[0]._id));
+    const demoTasks = await Task.insertMany(demoProjects.flatMap(project => {
+        const team = [project.owner, ...project.members];
+        return DEMO_TASKS.map(([title, status, priority, days], i) => ({
+            title,
+            description: `${title} for ${project.name}.`,
+            status,
+            priority,
+            due_date: daysFromNow(days),
+            user: team[i % team.length],
+            project: project._id,
+        }));
+    }));
+    await Comment.insertMany(demoTasks.slice(0, 6).flatMap((task, i) => [
+        { content: DEMO_COMMENTS[i % DEMO_COMMENTS.length], user: task.user, task: task._id },
+        { content: DEMO_COMMENTS[(i + 1) % DEMO_COMMENTS.length], user: users[0]._id, task: task._id },
+    ]));
+    console.log(`demo tasks: ${demoTasks.length}`);
 
     const taskById = new Map(tasks.map(task => [task.id, task]));
     const comments = await Comment.insertMany(COMMENTS_MOCKS.map(comment => {
