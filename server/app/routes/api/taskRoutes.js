@@ -1,7 +1,10 @@
 const { Router } = require('express');
 const router = Router();
 const { authenticateToken } = require('../../middleware/authMiddleware');
-const { getTaskByUUID, getAllTasksByUser, createTask, updateTask, deleteTask, getAllTasksByProject, getAllMyTasks } = require('../../controllers/taskController');
+const {
+    listAttachments, uploadAttachment, downloadAttachment, deleteAttachment
+} = require('../../controllers/attachmentController');
+const { getTaskByUUID, createTask, updateTask, deleteTask, getAllTasksByProject, getAllMyTasks } = require('../../controllers/taskController');
 
 /**
  * @route GET /api/v1/task/user/my-tasks
@@ -13,17 +16,6 @@ const { getTaskByUUID, getAllTasksByUser, createTask, updateTask, deleteTask, ge
  * @throws {Error} 500 - Internal server error
  */
 router.get('/user/my-tasks', authenticateToken, getAllMyTasks);
-
-/**
- * @route GET /api/v1/task/user/:userUUID
- * @desc Get all tasks by user
- * @access Protected
- * @returns {Array<Task>} 200 - List of all tasks by user
- * @returns {Empty} 204 - No tasks found for user
- * @throws {Error} 401 - Unauthorized access
- * @throws {Error} 500 - Internal server error
- */
-router.get('/user/:userUUID', authenticateToken, getAllTasksByUser);
 
 /**
  * @route GET /api/v1/task/project/:projectUUID
@@ -82,5 +74,22 @@ router.put('/:id', authenticateToken, updateTask);
  * @throws {Error} 500 - Internal server error
  */
 router.delete('/:id', authenticateToken, deleteTask);
+
+/**
+ * @route GET /api/v1/task/:id/attachments
+ * @route POST /api/v1/task/:id/attachments
+ * @desc List or upload attachments (GridFS). Upload sends the raw file as body
+ *       with Content-Type and X-File-Name headers, max 10 MB.
+ */
+router.get('/:id/attachments', authenticateToken, listAttachments);
+router.post('/:id/attachments', authenticateToken, uploadAttachment);
+
+/**
+ * @route GET /api/v1/task/:id/attachments/:fileId
+ * @route DELETE /api/v1/task/:id/attachments/:fileId
+ * @desc Download, or delete (uploader or project owner)
+ */
+router.get('/:id/attachments/:fileId', authenticateToken, downloadAttachment);
+router.delete('/:id/attachments/:fileId', authenticateToken, deleteAttachment);
 
 module.exports = router;

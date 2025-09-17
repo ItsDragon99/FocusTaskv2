@@ -26,25 +26,6 @@ exports.getProjectByUUID = async (req, res, next) => {
 
 
 
-exports.getProjectByUser = async (req, res, next) => {
-    return tryCatchHttpUtil(
-        async () => {
-            const { id } = req.params;
-            return Project.find({
-                $or: [
-                    { owner: id },
-                    { members: id }
-                ]
-            })
-                .populate('owner', 'name photo nickname email')
-                .populate('members', 'name photo nickname email');
-        },
-        res, next, meta = {
-            method: 'GET/BY_USER',
-            entity: 'Project',
-        }
-    );
-};
 
 exports.getMyProjects = async (req, res, next) => {
     return tryCatchHttpUtil(

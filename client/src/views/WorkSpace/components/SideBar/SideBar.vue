@@ -117,7 +117,7 @@
 
     </div>
 
-    <div v-if="isSidebarOpen" @click="toggleSidebar" class="absolute w-full h-screen ">
+    <div v-if="isSidebarOpen && !isDesktop" @click="toggleSidebar" class="absolute w-full h-screen ">
     </div>
 
     <UserProfile v-if="isDesktop || isSidebarOpen" :user="user" />

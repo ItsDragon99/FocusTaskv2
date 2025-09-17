@@ -6,7 +6,8 @@
   "scripts": {
     "client": "vite --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test \"src/**/*.test.js\""
   },
   "dependencies": {
     "@fullcalendar/core": "^6.1.17",
@@ -15,6 +16,7 @@
     "@fullcalendar/timegrid": "^6.1.17",
     "@fullcalendar/vue3": "^6.1.17",
     "axios": "^1.7.9",
+    "chrono-node": "^2.8.4",
     "pinia": "^2.3.1",
     "vue": "^3.4.29",
     "vue-axios": "^3.5.2",

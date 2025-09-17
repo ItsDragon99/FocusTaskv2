@@ -1,87 +1,57 @@
-
 const Comment = require('../models/Comment');
-const { tryCatchHttpUtil } = require("../utils/tryCatchUtils")
+const Task = require('../models/Task');
+const { tryCatchHttpUtil } = require("../utils/tryCatchUtils");
+const { findProjectForUser } = require('../helpers/projectAccessHelper');
+const { ErrorResponse } = require('../responses/ErrorResponse');
 
+const USER_FIELDS = 'name photo nickname email';
 
-exports.getAllComments = async (req, res, next) => {
-    return tryCatchHttpUtil(
-        async () => {
-            return Comment.find()
-        },
-        res, next, meta = {
-            method: 'GET',
-            entity: 'Comment',
-        }
-    )
+const findTaskProject = async (taskId, userId) => {
+    const task = await Task.findById(taskId);
+    if (!task) throw new ErrorResponse('Task not found', 404, 'NOT_FOUND');
+    return findProjectForUser(task.project, userId);
 };
 
-exports.getCommentByUUID = async (req, res, next) => {
-    return tryCatchHttpUtil(
-        async () => {
-            const { id } = req.params;
-            return Comment.findById(id);
-        },
-        res, next, meta = {
-            method: 'GET/UUID',
-            entity: 'Comment'
+exports.getCommentsByTask = (req, res, next) => tryCatchHttpUtil(
+    async () => {
+        await findTaskProject(req.params.taskId, req.user.id);
+        return Comment.find({ task: req.params.taskId }).sort('createdAt').populate('user', USER_FIELDS);
+    },
+    res, next, { method: 'GET', entity: 'Comment' }
+);
+
+exports.createComment = (req, res, next) => tryCatchHttpUtil(
+    async () => {
+        await findTaskProject(req.body.task, req.user.id);
+        const comment = await new Comment({
+            content: req.body.content,
+            task: req.body.task,
+            user: req.user.id
+        }).save();
+        return comment.populate('user', USER_FIELDS);
+    },
+    res, next, { method: 'POST', entity: 'Comment', created: true }
+);
+
+exports.updateComment = (req, res, next) => tryCatchHttpUtil(
+    async () => Comment.findOneAndUpdate(
+        { _id: req.params.id, user: req.user.id },
+        { content: req.body.content },
+        { new: true, runValidators: true }
+    ),
+    res, next, { method: 'PUT', entity: 'Comment' }
+);
+
+exports.deleteComment = (req, res, next) => tryCatchHttpUtil(
+    async () => {
+        const comment = await Comment.findById(req.params.id);
+        if (!comment) return null;
+        if (!comment.user.equals(req.user.id)) {
+            const project = await findTaskProject(comment.task, req.user.id);
+            if (!project.owner.equals(req.user.id))
+                throw new ErrorResponse('You can only delete your own comments', 403, 'FORBIDDEN');
         }
-    )
-}
-
-exports.getCommentByTask = async (req, res, next) => {
-    return tryCatchHttpUtil(
-        async () => {
-            const { taskUUID } = req.params;
-            return Comment.find({ task: taskUUID });
-        },
-        res, next, meta = {
-            method: 'GET/BY_COMMENT',
-            entity: 'Comment'
-        }
-    )
-
-}
-
-exports.createComment = async (req, res, next) => {
-    return tryCatchHttpUtil(
-        async () => {
-            return new Comment(req.body).save();
-        },
-        res, next, meta = {
-            method: 'POST',
-            entity: 'Comment',
-            created: true
-        }
-    )
-};
-
-exports.updateComment = async (req, res, next) => {
-    return tryCatchHttpUtil(
-        async () => {
-            const { id } = req.params;
-            return Comment.findByIdAndUpdate(
-                id, req.body, {
-                new: true,
-                runValidators: true
-            });
-        },
-        res, next, meta = {
-            method: 'PUT',
-            entity: 'Comment'
-        }
-    )
-}
-
-
-exports.deleteComment = async (req, res) => {
-    return tryCatchHttpUtil(
-        async () => {
-            const { id } = req.params;
-            return Comment.findByIdAndDelete(id);
-        },
-        res, next, meta = {
-            method: 'DELETE',
-            entity: 'Comment',
-        }
-    );
-}
+        return Comment.findByIdAndDelete(comment._id);
+    },
+    res, next, { method: 'DELETE', entity: 'Comment' }
+);

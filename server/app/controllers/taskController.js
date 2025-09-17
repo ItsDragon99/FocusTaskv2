@@ -1,10 +1,20 @@
 const Task = require('../models/Task');
+const Comment = require('../models/Comment');
+const { deleteTaskAttachments } = require('./attachmentController');
+const { ErrorResponse } = require('../responses/ErrorResponse');
 const { tryCatchHttpUtil } = require("../utils/tryCatchUtils")
 const { findProjectForUser } = require('../helpers/projectAccessHelper');
 
+const assertAssigneeInTeam = (project, assignee) => {
+    if (!assignee) return;
+    const team = [project.owner, ...project.members].map(String);
+    if (!team.includes(String(assignee)))
+        throw new ErrorResponse('The assignee must be a member of the project', 400, 'BAD_REQUEST');
+};
+
 const findTaskForUser = async (id, userId) => {
     const task = await Task.findById(id);
-    if (task) await findProjectForUser(task.project, userId);
+    if (task) task.$locals.project = await findProjectForUser(task.project, userId);
     return task;
 };
 
@@ -28,7 +38,9 @@ exports.getAllTasksByProject = async (req, res, next) => {
         async () => {
             const { projectUUID } = req.params;
             await findProjectForUser(projectUUID, req.user.id);
-            return Task.find({ project: projectUUID });
+            return Task.find({ project: projectUUID })
+                .sort('due_date')
+                .populate('user', 'name photo nickname email');
         },
         res, next, meta = {
             method: 'GET/BY_PROJECT',
@@ -38,18 +50,6 @@ exports.getAllTasksByProject = async (req, res, next) => {
 }
 
 
-exports.getAllTasksByUser = async (req, res, next) => {
-    return tryCatchHttpUtil(
-        async () => {
-            const { userUUID } = req.params;
-            return Task.find({ user: userUUID });
-        },
-        res, next, meta = {
-            method: 'GET/BY_USER',
-            entity: 'Task'
-        }
-    )
-}
 
 exports.getAllMyTasks = async (req, res, next) => {
     return tryCatchHttpUtil(
@@ -67,9 +67,11 @@ exports.getAllMyTasks = async (req, res, next) => {
 exports.createTask = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
-            await findProjectForUser(req.body.project, req.user.id);
+            const project = await findProjectForUser(req.body.project, req.user.id);
             req.body.user ??= req.user.id;
-            return new Task(req.body).save();
+            assertAssigneeInTeam(project, req.body.user);
+            const task = await new Task(req.body).save();
+            return task.populate('user', 'name photo nickname email');
         },
         res, next, meta = {
             method: 'POST',
@@ -82,8 +84,11 @@ exports.updateTask = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.params;
-            if (!await findTaskForUser(id, req.user.id)) return null;
+            const task = await findTaskForUser(id, req.user.id);
+            if (!task) return null;
             delete req.body.project;
+            if (req.body.user?._id) req.body.user = req.body.user._id;
+            assertAssigneeInTeam(task.$locals.project, req.body.user);
             return Task.findByIdAndUpdate(
                 id, req.body, {
                 new: true,
@@ -102,6 +107,8 @@ exports.deleteTask = async (req, res, next) => {
         async () => {
             const { id } = req.params;
             if (!await findTaskForUser(id, req.user.id)) return null;
+            await Comment.deleteMany({ task: id });
+            await deleteTaskAttachments(id);
             return Task.findByIdAndDelete(id);
         },
         res, next, meta = {
