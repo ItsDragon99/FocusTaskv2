@@ -9,7 +9,7 @@ const { tryCatchRawUtil } = require("../utils/tryCatchUtils")
 const Project = require('./Project');
 const Task = require('./Task');
 const Comment = require('./Comment');
-const Message = require('./Message');
+const Notification = require('./Notification');
 const Invitation = require('./Invitation');
 
 
@@ -105,12 +105,7 @@ UserSchema.pre('save', async function (next) {
 UserSchema.pre("findOneAndDelete", async function (next) {
     const userId = this.getQuery()._id;
     const [error, data] = await tryCatchRawUtil(async () => {
-        await Message.deleteMany({
-            $or: [
-                { sender: userId },
-                { recipient: userId }
-            ]
-        });
+        await Notification.deleteMany({ user: userId });
         await Comment.deleteMany({ user: userId });
         await Task.deleteMany({ user: userId });
         await Project.deleteMany({ owner: userId });
