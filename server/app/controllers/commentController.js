@@ -3,13 +3,14 @@ const Task = require('../models/Task');
 const { tryCatchHttpUtil } = require("../utils/tryCatchUtils");
 const { findProjectForUser } = require('../helpers/projectAccessHelper');
 const { ErrorResponse } = require('../responses/ErrorResponse');
+const { notify } = require('../helpers/notificationHelper');
 
 const USER_FIELDS = 'name photo nickname email';
 
 const findTaskProject = async (taskId, userId) => {
     const task = await Task.findById(taskId);
     if (!task) throw new ErrorResponse('Task not found', 404, 'NOT_FOUND');
-    return findProjectForUser(task.project, userId);
+    return { task, project: await findProjectForUser(task.project, userId) };
 };
 
 exports.getCommentsByTask = (req, res, next) => tryCatchHttpUtil(
@@ -22,12 +23,13 @@ exports.getCommentsByTask = (req, res, next) => tryCatchHttpUtil(
 
 exports.createComment = (req, res, next) => tryCatchHttpUtil(
     async () => {
-        await findTaskProject(req.body.task, req.user.id);
+        const { task } = await findTaskProject(req.body.task, req.user.id);
         const comment = await new Comment({
             content: req.body.content,
             task: req.body.task,
             user: req.user.id
         }).save();
+        notify({ user: task.user, actor: req.user.id, type: 'comment', project: task.project, task: task._id, title: task.title });
         return comment.populate('user', USER_FIELDS);
     },
     res, next, { method: 'POST', entity: 'Comment', created: true }
@@ -47,7 +49,7 @@ exports.deleteComment = (req, res, next) => tryCatchHttpUtil(
         const comment = await Comment.findById(req.params.id);
         if (!comment) return null;
         if (!comment.user.equals(req.user.id)) {
-            const project = await findTaskProject(comment.task, req.user.id);
+            const { project } = await findTaskProject(comment.task, req.user.id);
             if (!project.owner.equals(req.user.id))
                 throw new ErrorResponse('You can only delete your own comments', 403, 'FORBIDDEN');
         }

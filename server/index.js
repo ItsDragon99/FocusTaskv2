@@ -1,6 +1,7 @@
 const express = require('express')
 const app = express()
 const { connectToDatabase } = require('./app/config/db')
+const { startReminderJob } = require('./app/jobs/reminderJob')
 const API_ROUTES = require("./app/routes/api/indexRoutes")
 const cors = require('cors')
 const cookies = require('cookie-parser')
@@ -24,6 +25,7 @@ app.use(cors())
 //* For accessing the public folder
 app.use('/public', express.static(path.join(__dirname, 'public')));
 connectToDatabase();
+startReminderJob();
 app.use("/api/v1", API_ROUTES)
 //* In this part of the code, we are setting up the Express application to use various routes for handling different API endpoints.
 app.use(errorMiddleware)

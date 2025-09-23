@@ -1,4 +1,5 @@
 const Invitation = require('../models/Invitation');
+const { notify } = require('./notificationHelper');
 
 const inviteUsers = async (project, inviterId, userIds = []) => {
     const team = [project.owner, ...project.members].map(String);
@@ -12,9 +13,13 @@ const inviteUsers = async (project, inviterId, userIds = []) => {
     }).distinct('invitee')).map(String);
 
     const invitees = candidates.filter(id => !alreadyInvited.includes(id));
-    return Invitation.insertMany(
+    const invitations = await Invitation.insertMany(
         invitees.map(invitee => ({ project: project._id, inviter: inviterId, invitee }))
     );
+    notify(invitees.map(user => ({
+        user, actor: inviterId, type: 'invitation', project: project._id, title: project.name
+    })));
+    return invitations;
 };
 
 module.exports = { inviteUsers };
