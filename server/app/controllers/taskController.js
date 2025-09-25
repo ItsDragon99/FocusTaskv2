@@ -61,7 +61,9 @@ exports.getAllMyTasks = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.user
-            return Task.find({ user: id });
+            return Task.find({ user: id })
+                .sort('due_date')
+                .populate('project', 'name image');
         },
         res, next, meta = {
             method: 'GET/BY_USER',

@@ -73,7 +73,7 @@
           </template>
 
           <template v-slot:item-list>
-            <SidebarItem text="Tareas">
+            <SidebarItem text="Tareas" :to="{ name: 'workspace-tasks' }">
               <TasksIcon />
             </SidebarItem>
 
