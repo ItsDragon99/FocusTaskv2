@@ -41,6 +41,10 @@
                             </select>
                         </label>
                     </div>
+                    <label class="block text-sm">
+                        <span class="font-medium">Recordatorio</span>
+                        <input v-model="form.remindAt" type="datetime-local" :class="field" />
+                    </label>
                     <div class="flex justify-between gap-2">
                         <Button mode="destroy" :action="remove">Eliminar</Button>
                         <Button mode="primary" type="submit">Guardar</Button>
@@ -116,6 +120,13 @@ const props = defineProps({
 });
 const emit = defineEmits(['close', 'updated', 'deleted']);
 
+function toLocalInput(date) {
+    if (!date) return '';
+    const local = new Date(date);
+    local.setMinutes(local.getMinutes() - local.getTimezoneOffset());
+    return local.toISOString().slice(0, 16);
+}
+
 const field = 'mt-1 w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#246FE0]';
 const me = useUserStore().getUser;
 
@@ -126,6 +137,7 @@ const form = reactive({
     priority: props.task.priority ?? 'medium',
     due_date: props.task.due_date ? new Date(props.task.due_date).toLocaleDateString('en-CA') : '',
     user: props.task.user?._id ?? props.task.user,
+    remindAt: toLocalInput(props.task.remindAt),
 });
 const comments = ref([]);
 const attachments = ref([]);
@@ -149,6 +161,7 @@ const save = async () => {
         ...form,
         description: form.description || undefined,
         due_date: new Date(`${form.due_date}T12:00:00`).toISOString(),
+        remindAt: form.remindAt ? new Date(form.remindAt).toISOString() : null,
     };
     if (!await updateTaskService({ _id: props.task._id, ...changes })) return;
     emit('updated', {

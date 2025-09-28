@@ -6,9 +6,10 @@
             <p>
                 <slot></slot>
             </p>
-            <p>
+            <p class="flex-1">
                 {{ text }}
             </p>
+            <span v-if="badge" class="rounded-full bg-[#246FE0] px-2 text-xs font-semibold text-white">{{ badge }}</span>
         </router-link>
     </li>
 </template>
@@ -26,6 +27,10 @@ export default {
         text: {
             type: String,
             required: true,
+        },
+        badge: {
+            type: Number,
+            default: 0,
         },
         isButton: {
             type: Boolean,
