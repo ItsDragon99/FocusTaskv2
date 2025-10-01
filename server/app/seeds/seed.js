@@ -4,6 +4,8 @@ const User = require('../models/User');
 const Project = require('../models/Project');
 const Task = require('../models/Task');
 const Comment = require('../models/Comment');
+const Invitation = require('../models/Invitation');
+const Notification = require('../models/Notification');
 const { USER_MOCKS } = require('./mocks/userMocks.json');
 const { PROJECTS_MOCKS } = require('./mocks/projectMocks.json');
 const { TASKS_MOCKS } = require('./mocks/taskMocks.json');
@@ -120,6 +122,24 @@ const seed = async () => {
         { content: DEMO_COMMENTS[(i + 1) % DEMO_COMMENTS.length], user: users[0]._id, task: task._id },
     ]));
     console.log(`demo tasks: ${demoTasks.length}`);
+
+    const demoId = users[0]._id;
+    const hoursAgo = (hours) => new Date(Date.now() - hours * 3600 * 1000);
+    const mine = demoTasks.filter(task => task.user.equals(demoId) && task.status !== 'completed');
+    const invitingProject = projects.find(project =>
+        !project.owner.equals(demoId) && !project.members.some(member => member.equals(demoId)));
+    await Invitation.create({ project: invitingProject._id, inviter: invitingProject.owner, invitee: demoId });
+    await Notification.insertMany([
+        { type: 'invitation', actor: invitingProject.owner, project: invitingProject._id, title: invitingProject.name, createdAt: hoursAgo(1) },
+        ...mine.slice(0, 4).map((task, i) => ({
+            type: i % 2 ? 'comment' : 'assigned',
+            actor: demoProjects.find(project => project._id.equals(task.project)).members[0],
+            project: task.project, task: task._id, title: task.title,
+            read: i > 1, createdAt: hoursAgo(3 + i * 5)
+        })),
+    ].map(notification => ({ user: demoId, ...notification })));
+    // Fires a couple of minutes after seeding so the reminder flow can be seen live
+    await Task.updateOne({ _id: mine[0]._id }, { remindAt: new Date(Date.now() + 2 * 60 * 1000) });
 
     const taskById = new Map(tasks.map(task => [task.id, task]));
     const comments = await Comment.insertMany(COMMENTS_MOCKS.map(comment => {

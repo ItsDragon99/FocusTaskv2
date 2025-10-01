@@ -18,6 +18,10 @@ const TaskSchema = new Schema({
         type: Date,
         required: [true, "Task due date is required."]
     },
+    remindAt: {
+        type: Date,
+        required: false
+    },
     priority: {
         type: String,
         enum: ['low', 'medium', 'high'],
@@ -51,6 +55,8 @@ const TaskSchema = new Schema({
         }
     },
 }, { timestamps: true });
+
+TaskSchema.index({ remindAt: 1 }, { sparse: true });
 
 const Task = model('Task', TaskSchema);
 

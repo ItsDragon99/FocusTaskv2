@@ -27,6 +27,24 @@ export const workspaceRoutes = [
 
             },
             {
+                path: 'tasks',
+                name: 'workspace-tasks',
+                component: () => import('@/views/WorkSpace/Tools/Tasks.vue'),
+                meta: {
+                    title: "My Tasks",
+                    workSpacePath: "workspace-tasks",
+                }
+            },
+            {
+                path: 'inbox',
+                name: 'workspace-inbox',
+                component: () => import('@/views/WorkSpace/Tools/Inbox.vue'),
+                meta: {
+                    title: "Inbox",
+                    workSpacePath: "workspace-inbox",
+                }
+            },
+            {
                 path: 'account',
                 name: 'workspace-account',
                 component: () => import('@/views/WorkSpace/Account/Account.vue'),

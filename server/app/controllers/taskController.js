@@ -4,6 +4,7 @@ const { deleteTaskAttachments } = require('./attachmentController');
 const { ErrorResponse } = require('../responses/ErrorResponse');
 const { tryCatchHttpUtil } = require("../utils/tryCatchUtils")
 const { findProjectForUser } = require('../helpers/projectAccessHelper');
+const { notify } = require('../helpers/notificationHelper');
 
 const assertAssigneeInTeam = (project, assignee) => {
     if (!assignee) return;
@@ -11,6 +12,11 @@ const assertAssigneeInTeam = (project, assignee) => {
     if (!team.includes(String(assignee)))
         throw new ErrorResponse('The assignee must be a member of the project', 400, 'BAD_REQUEST');
 };
+
+const notifyAssignee = (task, actor) => notify({
+    user: task.user._id ?? task.user, actor, type: 'assigned',
+    project: task.project, task: task._id, title: task.title
+});
 
 const findTaskForUser = async (id, userId) => {
     const task = await Task.findById(id);
@@ -55,7 +61,9 @@ exports.getAllMyTasks = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.user
-            return Task.find({ user: id });
+            return Task.find({ user: id })
+                .sort('due_date')
+                .populate('project', 'name image');
         },
         res, next, meta = {
             method: 'GET/BY_USER',
@@ -71,6 +79,7 @@ exports.createTask = async (req, res, next) => {
             req.body.user ??= req.user.id;
             assertAssigneeInTeam(project, req.body.user);
             const task = await new Task(req.body).save();
+            notifyAssignee(task, req.user.id);
             return task.populate('user', 'name photo nickname email');
         },
         res, next, meta = {
@@ -89,11 +98,13 @@ exports.updateTask = async (req, res, next) => {
             delete req.body.project;
             if (req.body.user?._id) req.body.user = req.body.user._id;
             assertAssigneeInTeam(task.$locals.project, req.body.user);
-            return Task.findByIdAndUpdate(
+            const updated = await Task.findByIdAndUpdate(
                 id, req.body, {
                 new: true,
                 runValidators: true
             });
+            if (!updated.user.equals(task.user)) notifyAssignee(updated, req.user.id);
+            return updated;
         },
         res, next, meta = {
             method: 'PUT',

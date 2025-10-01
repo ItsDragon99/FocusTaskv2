@@ -73,7 +73,7 @@
           </template>
 
           <template v-slot:item-list>
-            <SidebarItem text="Tareas">
+            <SidebarItem text="Tareas" :to="{ name: 'workspace-tasks' }">
               <TasksIcon />
             </SidebarItem>
 
@@ -82,7 +82,7 @@
             </SidebarItem>
 
 
-            <SidebarItem text="Inbox">
+            <SidebarItem text="Inbox" :to="{ name: 'workspace-inbox' }" :badge="notifications.unread">
               <InboxIcon />
             </SidebarItem>
           </template>
@@ -136,6 +136,7 @@ import { HomeIcon, ProjecIcon, ToolsIcon, AccountIcon, InboxIcon, CalendarIcon, 
 
 import { useUserStore } from "@/stores/userStore";
 import { useProjectStore } from "@/stores/projectStore";
+import { useNotificationStore } from "@/stores/notificationStore";
 import NewProject from "../Projects/NewProject.vue";
 
 export default {
@@ -165,7 +166,9 @@ export default {
       projects = projectStore.getNameProjects;
     }
     const user = userStore.getUser;
-    return { user, projects };
+    const notifications = useNotificationStore();
+    notifications.start();
+    return { user, projects, notifications };
   },
   methods: {
     toggleSidebar() {
@@ -195,7 +198,8 @@ export default {
       window.addEventListener("scroll", this.handleScroll);
     }, 1000);
   },
-  beforeDestroy() {
+  beforeUnmount() {
+    this.notifications.stop();
     window.removeEventListener("resize", this.handleResize);
     window.removeEventListener("scroll", this.handleScroll);
   },

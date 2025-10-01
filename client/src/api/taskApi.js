@@ -8,7 +8,7 @@ export const getTaskByUUID = (uuid) =>
 export const getTasksByProject = (uuid) =>
     axios.get(`${TASK_ENDPOINT}/project/${uuid}`);
 
-export const getAllMyTasks = (uuid) =>
+export const getAllMyTasks = () =>
     axios.get(`${TASK_ENDPOINT}/user/my-tasks`);
 
 export const createTask = (task) =>
