@@ -2,6 +2,7 @@ const express = require('express')
 const app = express()
 const { connectToDatabase } = require('./app/config/db')
 const { startReminderJob } = require('./app/jobs/reminderJob')
+const { initSocket } = require('./app/realtime/socket')
 const API_ROUTES = require("./app/routes/api/indexRoutes")
 const cors = require('cors')
 const cookies = require('cookie-parser')
@@ -30,7 +31,7 @@ app.use("/api/v1", API_ROUTES)
 //* In this part of the code, we are setting up the Express application to use various routes for handling different API endpoints.
 app.use(errorMiddleware)
 
-app.listen(process.env.PORT, () => {
+const server = app.listen(process.env.PORT, () => {
     const networkInterfaces = os.networkInterfaces();
     const ip = Object.values(networkInterfaces)
         .flat()
@@ -40,3 +41,5 @@ app.listen(process.env.PORT, () => {
     console.log(`- http://localhost:${process.env.PORT}`);
     console.log(`- http://${ip}:${process.env.PORT}`);
 });
+
+initSocket(server);
