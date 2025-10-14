@@ -4,6 +4,7 @@ const router = Router();
 
 const { getProjectByUUID, createProject, deleteProject, updateProject, getMyProjects, removeMember } = require('../../controllers/projectController');
 const { authenticateToken } = require('../../middleware/authMiddleware');
+const { getProjectActivity } = require('../../controllers/activityController');
 
 
 /**
@@ -68,5 +69,12 @@ router.get('/user/my-projects', authenticateToken, getMyProjects)
  * @access Protected
  */
 router.delete('/:id/members/:userId', authenticateToken, removeMember);
+
+/**
+ * @route GET /api/v1/project/:id/activity?before=<ISO date>
+ * @desc Latest 30 activity entries of the project, older pages with before
+ * @access Protected (members)
+ */
+router.get('/:id/activity', authenticateToken, getProjectActivity);
 
 module.exports = router;

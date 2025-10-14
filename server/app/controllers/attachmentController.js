@@ -3,6 +3,7 @@ const Task = require('../models/Task');
 const { tryCatchHttpUtil } = require('../utils/tryCatchUtils');
 const { findProjectForUser } = require('../helpers/projectAccessHelper');
 const { ErrorResponse } = require('../responses/ErrorResponse');
+const { logActivity } = require('../helpers/activityHelper');
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
@@ -52,6 +53,7 @@ exports.uploadAttachment = (req, res, next) => tryCatchHttpUtil(
             req.pipe(upload).on('finish', resolve).on('error', reject);
             req.on('error', reject);
         });
+        logActivity({ project: task.project, actor: req.user.id, action: 'attachment.added', task: task._id, title: filename });
         return { _id: upload.id, filename, length: upload.length, metadata: upload.options.metadata };
     },
     res, next, { method: 'POST', entity: 'Attachment', created: true }

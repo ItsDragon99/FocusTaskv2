@@ -1,11 +1,13 @@
 const Project = require('../models/Project');
 const Task = require('../models/Task');
 const Invitation = require('../models/Invitation');
+const Activity = require('../models/Activity');
 const { findProjectForUser } = require('../helpers/projectAccessHelper');
 const { inviteUsers } = require('../helpers/invitationHelper');
 const { ErrorResponse } = require('../responses/ErrorResponse');
 const { tryCatchHttpUtil } = require("../utils/tryCatchUtils")
 const { saveImageHelper, deleteImageHelper } = require('../helpers/imageHelper');
+const { logActivity } = require('../helpers/activityHelper');
 
 exports.getProjectByUUID = async (req, res, next) => {
     return tryCatchHttpUtil(
@@ -112,6 +114,7 @@ exports.deleteProject = async (req, res, next) => {
             await findProjectForUser(id, req.user.id, { ownerOnly: true });
             await Task.deleteMany({ project: id });
             await Invitation.deleteMany({ project: id });
+            await Activity.deleteMany({ project: id });
             return Project.findByIdAndDelete(id);
         },
         res, next, meta = {
@@ -128,7 +131,11 @@ exports.removeMember = async (req, res, next) => {
             const project = await findProjectForUser(id, req.user.id, { ownerOnly: !leaving });
             if (project.owner.equals(userId))
                 throw new ErrorResponse('The owner cannot leave the project', 400, 'BAD_REQUEST');
-            return Project.findByIdAndUpdate(id, { $pull: { members: userId } }, { new: true });
+            const updated = await Project.findByIdAndUpdate(id, { $pull: { members: userId } }, { new: true });
+            logActivity(leaving
+                ? { project: id, actor: userId, action: 'member.left' }
+                : { project: id, actor: req.user.id, action: 'member.removed', target: userId });
+            return updated;
         },
         res, next, meta = {
             method: 'DELETE',

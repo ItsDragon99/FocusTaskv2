@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const Task = require('../models/Task');
 const Notification = require('../models/Notification');
+const Activity = require('../models/Activity');
 
 // Reopens the stream if it dies, e.g. when the replica set elects a new primary
 const watch = (model, pipeline, options, onChange) => {
@@ -25,6 +26,10 @@ const watchChanges = async (io) => {
 
     watch(Notification, [{ $match: { operationType: 'insert' } }], {}, ({ fullDocument }) => {
         io.to(`user:${fullDocument.user}`).emit('notification', { _id: fullDocument._id });
+    });
+
+    watch(Activity, [{ $match: { operationType: 'insert' } }], {}, ({ fullDocument }) => {
+        io.to(`project:${fullDocument.project}`).emit('activity', fullDocument);
     });
 };
 
