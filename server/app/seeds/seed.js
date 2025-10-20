@@ -6,6 +6,7 @@ const Task = require('../models/Task');
 const Comment = require('../models/Comment');
 const Invitation = require('../models/Invitation');
 const Notification = require('../models/Notification');
+const Activity = require('../models/Activity');
 const { USER_MOCKS } = require('./mocks/userMocks.json');
 const { PROJECTS_MOCKS } = require('./mocks/projectMocks.json');
 const { TASKS_MOCKS } = require('./mocks/taskMocks.json');
@@ -138,6 +139,23 @@ const seed = async () => {
             read: i > 1, createdAt: hoursAgo(3 + i * 5)
         })),
     ].map(notification => ({ user: demoId, ...notification })));
+    // A believable history: members join, tasks get created, moved and commented over two weeks
+    await Activity.insertMany(demoProjects.flatMap(project => {
+        const tasks = demoTasks.filter(task => task.project.equals(project._id));
+        const at = (days, hours = 0) => hoursAgo(days * 24 + hours);
+        return [
+            ...project.members.map((actor, i) => ({ project: project._id, actor, action: 'member.joined', createdAt: at(15, i) })),
+            ...tasks.flatMap((task, i) => [
+                { project: project._id, actor: demoId, action: 'task.created', task: task._id, title: task.title, createdAt: at(14 - i) },
+                ...(task.status === 'pending' ? [] : [{
+                    project: project._id, actor: task.user, action: 'task.moved', task: task._id, title: task.title,
+                    from: 'pending', to: task.status, createdAt: at(Math.max(1, 10 - i), 3)
+                }]),
+                ...(i < 6 ? [{ project: project._id, actor: task.user, action: 'comment.created', task: task._id, title: task.title, createdAt: at(Math.max(1, 8 - i), 5) }] : []),
+            ]),
+        ];
+    }));
+
     // Fires a couple of minutes after seeding so the reminder flow can be seen live
     await Task.updateOne({ _id: mine[0]._id }, { remindAt: new Date(Date.now() + 2 * 60 * 1000) });
 
