@@ -2,6 +2,8 @@ const express = require('express')
 const app = express()
 const { connectToDatabase } = require('./app/config/db')
 const { startReminderJob } = require('./app/jobs/reminderJob')
+const { initSocket } = require('./app/realtime/socket')
+const { watchChanges } = require('./app/realtime/changeStreams')
 const API_ROUTES = require("./app/routes/api/indexRoutes")
 const cors = require('cors')
 const cookies = require('cookie-parser')
@@ -24,13 +26,13 @@ app.use(cors())
 // app.use(cors(corsOptions));
 //* For accessing the public folder
 app.use('/public', express.static(path.join(__dirname, 'public')));
-connectToDatabase();
+const ready = connectToDatabase();
 startReminderJob();
 app.use("/api/v1", API_ROUTES)
 //* In this part of the code, we are setting up the Express application to use various routes for handling different API endpoints.
 app.use(errorMiddleware)
 
-app.listen(process.env.PORT, () => {
+const server = app.listen(process.env.PORT, () => {
     const networkInterfaces = os.networkInterfaces();
     const ip = Object.values(networkInterfaces)
         .flat()
@@ -40,3 +42,6 @@ app.listen(process.env.PORT, () => {
     console.log(`- http://localhost:${process.env.PORT}`);
     console.log(`- http://${ip}:${process.env.PORT}`);
 });
+
+const io = initSocket(server);
+ready.then(() => watchChanges(io));

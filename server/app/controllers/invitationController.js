@@ -4,6 +4,7 @@ const Project = require('../models/Project');
 const { tryCatchHttpUtil } = require('../utils/tryCatchUtils');
 const { findProjectForUser } = require('../helpers/projectAccessHelper');
 const { inviteUsers } = require('../helpers/invitationHelper');
+const { logActivity } = require('../helpers/activityHelper');
 const { ErrorResponse } = require('../responses/ErrorResponse');
 
 const USER_FIELDS = 'name photo nickname email';
@@ -47,7 +48,7 @@ exports.getProjectInvitations = (req, res, next) => tryCatchHttpUtil(
 exports.acceptInvitation = (req, res, next) => tryCatchHttpUtil(
     async () => {
         // Both writes succeed or neither does
-        return mongoose.connection.transaction(async (session) => {
+        const accepted = await mongoose.connection.transaction(async (session) => {
             const invitation = await Invitation.findOneAndUpdate(
                 { _id: req.params.id, invitee: req.user.id, status: 'pending', expiresAt: { $gt: new Date() } },
                 { status: 'accepted' },
@@ -61,6 +62,8 @@ exports.acceptInvitation = (req, res, next) => tryCatchHttpUtil(
             );
             return invitation;
         });
+        logActivity({ project: accepted.project, actor: req.user.id, action: 'member.joined' });
+        return accepted;
     },
     res, next, { method: 'POST', entity: 'Invitation' }
 );

@@ -3,8 +3,7 @@ import {
     getNotificationsService, markAsReadService, markAllAsReadService
 } from "@/services/notificationService";
 import { notificationText } from "@/helpers/notificationText";
-
-const POLL_MS = 60_000;
+import { socket } from "@/realtime/socket";
 
 const showInBrowser = (notification) => {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
@@ -15,7 +14,7 @@ export const useNotificationStore = defineStore('notification', {
     state: () => ({
         items: [],
         loaded: false,
-        timer: null,
+        listening: false,
     }),
     getters: {
         unread: (state) => state.items.filter(n => !n.read).length,
@@ -32,12 +31,18 @@ export const useNotificationStore = defineStore('notification', {
             this.loaded = true;
         },
         start() {
-            if (this.timer) return;
+            if (this.listening) return;
+            this.listening = true;
             this.fetch();
-            this.timer = setInterval(() => this.fetch(), POLL_MS);
+            // The event only says something changed; fetching keeps the actor populated
+            socket.on('notification', this.fetch);
+            socket.on('connect', this.fetch);
+            socket.connect();
         },
         stop() {
-            clearInterval(this.timer);
+            socket.off('notification', this.fetch);
+            socket.off('connect', this.fetch);
+            socket.disconnect();
             this.$reset();
         },
         async markRead(notification) {

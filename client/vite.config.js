@@ -23,6 +23,10 @@ export default defineConfig({
         target: isDocker ? 'http://backend:3000' : 'http://localhost:3000',
         changeOrigin: true,
       },
+      '/socket.io': {
+        target: isDocker ? 'http://backend:3000' : 'http://localhost:3000',
+        ws: true,
+      },
     },
   },
 })

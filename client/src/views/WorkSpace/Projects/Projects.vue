@@ -47,6 +47,7 @@
       </div>
 
       <TodoList :project="project" :isOwner="isOwner" />
+      <ActivityFeed :project="project" />
     </div>
   </div>
 </template>
@@ -57,6 +58,7 @@ import { useRouter } from "vue-router";
 import { useUserStore } from "@/stores/userStore";
 import MembersBar from "../components/Projects/MembersBar.vue";
 import TodoList from "../components/Tasks/TodoList.vue";
+import ActivityFeed from "../components/Projects/ActivityFeed.vue";
 import Avatar from "../components/User/Avatar.vue";
 import { isColor } from "@/helpers/randomColor";
 import NewProject from "../components/Projects/NewProject.vue";
@@ -70,6 +72,7 @@ export default {
     Button,
     MembersBar,
     TodoList,
+    ActivityFeed,
     Avatar,
     NewProject,
     ModalWarning

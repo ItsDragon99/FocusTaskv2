@@ -11,6 +11,7 @@ const Task = require('./Task');
 const Comment = require('./Comment');
 const Notification = require('./Notification');
 const Invitation = require('./Invitation');
+const Activity = require('./Activity');
 
 
 const UserSchema = new Schema({
@@ -111,6 +112,7 @@ UserSchema.pre("findOneAndDelete", async function (next) {
         await Project.deleteMany({ owner: userId });
         await Project.updateMany({ members: userId }, { $pull: { members: userId } });
         await Invitation.deleteMany({ $or: [{ inviter: userId }, { invitee: userId }] });
+        await Activity.deleteMany({ actor: userId });
     });
     if (error) return next(error);
     next();

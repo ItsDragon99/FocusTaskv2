@@ -5,6 +5,7 @@ const { ErrorResponse } = require('../responses/ErrorResponse');
 const { tryCatchHttpUtil } = require("../utils/tryCatchUtils")
 const { findProjectForUser } = require('../helpers/projectAccessHelper');
 const { notify } = require('../helpers/notificationHelper');
+const { logActivity } = require('../helpers/activityHelper');
 
 const assertAssigneeInTeam = (project, assignee) => {
     if (!assignee) return;
@@ -80,6 +81,7 @@ exports.createTask = async (req, res, next) => {
             assertAssigneeInTeam(project, req.body.user);
             const task = await new Task(req.body).save();
             notifyAssignee(task, req.user.id);
+            logActivity({ project: task.project, actor: req.user.id, action: 'task.created', task: task._id, title: task.title });
             return task.populate('user', 'name photo nickname email');
         },
         res, next, meta = {
@@ -104,6 +106,12 @@ exports.updateTask = async (req, res, next) => {
                 runValidators: true
             });
             if (!updated.user.equals(task.user)) notifyAssignee(updated, req.user.id);
+            const moved = updated.status !== task.status;
+            logActivity({
+                project: task.project, actor: req.user.id, task: task._id, title: updated.title,
+                action: moved ? 'task.moved' : 'task.updated',
+                ...(moved && { from: task.status, to: updated.status })
+            });
             return updated;
         },
         res, next, meta = {
@@ -117,9 +125,11 @@ exports.deleteTask = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.params;
-            if (!await findTaskForUser(id, req.user.id)) return null;
+            const task = await findTaskForUser(id, req.user.id);
+            if (!task) return null;
             await Comment.deleteMany({ task: id });
             await deleteTaskAttachments(id);
+            logActivity({ project: task.project, actor: req.user.id, action: 'task.deleted', title: task.title });
             return Task.findByIdAndDelete(id);
         },
         res, next, meta = {

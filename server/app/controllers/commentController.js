@@ -4,6 +4,7 @@ const { tryCatchHttpUtil } = require("../utils/tryCatchUtils");
 const { findProjectForUser } = require('../helpers/projectAccessHelper');
 const { ErrorResponse } = require('../responses/ErrorResponse');
 const { notify } = require('../helpers/notificationHelper');
+const { logActivity } = require('../helpers/activityHelper');
 
 const USER_FIELDS = 'name photo nickname email';
 
@@ -29,6 +30,7 @@ exports.createComment = (req, res, next) => tryCatchHttpUtil(
             task: req.body.task,
             user: req.user.id
         }).save();
+        logActivity({ project: task.project, actor: req.user.id, action: 'comment.created', task: task._id, title: task.title });
         notify({ user: task.user, actor: req.user.id, type: 'comment', project: task.project, task: task._id, title: task.title });
         return comment.populate('user', USER_FIELDS);
     },
