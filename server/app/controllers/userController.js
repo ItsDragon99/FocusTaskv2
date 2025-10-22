@@ -29,7 +29,7 @@ exports.updateUser = async (req, res, next) => {
         async () => {
             assertSelf(req);
             const id = req.params.id;
-            delete req.body.password;
+            ['password', 'plan', 'stripeCustomerId', 'subscription'].forEach(field => delete req.body[field]);
             const photo = req.body.photo ?? null;
             let imagePath = null;
             if (photo && photo.includes('data:image')) {

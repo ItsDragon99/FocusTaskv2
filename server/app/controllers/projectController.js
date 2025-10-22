@@ -11,6 +11,7 @@ const { ErrorResponse } = require('../responses/ErrorResponse');
 const { tryCatchHttpUtil } = require("../utils/tryCatchUtils")
 const { saveImageHelper, deleteImageHelper } = require('../helpers/imageHelper');
 const { logActivity } = require('../helpers/activityHelper');
+const { assertCanCreateProject, assertTeamRoom } = require('../helpers/planHelper');
 
 exports.getProjectByUUID = async (req, res, next) => {
     return tryCatchHttpUtil(
@@ -54,6 +55,10 @@ exports.getMyProjects = async (req, res, next) => {
 exports.createProject = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
+            await assertCanCreateProject(req.user.id);
+            const newMembers = new Set((req.body.members ?? []).map(String));
+            newMembers.delete(String(req.user.id));
+            await assertTeamRoom({ owner: req.user.id, members: [], _id: null }, newMembers.size);
             const image = req.body.image ?? null;
             let imagePath = null;
             if (image && image.includes('data:image')) {

@@ -67,6 +67,22 @@ const UserSchema = new Schema({
             "Please provide a valid URL for the photo."
         ]
     },
+    // Only the Stripe webhook writes these
+    plan: {
+        type: String,
+        enum: ['free', 'pro'],
+        default: 'free'
+    },
+    stripeCustomerId: {
+        type: String,
+        index: { unique: true, sparse: true }
+    },
+    subscription: {
+        id: String,
+        status: String,
+        currentPeriodEnd: Date,
+        cancelAtPeriodEnd: Boolean
+    },
 }, {
     timestamps: true,
     toJSON: {
