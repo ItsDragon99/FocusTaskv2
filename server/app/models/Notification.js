@@ -4,7 +4,7 @@ const NotificationSchema = new Schema({
     user: { type: Types.ObjectId, ref: 'User', required: true },
     type: {
         type: String,
-        enum: ['reminder', 'assigned', 'comment', 'invitation'],
+        enum: ['reminder', 'assigned', 'comment', 'invitation', 'billing'],
         required: true
     },
     actor: { type: Types.ObjectId, ref: 'User' },
