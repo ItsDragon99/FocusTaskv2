@@ -15,25 +15,12 @@
                     Elige el plan que mejor se adapte a ti
                 </p>
 
-                <label class="inline-flex items-center justify-center cursor-pointer">
-                    <input type="checkbox" v-model="isAnual" class="sr-only peer">
-                    <span class="text-xl md:text-2xl dark:text-gray-300">Mensual</span>
-                    <div class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 
-                            peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer 
-                            dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full
-                             peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px]
-                              after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all
-                               dark:border-gray-600 peer-checked:bg-blue-600
-                               mx-10">
-                    </div>
-                    <span class="text-xl md:text-2xl dark:text-gray-300">Anual</span>
-                </label>
 
             </div>
 
             <div class="flex flex-wrap items-stretch -mx-4">
 
-                <div class="flex w-full mb-8 sm:px-4 md:w-1/2 lg:w-1/3 lg:mb-0" 
+                <div class="flex w-full mb-8 sm:px-4 md:w-1/2 lg:mb-0" 
                 :class="[
                     plan.name === 'Pro' ? 'text-white dark:text-gray-300' : 'text-black dark:text-gray-300'
                 ]" v-for="plan in plans" :key="plan.name">
@@ -44,9 +31,8 @@
                         <div class="space-y-2">
                             <h4 class="text-2xl font-bold">{{ plan.name }}</h4>
                             <p class="flex items-center text-6xl font-bold">
-                                ${{ getPrice(plan.price) }}
-                                <span class="text-xl ml-2 font-semibold" v-if="!isAnual">/mes</span>
-                                <span v-else class="text-xl ml-2 font-semibold">/año</span>
+                                MX${{ plan.price }}
+                                <span class="text-xl ml-2 font-semibold">/mes</span>
                             </p>
                         </div>
 
@@ -85,13 +71,12 @@
 
                         </ul>
 
-                        <button type="button"
+                        <router-link :to="{ name: 'signup' }"
                             class="inline-block px-5 py-3 font-semibold tracking-wider text-center rounded transition-transform duration-300 transform hover:scale-105" :class="[
                                 plan.name === 'Pro' ? 'text-[#1D4ED8] bg-white dark:bg-gray-300' : 'bg-[#1D4ED8] text-white dark:bg-[#4a90e2]'
                             ]">
-                            Get
-                            Started
-                        </button>
+                            {{ plan.price ? 'Empezar con Pro' : 'Empezar gratis' }}
+                        </router-link>
 
                     </div>
                 </div>
@@ -108,71 +93,30 @@
 export default {
     data() {
         return {
-            isAnual: false,
             benefits: [
-                'Crear y gestionar tareas',
-                'Recordatorios básicos',
-                'Integración con Google Calendar',
-                'Recordatorios avanzados',
-                'Colaboración en equipo',
+                'Tablero, recordatorios e inbox',
+                'Colaboración en tiempo real',
+                'Adjuntos y comentarios',
+                'Hasta 3 proyectos propios',
+                'Equipos de hasta 5 personas',
                 'Proyectos ilimitados',
-                'Análisis de progreso',
-                'Soporte prioritario'
+                'Equipos sin límite',
             ],
             plans: [
                 {
-                    name: 'Basico',
-                    subtitle: 'Acceso a funcionalidades básicas para usuarios casuales. Ideal para quienes buscan una solución simple.',
+                    name: 'Free',
+                    subtitle: 'Todo lo necesario para organizarte tú y un equipo pequeño.',
                     price: 0,
-                    benefitsEnabled: {
-                        0: true,
-                        1: true,
-                        2: false,
-                        3: false,
-                        4: false,
-                        5: false,
-                        6: false,
-                        7: false
-                    }
+                    benefitsEnabled: { 0: true, 1: true, 2: true, 3: true, 4: true, 5: false, 6: false }
                 },
                 {
                     name: 'Pro',
-                    subtitle: 'Para usuarios que necesitan más funcionalidades. Ideal para profesionales que buscan más herramientas.',
-                    price: 25,
-                    benefitsEnabled: {
-                        0: true,
-                        1: true,
-                        2: true,
-                        3: true,
-                        4: true,
-                        5: true,
-                        6: true,
-                        7: false
-                    }
-                },
-                {
-                    name: 'Empresa',
-                    subtitle: 'Ideal para equipos y empresas que necesitan una gestión integral de proyectos.',
-                    price: 100,
-                    benefitsEnabled: {
-                        0: true,
-                        1: true,
-                        2: true,
-                        3: true,
-                        4: true,
-                        5: true,
-                        6: true,
-                        7: true
-                    }
+                    subtitle: 'Para equipos que crecen. Se paga con Stripe y se cancela cuando quieras.',
+                    price: 99,
+                    benefitsEnabled: { 0: true, 1: true, 2: true, 5: true, 6: true }
                 }
             ]
         };
-    },
-    methods:{
-        getPrice(actualPrice){
-            return !this.isAnual ? actualPrice : actualPrice*12;
-        }
     }
-
 }
 </script>
