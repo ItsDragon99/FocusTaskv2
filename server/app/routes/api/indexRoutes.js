@@ -7,6 +7,7 @@ const PROJECT_ROUTE = require('./projectRoutes')
 const AUTH_ROUTE = require('./authRoutes')
 const INVITATION_ROUTE = require('./invitationRoutes')
 const NOTIFICATION_ROUTE = require('./notificationRoutes')
+const PAYMENT_ROUTE = require('./paymentRoutes')
 
 
 router.use('/task', TASK_ROUTE)
@@ -16,5 +17,6 @@ router.use('/project', PROJECT_ROUTE);
 router.use('/auth', AUTH_ROUTE);
 router.use('/invitation', INVITATION_ROUTE);
 router.use('/notification', NOTIFICATION_ROUTE);
+router.use('/payments', PAYMENT_ROUTE);
 
 module.exports = router;

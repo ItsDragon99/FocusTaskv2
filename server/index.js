@@ -4,6 +4,7 @@ const { connectToDatabase } = require('./app/config/db')
 const { startReminderJob } = require('./app/jobs/reminderJob')
 const { initSocket } = require('./app/realtime/socket')
 const { watchChanges } = require('./app/realtime/changeStreams')
+const { stripeWebhook } = require('./app/controllers/paymentController')
 const API_ROUTES = require("./app/routes/api/indexRoutes")
 const cors = require('cors')
 const cookies = require('cookie-parser')
@@ -18,6 +19,8 @@ const { errorMiddleware } = require('./app/middleware/errorMiddleware')
 const path = require('path')
 const os = require('os');
 
+// Before express.json: Stripe signs the raw body
+app.post('/api/v1/payments/webhook', express.raw({ type: 'application/json' }), stripeWebhook);
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 

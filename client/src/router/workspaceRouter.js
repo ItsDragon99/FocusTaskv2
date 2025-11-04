@@ -45,6 +45,15 @@ export const workspaceRoutes = [
                 }
             },
             {
+                path: 'subscription',
+                name: 'workspace-subscription',
+                component: () => import('@/views/WorkSpace/Account/Suscription.vue'),
+                meta: {
+                    title: "Subscription",
+                    workSpacePath: "workspace-subscription",
+                }
+            },
+            {
                 path: 'account',
                 name: 'workspace-account',
                 component: () => import('@/views/WorkSpace/Account/Account.vue'),

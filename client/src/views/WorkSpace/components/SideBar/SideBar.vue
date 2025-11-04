@@ -57,7 +57,7 @@
 
             </SidebarItem>
 
-            <div v-if="projects.length < 3">
+            <div v-if="canCreateProject">
               <NewProject />
             </div>
 
@@ -101,7 +101,7 @@
               <MyAccountIcon />
             </SidebarItem>
 
-            <SidebarItem text="Suscripción">
+            <SidebarItem text="Suscripción" :to="{ name: 'workspace-subscription' }">
               <SuscriptionIcon />
             </SidebarItem>
 
@@ -138,6 +138,7 @@ import { useUserStore } from "@/stores/userStore";
 import { useProjectStore } from "@/stores/projectStore";
 import { useNotificationStore } from "@/stores/notificationStore";
 import NewProject from "../Projects/NewProject.vue";
+import { computed } from "vue";
 
 export default {
   components: {
@@ -168,7 +169,9 @@ export default {
     const user = userStore.getUser;
     const notifications = useNotificationStore();
     notifications.start();
-    return { user, projects, notifications };
+    const canCreateProject = computed(() => userStore.getUser.plan === 'pro'
+      || projectStore.projects.filter(p => (p.owner?._id ?? p.owner) === userStore.getUser.id).length < 3);
+    return { user, projects, notifications, canCreateProject };
   },
   methods: {
     toggleSidebar() {

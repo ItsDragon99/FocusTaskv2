@@ -1,5 +1,6 @@
 const Invitation = require('../models/Invitation');
 const { notify } = require('./notificationHelper');
+const { assertTeamRoom } = require('./planHelper');
 
 const inviteUsers = async (project, inviterId, userIds = []) => {
     const team = [project.owner, ...project.members].map(String);
@@ -13,6 +14,7 @@ const inviteUsers = async (project, inviterId, userIds = []) => {
     }).distinct('invitee')).map(String);
 
     const invitees = candidates.filter(id => !alreadyInvited.includes(id));
+    await assertTeamRoom(project, invitees.length);
     const invitations = await Invitation.insertMany(
         invitees.map(invitee => ({ project: project._id, inviter: inviterId, invitee }))
     );

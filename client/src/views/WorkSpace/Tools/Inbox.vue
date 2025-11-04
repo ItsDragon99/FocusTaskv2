@@ -45,7 +45,7 @@ import PendingInvitations from '../components/Invitations/PendingInvitations.vue
 import { useNotificationStore } from '@/stores/notificationStore';
 import { notificationText } from '@/helpers/notificationText';
 
-const LABELS = { reminder: 'Recordatorio', assigned: 'Asignada', comment: 'Comentario', invitation: 'Invitación' };
+const LABELS = { reminder: 'Recordatorio', assigned: 'Asignada', comment: 'Comentario', invitation: 'Invitación', billing: 'Pago' };
 
 const store = useNotificationStore();
 const router = useRouter();
@@ -57,6 +57,7 @@ const askPermission = async () => {
 
 const open = async (item) => {
     await store.markRead(item);
+    if (item.type === 'billing') return router.push({ name: 'workspace-subscription' });
     if (item.type !== 'invitation' && item.project)
         router.push({ name: 'workspace-project', params: { projectId: item.project } });
 };

@@ -49,9 +49,27 @@ services:
       retries: 20
       start_period: 10s
 
+  # Forwards test webhooks to the backend: docker compose --profile payments up
+  # Log in once first, see the README
+  stripe:
+    image: stripe/stripe-cli:v1.57.0
+    profiles: ["payments"]
+    command: >
+      listen
+      --events checkout.session.completed,customer.subscription.updated,customer.subscription.deleted,invoice.payment_failed
+      --forward-to backend:3000/api/v1/payments/webhook
+    volumes:
+      - stripe-config:/root/.config/stripe
+    networks:
+      - app-network
+    depends_on:
+      - backend
+
 networks:
   app-network:
     driver: bridge
 
 volumes:
   mongo-data:
+  stripe-config:
+    name: stripe-config
