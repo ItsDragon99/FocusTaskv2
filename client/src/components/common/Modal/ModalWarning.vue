@@ -1,30 +1,20 @@
 <template>
     <Modal :modalProps="modalProps" @closeModal="clearConfirmation">
         <template #trigger>
-            <Button @click="modalProps.show = true" mode="destroy" class="w-full">
+            <Button @click="modalProps.show = true" mode="dangerSubtle">
                 {{ modalProps.title }}
             </Button>
         </template>
 
         <template #content>
-            <div class="w-full flex flex-col gap-6">
-                <div class="text-center space-y-2">
-                    <p class="text-lg text-gray-700 dark:text-gray-300">
-                        ¿Estás seguro de que deseas eliminar este {{ modalProps.entity }}?
-                    </p>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">
-                        Esta acción no se puede deshacer.
-                    </p>
+            <div class="flex flex-col gap-6">
+                <div class="space-y-2">
+                    <p class="text-lg font-medium">{{ $t('confirm.delete', { entity: modalProps.entity }) }}</p>
+                    <p class="text-sm text-muted dark:text-muted-dark">{{ $t('confirm.irreversible') }}</p>
                 </div>
-
-                <div class="flex flex-col-reverse md:flex-row md:justify-end gap-3 md:gap-4">
-                    <Button mode="warning" class="w-full md:w-28 md:h-10" @click="clearConfirmation">
-                        Cancelar
-                    </Button>
-
-                    <Button mode="destroy" class="w-full md:w-28 md:h-10" @click="confirmDeletion">
-                        Eliminar
-                    </Button>
+                <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                    <Button mode="secondary" @click="clearConfirmation">{{ $t('common.cancel') }}</Button>
+                    <Button mode="destroy" @click="confirmDeletion">{{ $t('common.delete') }}</Button>
                 </div>
             </div>
         </template>

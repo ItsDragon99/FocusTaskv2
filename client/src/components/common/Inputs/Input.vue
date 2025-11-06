@@ -1,11 +1,12 @@
 <template>
   <div>
-    <label class="font-medium dark:text-gray-300">{{ labelValue }}</label>
-    <input :disabled="disabled" :type="type" :value="modelValue" :required="required"
-      @input="$emit('update:modelValue', $event.target.value)" :class="inputClasses + customClass"
+    <label v-if="labelValue" :for="id" class="mb-1 block text-sm font-semibold text-ink-soft dark:text-muted-dark">{{ labelValue }}</label>
+    <input :id="id" :disabled="disabled" :type="type" :value="modelValue" :required="required"
+      :aria-invalid="!!errorModelValue" :aria-describedby="errorModelValue ? `${id}-error` : undefined"
+      @input="$emit('update:modelValue', $event.target.value)" :class="[inputClasses, errorModelValue && '!border-alert']"
       :placeholder="placeholder" />
-    <p v-if="errorModelValue" class="text-red-500 dark:text-red-400 text-sm mt-1">
-      {{ errorModelValue }}
+    <p v-if="errorModelValue" :id="`${id}-error`" class="mt-1 text-sm font-medium text-alert dark:text-alert-light">
+      {{ $te(errorModelValue) ? $t(errorModelValue) : errorModelValue }}
     </p>
   </div>
 
@@ -52,25 +53,28 @@ export default {
   computed: {
     inputClasses() {
       const baseClasses =
-        'block w-full h-10 px-3 py-2 border rounded-lg transition-all duration-500 focus:ring focus:ring-blue-500 focus:outline-none text-black dark:text-white bg-gray-200 dark:bg-gray-800 border-gray-400 dark:border-gray-700 ';
+        'block w-full h-10 px-3 py-2 border-2 rounded focus:border-signal focus:bg-sheet dark:focus:bg-sheet-dark focus:outline-none text-ink placeholder:text-muted/70 dark:text-white bg-paper hover:border-[#C2CDDD] dark:bg-paper-dark border-rule dark:border-rule-dark dark:placeholder:text-muted-dark/70 ';
 
       const stylesByType = {
         text: 'text-base',
         password: 'text-base',
         email: 'text-base',
         number: 'text-base',
-        color: 'w-full p-1 cursor-pointer rounded-md',
+        color: 'w-full p-1 cursor-pointer',
         date: 'text-base',
         datetime: 'text-base',
         time: 'text-base',
         checkbox: 'checkbox-item peer hidden',
-        radio: 'w-20 h-auto text-blue-600 border-gray-400 rounded-full focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 cursor-pointer',
-        file: 'w-full flex items-center justify-center px-3 py-2 border rounded-lg cursor-pointer text-black dark:text-white bg-gray-300 dark:bg-gray-700  focus:ring-2 focus:ring-blue-500 focus:outline-none file:bg-gray-300 dark:file:bg-gray-700 file:text-black dark:file:text-white transition-all duration-200',
+        radio: 'w-20 h-auto accent-signal cursor-pointer',
+        file: '!h-auto py-1.5 text-sm cursor-pointer text-muted dark:text-muted-dark file:mr-3 file:rounded file:border-0 file:bg-rack file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-ink dark:file:bg-white/10 dark:file:text-white',
       };
 
-      const disabledClasses = this.disabled ? 'cursor-not-allowed opacity-50 hover:bg-gray-300 dark:hover:bg-gray-600' : '';
+      const disabledClasses = this.disabled ? 'cursor-not-allowed opacity-60' : '';
 
       return `${baseClasses} ${stylesByType[this.type] || stylesByType.text} ${disabledClasses} ${this.customClass}`;
+    },
+    id() {
+      return `field-${this.$.uid}`;
     },
   },
 

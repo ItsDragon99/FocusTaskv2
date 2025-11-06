@@ -1,8 +1,8 @@
 <template>
-  <div class="bg-gray-200 dark:bg-gray-900 min-h-screen">
+  <div class="min-h-screen bg-paper dark:bg-paper-dark">
 
     <Transition :name="$route.meta.transitionName || ''" mode="out-in">
-      <div class="page-wrapper bg-white dark:bg-black" :key="$route.fullPath">
+      <div class="page-wrapper" :key="$route.meta.transitionName ? `${$route.fullPath}#${pageVersion}` : $route.matched[0]?.path">
         <router-view />
       </div>
     </Transition>
@@ -20,6 +20,7 @@ import { useLoadingStore } from '@/stores/loadingStore';
 import LoadingPage from './components/common/Modal/ModalLoading.vue';
 import ModalError from './components/common/Modal/ModalError.vue';
 import { storeToRefs } from 'pinia';
+import { pageVersion } from '@/helpers/pageReplay';
 
 export default {
   components: {
@@ -33,6 +34,7 @@ export default {
     const { modalError } = storeToRefs(errorStore);
 
     return {
+      pageVersion,
       isLoading,
       modalError,
       clearError: errorStore.clearError,
@@ -40,14 +42,8 @@ export default {
   },
   watch: {
     $route(to) {
-      document.title = to.meta.title || 'Default Title';
+      document.title = to.meta.title ? `${to.meta.title} | FocusTask` : 'FocusTask';
     },
-  },
-  mounted() {
-    const darkModePreference = localStorage.getItem('dark') === 'true';
-    if (darkModePreference) {
-      document.documentElement.classList.add('dark');
-    }
   },
 };
 

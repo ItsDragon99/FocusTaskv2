@@ -1,0 +1,448 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "tasks": "Mis tareas",
+    "calendar": "Calendario",
+    "inbox": "Inbox",
+    "projects": "Proyectos",
+    "subscription": "Suscripción",
+    "proPlan": "Plan Pro",
+    "account": "Mi cuenta",
+    "logout": "Cerrar sesión",
+    "menu": "Menú",
+    "search": "Buscar",
+    "language": "Idioma",
+    "settings": "Ajustes",
+    "projectLimit": "Llegaste a 3 proyectos del plan Free. Pásate a Pro para crear más.",
+    "main": "Navegación principal",
+    "upgrade": "Mejorar a Pro",
+    "noProjects": "Aún no tienes proyectos.",
+    "breadcrumbs": "Ruta"
+  },
+  "status": {
+    "pending": "Pendientes",
+    "in-progress": "En progreso",
+    "completed": "Completadas"
+  },
+  "priority": {
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Baja"
+  },
+  "buckets": {
+    "overdue": "Vencidas",
+    "today": "Hoy",
+    "week": "Próximos 7 días",
+    "later": "Más adelante",
+    "completed": "Completadas"
+  },
+  "common": {
+    "noDate": "Sin fecha",
+    "someone": "Alguien",
+    "aMember": "un miembro",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "save": "Guardar",
+    "saveChanges": "Guardar cambios",
+    "loading": "Cargando"
+  },
+  "palette": {
+    "placeholder": "Busca tareas y proyectos, o escribe a dónde ir",
+    "goTo": "Ir a",
+    "tasks": "Tareas",
+    "projects": "Proyectos",
+    "empty": "Nada coincide con \"{query}\". Prueba con otra palabra del título.",
+    "help": "moverse, {enter} abrir, {esc} cerrar. En el tablero, {j} y {k} recorren las tareas."
+  },
+  "home": {
+    "hello": "Hola, {name}",
+    "summary": "Hoy no vence nada. | Tienes {n} tarea que atender. | Tienes {n} tareas que atender.",
+    "emptyBefore": "Nada vencido ni para hoy. Revisa",
+    "emptyAfter": "para ver lo que viene esta semana.",
+    "projects": "Tus proyectos",
+    "openForYou": "Nada abierto para ti | 1 tarea abierta para ti | {n} tareas abiertas para ti"
+  },
+  "myTasks": {
+    "subtitle": "Todo lo que tienes asignado en tus proyectos",
+    "empty": "No tienes tareas asignadas",
+    "reopen": "Reabrir",
+    "complete": "Completar"
+  },
+  "inbox": {
+    "unread": "{n} sin leer",
+    "enablePush": "Activar avisos del navegador",
+    "markAll": "Marcar todo como leído",
+    "activity": "Actividad",
+    "empty": "Aquí verás recordatorios, asignaciones, comentarios e invitaciones",
+    "types": {
+      "reminder": "Recordatorio",
+      "assigned": "Asignada",
+      "comment": "Comentario",
+      "invitation": "Invitación",
+      "billing": "Pago"
+    }
+  },
+  "notifications": {
+    "reminder": "Recordatorio: {title}",
+    "assigned": "{who} te asignó \"{title}\"",
+    "comment": "{who} comentó en \"{title}\"",
+    "invitation": "{who} te invitó a {title}",
+    "billing": "No pudimos cobrar {title}, revisa tu método de pago"
+  },
+  "activity": {
+    "task": {
+      "created": "creó \"{title}\"",
+      "updated": "editó \"{title}\"",
+      "moved": "movió \"{title}\" de {from} a {to}",
+      "deleted": "eliminó \"{title}\""
+    },
+    "comment": {
+      "created": "comentó en \"{title}\""
+    },
+    "attachment": {
+      "added": "adjuntó {title}"
+    },
+    "member": {
+      "joined": "se unió al proyecto",
+      "left": "salió del proyecto",
+      "removed": "quitó a {target} del proyecto"
+    }
+  },
+  "feed": {
+    "empty": "Aquí aparecerá lo que haga el equipo en el tablero",
+    "more": "Ver más"
+  },
+  "errors": {
+    "title": "No se pudo completar la acción",
+    "generic": "Algo falló de nuestro lado. Intenta de nuevo en un momento."
+  },
+  "confirm": {
+    "delete": "¿Seguro que quieres eliminar {entity}?",
+    "irreversible": "Esta acción no se puede deshacer."
+  },
+  "board": {
+    "title": "Tablero",
+    "online": "Viendo este proyecto ahora",
+    "strips": "{n} tareas | {n} tarea | {n} tareas",
+    "priorityTitle": "Prioridad {priority}",
+    "overdue": "vencidas | vencida | vencidas",
+    "now": "Ahora",
+    "dueMark": "Vence {when}: {title}",
+    "reminderMark": "Recordatorio {when}: {title}",
+    "overdueTask": "Vencida"
+  },
+  "quickAdd": {
+    "placeholder": "Nueva tarea... ej. Revisar PR mañana 5pm !alta {'@'}nickname",
+    "untitled": "Sin título",
+    "hint": "Enter crea la tarea",
+    "label": "Nueva tarea"
+  },
+  "drawer": {
+    "task": "Tarea",
+    "title": "Título",
+    "description": "Descripción",
+    "status": "Estado",
+    "priority": "Prioridad",
+    "due": "Fecha límite",
+    "assignee": "Asignado a",
+    "reminder": "Recordatorio",
+    "attachments": "Adjuntos ({n})",
+    "deleteFile": "Eliminar archivo",
+    "uploading": "Subiendo...",
+    "attach": "Adjuntar archivo (máx. 10 MB)",
+    "comments": "Comentarios ({n})",
+    "commentPlaceholder": "Escribe un comentario...",
+    "send": "Enviar"
+  },
+  "project": {
+    "team": "Equipo",
+    "owner": "Responsable",
+    "pendingInvite": "Invitación pendiente",
+    "cancelInvite": "Cancelar la invitación de {name}",
+    "alone": "Todavía trabajas solo en este proyecto",
+    "new": "Nuevo proyecto",
+    "edit": "Editar proyecto",
+    "create": "Crear proyecto",
+    "name": "Nombre del proyecto",
+    "namePlaceholder": "Ej. Lanzamiento de la app",
+    "descriptionPlaceholder": "Para qué es este proyecto",
+    "image": "Foto",
+    "invite": "Invitar miembros",
+    "searchMember": "Busca por nombre, correo o nickname",
+    "noUsers": "Nadie coincide con esa búsqueda",
+    "membersAndInvited": "Miembros e invitados",
+    "delete": "Eliminar proyecto",
+    "entity": "el proyecto {name}",
+    "leave": "Salir del proyecto",
+    "searchButton": "Buscar",
+    "add": "Agregar",
+    "removeInvite": "Quitar a {name}",
+    "saveFailed": "No se pudo guardar el proyecto. Revisa los campos e inténtalo de nuevo.",
+    "tabs": {
+      "board": "Tablero",
+      "activity": "Actividad"
+    }
+  },
+  "validation": {
+    "objectId": "El identificador no es válido",
+    "projectNameMin": "El nombre necesita al menos 5 caracteres",
+    "projectNameMax": "El nombre puede tener hasta 50 caracteres",
+    "projectDescriptionMin": "La descripción necesita al menos 10 caracteres",
+    "projectDescriptionMax": "La descripción puede tener hasta 250 caracteres",
+    "image": "Sube una imagen o pega una URL válida",
+    "uniqueMembers": "Cada miembro puede aparecer una sola vez",
+    "email": "Escribe un correo válido",
+    "passwordMin": "La contraseña necesita al menos 8 caracteres",
+    "nameMin": "El nombre necesita al menos 2 caracteres",
+    "nameMax": "El nombre puede tener hasta 50 caracteres",
+    "passwordMatch": "Las contraseñas no coinciden",
+    "biographyMax": "La biografía puede tener hasta 500 caracteres",
+    "color": "Elige un color válido",
+    "nicknameMin": "El nickname necesita al menos 5 caracteres",
+    "nicknameMax": "El nickname puede tener hasta 30 caracteres"
+  },
+  "auth": {
+    "loginTitle": "Inicia sesión",
+    "signupTitle": "Crea tu cuenta",
+    "email": "Correo",
+    "password": "Contraseña",
+    "repeatPassword": "Repite la contraseña",
+    "name": "Nombre",
+    "rememberEmail": "Recordar mi correo",
+    "login": "Iniciar sesión",
+    "signup": "Regístrate",
+    "createAccount": "Crear cuenta",
+    "noAccount": "¿No tienes una cuenta?",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "nickname": "Nickname",
+    "google": "Continuar con Google",
+    "loginLead": "Entra para ver el tablero de tu equipo.",
+    "signupLead": "Gratis para tres proyectos y equipos de cinco personas.",
+    "or": "o"
+  },
+  "account": {
+    "profile": "Perfil",
+    "edit": "Editar",
+    "stopEditing": "Dejar de editar",
+    "nicknamePlaceholder": "Tu nickname",
+    "namePlaceholder": "Nombre completo",
+    "biography": "Biografía",
+    "biographyPlaceholder": "Cuéntale a tu equipo quién eres",
+    "background": "Color de fondo",
+    "logout": {
+      "title": "Cerrar sesión",
+      "text": "Tu sesión termina en este navegador. Tus proyectos y tareas siguen guardados."
+    },
+    "deleteAccount": {
+      "title": "Eliminar cuenta",
+      "text": "Se eliminan tu cuenta, tus proyectos y todo lo que contienen. Esta acción no se puede deshacer."
+    },
+    "subtitle": "Así te ve tu equipo en tareas, comentarios e invitaciones.",
+    "photo": "Foto"
+  },
+  "invitations": {
+    "title": "Invitaciones",
+    "invitedYouTo": "te invitó a",
+    "expires": "Expira el {date}",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "empty": "Nadie te ha invitado a un proyecto todavía"
+  },
+  "billing": {
+    "testMode": "Pagos en modo de prueba de Stripe, usa la tarjeta 4242 4242 4242 4242",
+    "yourPlan": "Tu plan",
+    "perMonth": "al mes",
+    "upgrade": "Mejorar a Pro",
+    "manage": "Administrar suscripción",
+    "details": "Detalle",
+    "status": "Estado",
+    "endsOn": "Termina el {date}",
+    "renewsOn": "Se renueva el {date}",
+    "confirming": "Confirmando tu pago...",
+    "done": "¡Listo! Ya tienes FocusTask Pro.",
+    "processing": "El pago se está procesando, recarga en unos segundos.",
+    "canceled": "Cancelaste el pago, sigues en el plan Free.",
+    "statuses": {
+      "active": "Activa",
+      "trialing": "En prueba",
+      "past_due": "Pago pendiente",
+      "canceled": "Cancelada",
+      "incomplete": "Incompleta",
+      "unpaid": "Sin pagar"
+    },
+    "features": {
+      "free": [
+        "3 proyectos propios",
+        "Equipos de hasta 5 personas",
+        "Tablero, recordatorios e inbox",
+        "Colaboración en tiempo real"
+      ],
+      "pro": [
+        "Proyectos ilimitados",
+        "Equipos sin límite",
+        "Todo lo del plan Free",
+        "Cancela cuando quieras desde el portal"
+      ]
+    }
+  },
+  "calendar": {
+    "subtitle": "Tus tareas por fecha límite. Arrastra una para cambiar el día."
+  },
+  "landing": {
+    "nav": {
+      "features": "Funciones",
+      "about": "Acerca de",
+      "prices": "Precios"
+    },
+    "hero": {
+      "line1": "Todo el equipo,",
+      "line2": "en el mismo tablero.",
+      "lead": "FocusTask junta tareas, fechas y responsables en un tablero que se actualiza solo. Sin recargar y sin preguntar quién lleva qué.",
+      "primary": "Crear cuenta gratis",
+      "secondary": "Ver planes",
+      "demo": {
+        "t1": "Cerrar el checklist de lanzamiento",
+        "d1": "Faltan pruebas de pago y el correo de bienvenida",
+        "t2": "Revisar el copy de precios",
+        "t3": "Migrar imágenes al CDN",
+        "d3": "Solo las portadas de proyectos",
+        "t4": "Preparar la demo del sprint",
+        "t5": "Definir el plan de soporte",
+        "t6": "Escribir los correos de bienvenida"
+      },
+      "window": "Vista previa del tablero de un proyecto",
+      "projects": {
+        "a": "Lanzamiento",
+        "b": "Marketing",
+        "c": "Soporte"
+      }
+    },
+    "features": {
+      "title": "Lo que hace FocusTask",
+      "lead": "Un tablero para equipos pequeños, con lo justo para saber qué sigue y quién lo tiene.",
+      "more": "Ver todas las funciones",
+      "items": {
+        "board": {
+          "title": "Tablero en tres columnas",
+          "text": "Arrastra tareas entre Pendientes, En progreso y Completadas. Cada tarea muestra su código, la hora límite y quién la lleva."
+        },
+        "radar": {
+          "title": "Radar de 7 días",
+          "text": "Una franja sobre el tablero marca vencimientos y recordatorios de la semana, y cuenta lo que ya venció."
+        },
+        "realtime": {
+          "title": "En tiempo real",
+          "text": "Lo que mueve tu equipo aparece al instante, con quién está viendo el proyecto y un historial de actividad."
+        },
+        "reminders": {
+          "title": "Recordatorios e inbox",
+          "text": "Pon un recordatorio a cualquier tarea. Asignaciones, comentarios e invitaciones llegan a tu inbox."
+        },
+        "search": {
+          "title": "Búsqueda con Ctrl K",
+          "text": "Encuentra tareas y proyectos desde cualquier pantalla y abre la tarea directo en su panel."
+        },
+        "calendar": {
+          "title": "Calendario",
+          "text": "Tus tareas por fecha límite. Arrastra una a otro día para moverla."
+        },
+        "quickAdd": {
+          "title": "Alta rápida",
+          "text": "Escribe \"Revisar PR mañana 5pm !alta {'@'}ana\" y FocusTask saca la fecha, la prioridad y a quién asignarla."
+        },
+        "files": {
+          "title": "Archivos y comentarios",
+          "text": "Adjunta archivos de hasta 10 MB y conversa dentro de cada tarea."
+        },
+        "languages": {
+          "title": "Claro u oscuro",
+          "text": "Elige el tema en Ajustes o desde la página de inicio; se recuerda en este navegador."
+        }
+      }
+    },
+    "underTheHood": {
+      "title": "Cómo funciona por dentro",
+      "lead": "FocusTask aprovecha funciones de MongoDB que normalmente se resuelven con más servicios.",
+      "items": {
+        "changeStreams": {
+          "title": "Change streams",
+          "text": "El servidor escucha los cambios de tareas, notificaciones y actividad en la base y los empuja por Socket.IO a quien corresponde."
+        },
+        "textSearch": {
+          "title": "Índices de texto",
+          "text": "La búsqueda usa un índice de texto con pesos sobre títulos y descripciones, y busca por prefijo mientras escribes."
+        },
+        "ttl": {
+          "title": "Índices TTL",
+          "text": "Las notificaciones, la actividad y las invitaciones caducan solas, sin tareas programadas de limpieza."
+        },
+        "transactions": {
+          "title": "Transacciones",
+          "text": "Aceptar una invitación agrega al miembro y cierra la invitación en una sola transacción."
+        },
+        "gridfs": {
+          "title": "GridFS",
+          "text": "Los adjuntos se guardan en la misma base, en partes, y se borran junto con su tarea o proyecto."
+        },
+        "stripe": {
+          "title": "Stripe",
+          "text": "El plan Pro se paga con Checkout en modo de prueba; un webhook firmado mantiene el plan al día."
+        }
+      }
+    },
+    "cta": {
+      "title": "Empieza con tu próximo proyecto",
+      "text": "El plan Free alcanza para tres proyectos y equipos de cinco personas."
+    },
+    "about": {
+      "title": "Acerca de FocusTask",
+      "p1": "FocusTask es un proyecto de portafolio: un gestor de tareas para equipos pequeños, construido de punta a punta, desde la base de datos hasta la interfaz.",
+      "p2": "El diseño viene de los planos técnicos: papel cuadriculado, tinta azul y globos numerados que señalan cada pieza. Cada tarea se lee igual que una pieza en un plano: código, hora y responsable.",
+      "stackTitle": "Con qué está hecho",
+      "layers": {
+        "client": "Cliente",
+        "server": "Servidor",
+        "data": "Datos",
+        "payments": "Pagos",
+        "infra": "Entorno"
+      }
+    },
+    "prices": {
+      "title": "Precios",
+      "lead": "Empieza gratis. Cámbiate a Pro cuando tu equipo crezca.",
+      "free": "Para organizarte tú y un equipo pequeño.",
+      "pro": "Para equipos que crecen, sin límites.",
+      "startFree": "Empezar gratis",
+      "startPro": "Empezar con Pro",
+      "note": "Los pagos funcionan en modo de prueba de Stripe; no se cobra nada real."
+    },
+    "footer": {
+      "tagline": "Tareas, fechas y responsables en un tablero compartido, para equipos pequeños."
+    }
+  },
+  "settings": {
+    "title": "Ajustes",
+    "subtitle": "Apariencia y tu sesión en este navegador.",
+    "lightTheme": "Claro",
+    "darkTheme": "Oscuro",
+    "theme": {
+      "title": "Apariencia",
+      "text": "Se guarda en este navegador."
+    },
+    "session": {
+      "title": "Sesión",
+      "text": "Tu sesión termina en este navegador. Tus proyectos y tareas siguen guardados."
+    },
+    "danger": {
+      "title": "Eliminar cuenta",
+      "text": "Se borran tu cuenta y los proyectos que creaste con todo lo que contienen. No se puede deshacer.",
+      "type": "Escribe {email} para confirmar"
+    }
+  },
+  "notFound": {
+    "title": "Esta página no está en el plano",
+    "text": "La dirección no existe o la página se movió.",
+    "back": "Volver al inicio"
+  }
+}
