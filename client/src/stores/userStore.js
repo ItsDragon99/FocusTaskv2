@@ -14,7 +14,7 @@ export const useUserStore = defineStore('user', {
     }),
     actions: {
         async getUserFromCookies() {
-            this.user = await getUserFromSessionService();
+            this.user = (await getUserFromSessionService()) ?? { ...defaultUser };
         },
         async login(user) {
             return await loginService(user);
