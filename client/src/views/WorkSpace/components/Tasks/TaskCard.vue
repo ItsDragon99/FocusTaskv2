@@ -1,32 +1,36 @@
 <template>
-    <article :data-id="task._id" @click="$emit('open', task)"
-        class="group bg-white dark:bg-slate-800 rounded-xl p-4 border border-gray-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-[#246FE0] cursor-pointer transition-all">
-        <div class="flex items-start gap-2">
-            <span v-if="priority" :class="priority.dot" class="mt-1.5 h-2 w-2 rounded-full flex-shrink-0"
-                :title="`Prioridad ${priority.label}`"></span>
-            <h3 class="font-semibold text-sm text-black dark:text-white leading-snug break-words flex-1">{{ task.title }}</h3>
-        </div>
-        <p v-if="task.description" class="mt-1 text-xs text-gray-500 dark:text-gray-400 line-clamp-2">
-            {{ task.description }}
-        </p>
-        <div class="mt-3 flex items-center justify-between text-xs">
-            <span :class="isOverdue(task) ? 'text-red-600 font-semibold' : 'text-gray-500 dark:text-gray-400'">
-                {{ shortDate(task.due_date) }}
+    <article :data-id="task._id" tabindex="0" @click="$emit('open', task)" @keydown.enter="$emit('open', task)"
+        class="strip group cursor-pointer select-none rounded bg-sheet p-3 text-ink shadow-card hover:bg-paper dark:bg-sheet-dark dark:text-white dark:hover:bg-[#173a7a]"
+        :class="{ 'ring-1 ring-inset ring-alert dark:ring-alert-light': overdue }">
+        <h3 class="break-words text-sm font-medium leading-snug" :class="{ 'text-muted line-through decoration-1 dark:text-muted-dark': done }">{{ task.title }}</h3>
+        <p v-if="task.description" class="mt-1 truncate text-xs text-muted dark:text-muted-dark">{{ task.description }}</p>
+
+        <div class="mt-3 flex items-center gap-2">
+            <PriorityIcon :priority="task.priority" />
+            <span class="font-mono text-[11px] font-medium text-ink-soft dark:text-muted-dark">{{ callsign(prefix, task._id) }}</span>
+            <span v-if="due" class="rounded px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
+                :class="overdue ? 'bg-alert/10 text-alert dark:bg-alert-light/15 dark:text-alert-light' : 'bg-rack text-ink-soft dark:bg-white/10 dark:text-muted-dark'"
+                :title="overdue ? $t('board.overdueTask') : undefined">
+                {{ due.day }}, {{ due.time }}
             </span>
-            <div v-if="task.user?.name" class="h-6 w-6" :title="task.user.name">
-                <Avatar :user="task.user" />
-            </div>
+            <span v-if="task.user?.name" :title="task.user.name"
+                class="ml-auto grid h-6 w-6 shrink-0 place-items-center rounded-full border border-ink text-[9px] font-bold dark:border-white">{{ initials(task.user.name) }}</span>
         </div>
     </article>
 </template>
 
 <script setup>
 import { computed } from 'vue';
-import Avatar from '../User/Avatar.vue';
-import { PRIORITIES, isOverdue, shortDate } from './taskMeta';
+import PriorityIcon from './PriorityIcon.vue';
+import { isOverdue, callsign, initials, stripTime } from './taskMeta';
 
-const props = defineProps({ task: { type: Object, required: true } });
+const props = defineProps({
+    task: { type: Object, required: true },
+    prefix: { type: String, default: 'FT' },
+});
 defineEmits(['open']);
 
-const priority = computed(() => PRIORITIES[props.task.priority]);
+const done = computed(() => props.task.status === 'completed');
+const overdue = computed(() => isOverdue(props.task));
+const due = computed(() => props.task.due_date ? stripTime(props.task.due_date) : null);
 </script>
