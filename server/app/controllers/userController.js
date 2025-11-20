@@ -2,6 +2,7 @@ const User = require('../models/User');
 const { saveImageHelper, deleteImageHelper } = require('../helpers/imageHelper');
 const { tryCatchHttpUtil, tryCatchRawUtil } = require('../utils/tryCatchUtils');
 const { ErrorResponse } = require('../responses/ErrorResponse');
+const { escapeRegex } = require('../utils/regexUtils');
 
 const assertSelf = (req) => {
     if (req.params.id !== req.user.id)
@@ -78,7 +79,7 @@ exports.searchUser = async (req, res, next) => {
             const query = req.query.q;
             if (!query)
                 throw new ErrorResponse("Query parameter is required", 400, "BAD_REQUEST")
-            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const escaped = escapeRegex(query);
             const regex = new RegExp(escaped, 'i');
             return User.find({
                 $or: [
