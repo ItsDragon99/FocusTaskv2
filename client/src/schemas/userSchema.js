@@ -3,39 +3,39 @@ import { HEX_COLOR_REGEX, OBJECT_UUID_MDB_REGEX } from "@/utils/regexUtils"
 
 export const baseUserSchema = z.object({
     email: z.string()
-        .email('El email debe ser un email valido').default(''),
+        .email('validation.email').default(''),
     password: z.string()
-        .min(8, 'La contraseña debe tener al menos 8 caracteres').default('')
+        .min(8, 'validation.passwordMin').default('')
 });
 
 export const registerUserSchema = baseUserSchema.extend({
     name: z.string()
-        .min(2, "El nombre debe sea más grande")
-        .max(50, "El nombre no puede tener más de 50 caracteres").default(''),
+        .min(2, "validation.nameMin")
+        .max(50, "validation.nameMax").default(''),
     confirmPassword: z.string()
-        .min(8, "La contraseña debe tener al menos 8 caracteres").default(''),
+        .min(8, "validation.passwordMin").default(''),
 }).refine((data) => data.password === data.confirmPassword, {
-    message: "Las contraseñas no coinciden",
+    message: "validation.passwordMatch",
     path: ["confirmPassword"],
 });
 
 export const fullUserSchema = registerUserSchema.omit({ confirmPassword: true, password: true }).extend({
     id: z.string()
-        .length(24, "El ID debe ser un ObjectId válido")
-        .regex(OBJECT_UUID_MDB_REGEX, "El ID debe ser un ObjectId válido")
+        .length(24, "validation.objectId")
+        .regex(OBJECT_UUID_MDB_REGEX, "validation.objectId")
         .optional()
         .default(''),
     biography: z.string()
-        .max(500, "La biografía no puede tener más de 500 caracteres")
+        .max(500, "validation.biographyMax")
         .optional()
         .default(''),
     background: z.string()
-        .regex(HEX_COLOR_REGEX, "El color de fondo debe ser un color hexadecimal válido")
+        .regex(HEX_COLOR_REGEX, "validation.color")
         .optional()
         .default('#ffffff'),
     nickname: z.string()
-        .min(5, "El nickname debe ser al menos de 5 caracteres")
-        .max(30, "El nickname no debe superar de 30 caracteres")
+        .min(5, "validation.nicknameMin")
+        .max(30, "validation.nicknameMax")
         .optional()
         .default(''),
     photo: z.string()
@@ -47,7 +47,7 @@ export const fullUserSchema = registerUserSchema.omit({ confirmPassword: true, p
             if (/^https?:\/\//.test(val)) return true;
             return false;
         }, {
-            message: 'La foto debe ser valida como url o imagen nueva',
+            message: 'validation.image',
         }),
 
 });

@@ -19,7 +19,7 @@ export const getProjectByUUIDService = tryCatchUtil(async (uuid) => {
 
 export const createProjectService = tryCatchUtil(async (project) => {
     const response = await createProject(project);
-    return response.status;
+    return response.data.data;
 });
 
 export const updateProjectService = tryCatchUtil(async (project) => {

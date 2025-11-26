@@ -1,108 +1,116 @@
 <template>
     <Teleport to="body">
-        <div class="fixed inset-0 z-40 bg-black/40" @click="$emit('close')"></div>
-        <aside class="fixed right-0 top-0 z-50 h-full w-full max-w-lg overflow-y-auto bg-white dark:bg-slate-900 text-black dark:text-white shadow-2xl">
-            <header class="sticky top-0 flex items-center justify-between gap-4 border-b border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-4">
-                <h2 class="text-lg font-bold truncate">{{ form.title || 'Tarea' }}</h2>
-                <button @click="$emit('close')" class="text-2xl leading-none text-gray-500 hover:text-black dark:hover:text-white">&times;</button>
-            </header>
-
-            <div class="space-y-6 px-6 py-5">
-                <form @submit.prevent="save" class="space-y-4">
-                    <label class="block text-sm">
-                        <span class="font-medium">Título</span>
-                        <input v-model="form.title" required minlength="3" maxlength="100" :class="field" />
-                    </label>
-                    <label class="block text-sm">
-                        <span class="font-medium">Descripción</span>
-                        <textarea v-model="form.description" rows="3" maxlength="500" :class="field"></textarea>
-                    </label>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label class="block text-sm">
-                            <span class="font-medium">Estado</span>
-                            <select v-model="form.status" :class="field">
-                                <option v-for="s in STATUSES" :key="s.value" :value="s.value">{{ s.label }}</option>
-                            </select>
-                        </label>
-                        <label class="block text-sm">
-                            <span class="font-medium">Prioridad</span>
-                            <select v-model="form.priority" :class="field">
-                                <option v-for="(p, key) in PRIORITIES" :key="key" :value="key">{{ p.label }}</option>
-                            </select>
-                        </label>
-                        <label class="block text-sm">
-                            <span class="font-medium">Fecha límite</span>
-                            <input v-model="form.due_date" type="date" required :class="field" />
-                        </label>
-                        <label class="block text-sm">
-                            <span class="font-medium">Asignado a</span>
-                            <select v-model="form.user" :class="field">
-                                <option v-for="member in team" :key="member._id" :value="member._id">{{ member.name }}</option>
-                            </select>
-                        </label>
+        <div ref="layer" tabindex="-1" class="fixed inset-0 z-50">
+            <div class="absolute inset-0 bg-ink/40" @click="$emit('close')"></div>
+            <aside role="dialog" aria-modal="true" aria-labelledby="drawer-title"
+                class="absolute right-0 top-0 flex h-full w-full max-w-xl flex-col bg-sheet text-ink shadow-overlay dark:bg-sheet-dark dark:text-white">
+                <header class="border-b border-rule px-6 pb-4 pt-4 dark:border-rule-dark">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="flex items-center gap-2 text-sm text-muted dark:text-muted-dark"><PriorityIcon :priority="task.priority" /><span class="font-mono">{{ callsign(prefix, task._id) }}</span></span>
+                        <div class="flex items-center gap-2">
+                            <button @click="$emit('close')" :aria-label="$t('common.close')"
+                                class="grid h-8 w-8 place-items-center rounded text-ink-soft hover:bg-rack hover:text-ink dark:text-muted-dark dark:hover:bg-white/10 dark:hover:text-white">
+                                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                        </div>
                     </div>
-                    <label class="block text-sm">
-                        <span class="font-medium">Recordatorio</span>
-                        <input v-model="form.remindAt" type="datetime-local" :class="field" />
-                    </label>
-                    <div class="flex justify-between gap-2">
-                        <Button mode="destroy" :action="remove">Eliminar</Button>
-                        <Button mode="primary" type="submit">Guardar</Button>
-                    </div>
-                </form>
+                    <h2 id="drawer-title" class="mt-3 text-2xl font-semibold leading-tight">{{ form.title || $t('drawer.task') }}</h2>
+                </header>
 
-                <section>
-                    <h3 class="mb-3 text-sm font-bold uppercase tracking-wide text-gray-600 dark:text-gray-300">
-                        Adjuntos ({{ attachments.length }})
-                    </h3>
-                    <ul class="space-y-2">
-                        <li v-for="file in attachments" :key="file._id"
-                            class="flex items-center justify-between gap-2 rounded-lg border border-gray-200 dark:border-slate-700 px-3 py-2 text-sm">
-                            <a :href="attachmentUrl(task._id, file._id)" class="truncate text-[#246FE0] hover:underline">{{ file.filename }}</a>
-                            <span class="flex items-center gap-3 text-xs text-gray-500">
-                                {{ formatSize(file.length) }}
-                                <button v-if="canDelete(file.metadata.uploadedBy)" @click="removeAttachment(file)"
-                                    class="text-red-500 hover:text-red-700 text-base leading-none" title="Eliminar">&times;</button>
-                            </span>
-                        </li>
-                    </ul>
-                    <label class="mt-3 inline-block cursor-pointer text-sm font-medium text-[#246FE0] hover:underline">
-                        {{ uploading ? 'Subiendo...' : 'Adjuntar archivo (máx. 10 MB)' }}
-                        <input type="file" class="hidden" :disabled="uploading" @change="upload" />
-                    </label>
-                </section>
-
-                <section>
-                    <h3 class="mb-3 text-sm font-bold uppercase tracking-wide text-gray-600 dark:text-gray-300">
-                        Comentarios ({{ comments.length }})
-                    </h3>
-                    <ul class="space-y-3">
-                        <li v-for="comment in comments" :key="comment._id" class="flex gap-3">
-                            <div class="h-8 w-8 flex-shrink-0"><Avatar :user="comment.user" /></div>
-                            <div class="min-w-0 flex-1">
-                                <p class="text-xs text-gray-500">
-                                    <span class="font-semibold text-black dark:text-white">{{ comment.user.name }}</span>
-                                    · {{ new Date(comment.createdAt).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }) }}
-                                    <button v-if="canDelete(comment.user._id)" @click="removeComment(comment)"
-                                        class="ml-2 text-red-500 hover:text-red-700">Eliminar</button>
-                                </p>
-                                <p class="text-sm break-words">{{ comment.content }}</p>
-                            </div>
-                        </li>
-                    </ul>
-                    <form @submit.prevent="addComment" class="mt-3 flex gap-2">
-                        <input v-model="newComment" placeholder="Escribe un comentario..." minlength="5" maxlength="500" :class="field" class="!mt-0" />
-                        <Button mode="primary" type="submit">Enviar</Button>
+                <div class="flex-1 space-y-8 overflow-y-auto px-6 py-6">
+                    <form @submit.prevent="save" class="space-y-4">
+                        <label class="block">
+                            <span :class="label">{{ $t('drawer.title') }}</span>
+                            <input v-model="form.title" required minlength="3" maxlength="100" :class="field" />
+                        </label>
+                        <label class="block">
+                            <span :class="label">{{ $t('drawer.description') }}</span>
+                            <textarea v-model="form.description" rows="3" maxlength="500" :class="field"></textarea>
+                        </label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="block">
+                                <span :class="label">{{ $t('drawer.status') }}</span>
+                                <select v-model="form.status" :class="field">
+                                    <option v-for="s in STATUSES" :key="s.value" :value="s.value">{{ s.label }}</option>
+                                </select>
+                            </label>
+                            <label class="block">
+                                <span :class="label">{{ $t('drawer.priority') }}</span>
+                                <select v-model="form.priority" :class="field">
+                                    <option v-for="(p, key) in PRIORITIES" :key="key" :value="key">{{ p.label }}</option>
+                                </select>
+                            </label>
+                            <label class="block">
+                                <span :class="label">{{ $t('drawer.due') }}</span>
+                                <input v-model="form.due_date" type="date" required :class="field" />
+                            </label>
+                            <label class="block">
+                                <span :class="label">{{ $t('drawer.assignee') }}</span>
+                                <select v-model="form.user" :class="field">
+                                    <option v-for="member in team" :key="member._id" :value="member._id">{{ member.name }}</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label class="block">
+                            <span :class="label">{{ $t('drawer.reminder') }}</span>
+                            <input v-model="form.remindAt" type="datetime-local" :class="field" />
+                        </label>
+                        <div class="flex justify-between gap-2 pt-1">
+                            <Button mode="dangerSubtle" :action="remove">{{ $t('common.delete') }}</Button>
+                            <Button mode="primary" type="submit">{{ $t('common.save') }}</Button>
+                        </div>
                     </form>
-                </section>
-            </div>
-        </aside>
+
+                    <section class="border-t border-rule pt-5 dark:border-rule-dark">
+                        <h3 class="mb-3 text-sm font-semibold">{{ $t('drawer.attachments', { n: attachments.length }) }}</h3>
+                        <ul class="divide-y divide-rule border-y border-rule dark:divide-rule-dark dark:border-rule-dark" v-if="attachments.length">
+                            <li v-for="file in attachments" :key="file._id" class="flex items-center justify-between gap-2 py-2 text-sm">
+                                <a :href="attachmentUrl(task._id, file._id)" class="truncate font-medium text-signal underline-offset-2 hover:underline dark:text-signal-light">{{ file.filename }}</a>
+                                <span class="flex items-center gap-3 text-xs text-muted dark:text-muted-dark">
+                                    {{ formatSize(file.length) }}
+                                    <button v-if="canDelete(file.metadata.uploadedBy)" @click="removeAttachment(file)"
+                                        class="font-semibold hover:text-alert" :title="$t('drawer.deleteFile')">{{ $t('common.delete') }}</button>
+                                </span>
+                            </li>
+                        </ul>
+                        <label class="mt-3 inline-flex cursor-pointer items-center gap-2 rounded border-2 border-dashed border-rule px-3 py-2 text-sm font-semibold text-ink-soft hover:border-signal hover:text-signal dark:border-rule-dark dark:text-muted-dark dark:hover:text-white">
+                            {{ $t(uploading ? 'drawer.uploading' : 'drawer.attach') }}
+                            <input type="file" class="sr-only" :disabled="uploading" @change="upload" />
+                        </label>
+                    </section>
+
+                    <section class="border-t border-rule pt-5 dark:border-rule-dark">
+                        <h3 class="mb-3 text-sm font-semibold">{{ $t('drawer.comments', { n: comments.length }) }}</h3>
+                        <ul class="space-y-4">
+                            <li v-for="comment in comments" :key="comment._id" class="flex gap-3">
+                                <div class="h-8 w-8 flex-shrink-0"><Avatar :user="comment.user" /></div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex flex-wrap items-baseline gap-x-2 text-xs text-muted dark:text-muted-dark">
+                                        <span class="text-sm font-semibold text-ink dark:text-white">{{ comment.user.name }}</span>
+                                        <time>{{ new Date(comment.createdAt).toLocaleString(dateLocale(), { dateStyle: 'medium', timeStyle: 'short' }) }}</time>
+                                        <button v-if="canDelete(comment.user._id)" @click="removeComment(comment)"
+                                            class="font-semibold hover:text-alert">{{ $t('common.delete') }}</button>
+                                    </p>
+                                    <p class="mt-0.5 break-words text-sm">{{ comment.content }}</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <form @submit.prevent="addComment" class="mt-4 flex gap-2">
+                            <input v-model="newComment" :aria-label="$t('drawer.commentPlaceholder')" :placeholder="$t('drawer.commentPlaceholder')" minlength="5" maxlength="500" :class="field" class="!mt-0" />
+                            <Button mode="primary" type="submit">{{ $t('drawer.send') }}</Button>
+                        </form>
+                    </section>
+                </div>
+            </aside>
+        </div>
     </Teleport>
 </template>
 
 <script setup>
 import { onMounted, reactive, ref } from 'vue';
+import { useOverlay } from '@/composables/useOverlay';
 import Avatar from '../User/Avatar.vue';
+import PriorityIcon from './PriorityIcon.vue';
 import Button from '@/components/common/Buttons/Button.vue';
 import { useUserStore } from '@/stores/userStore';
 import { attachmentUrl } from '@/api/taskApi';
@@ -111,14 +119,20 @@ import {
     getCommentsService, createCommentService, deleteCommentService,
     getAttachmentsService, uploadAttachmentService, deleteAttachmentService
 } from '@/services/taskService';
-import { STATUSES, PRIORITIES } from './taskMeta';
+import { STATUSES, PRIORITIES, callsign } from './taskMeta';
+import { dateLocale } from '@/i18n';
 
 const props = defineProps({
     task: { type: Object, required: true },
     team: { type: Array, default: () => [] },
     isOwner: { type: Boolean, default: false },
+    prefix: { type: String, default: 'FT' },
 });
+
 const emit = defineEmits(['close', 'updated', 'deleted']);
+
+const layer = ref(null);
+useOverlay(ref(true), layer, { onEscape: () => emit('close') });
 
 function toLocalInput(date) {
     if (!date) return '';
@@ -127,7 +141,8 @@ function toLocalInput(date) {
     return local.toISOString().slice(0, 16);
 }
 
-const field = 'mt-1 w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#246FE0]';
+const label = 'mb-1 block text-xs font-semibold text-ink-soft dark:text-muted-dark';
+const field = 'w-full rounded border-2 border-rule bg-paper px-3 py-1.5 text-sm text-ink hover:border-[#C2CDDD] focus:border-signal focus:bg-sheet focus:outline-none dark:border-rule-dark dark:bg-paper-dark dark:text-white';
 const me = useUserStore().getUser;
 
 const form = reactive({
