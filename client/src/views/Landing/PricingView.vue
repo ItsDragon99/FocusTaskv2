@@ -1,17 +1,7 @@
 <template>
-    <div>
-        <Pricing></Pricing>
-    </div>
+    <Pricing />
 </template>
 
-<script>
-
+<script setup>
 import Pricing from './components/Prices/Pricing.vue';
-
-export default {
-    name:'Home',
-    components: {
-        Pricing
-    }
-}
 </script>
