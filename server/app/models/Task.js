@@ -57,6 +57,8 @@ const TaskSchema = new Schema({
 }, { timestamps: true });
 
 TaskSchema.index({ remindAt: 1 }, { sparse: true });
+// Titles and descriptions mix Spanish and English, so no stemming
+TaskSchema.index({ title: 'text', description: 'text' }, { weights: { title: 3 }, default_language: 'none' });
 
 const Task = model('Task', TaskSchema);
 

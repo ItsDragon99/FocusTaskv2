@@ -1,210 +1,59 @@
 <template>
-  <div
-    class="overflow-y-auto flex md:h-screen md:min-h-screen h-auto w-full md:w-3/12 flex-col justify-between border-e dark:border-gray-900 bg-white dark:bg-black">
-
-
-    <div class="px-4 py-6 z-20">
-
-      <div class="flex items-center justify-between">
-        <router-link :to="`/my-workspace/${$route.params.userId}`" class="block">
-          <Logo />
-        </router-link>
-
-        <button class="p-4 lg:hidden" @click="toggleSidebar">
-          <svg v-if="!isSidebarOpen" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor" class="w-6 h-6 dark:text-gray-300">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-            class="w-6 h-6 text-blue-500">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 4v16M12 4v16M18 4v16" />
-          </svg>
-        </button>
-
-      </div>
-
-
-      <ul :class="[
-        'mt-6 space-y-1',
-        isSidebarOpen || isDesktop ? 'block' : 'hidden'
-      ]">
-
-        <SidebarItem :to="{ name: 'workspace-home', params: { userId: user.id } }" text="Inicio">
-          <HomeIcon />
-        </SidebarItem>
-
-        <SidebarDropdown title="Proyectos">
-
-          <template v-slot:icon>
-            <ProjecIcon />
-          </template>
-
-          <template v-slot:item-list>
-
-            <SidebarItem v-for="project in projects" :to="{
-              name: 'workspace-project',
-              params: { userId: user.id, projectId: project.id }
-            }" :key="project.id" :text="project.name">
-              <div class="flex items-center space-x-2">
-                <div class="w-4 h-4 md:w-6 md:h-6 rounded-full" :style="{
-                  background: project.image
-                    ? project.image.startsWith('#')
-                      ? project.image
-                      : `url('${project.image}') center/cover no-repeat`
-                    : '#ccc'
-                }"></div>
-              </div>
-
-            </SidebarItem>
-
-            <div v-if="canCreateProject">
-              <NewProject />
-            </div>
-
-
-
-          </template>
-
-        </SidebarDropdown>
-
-        <SidebarDropdown title="Herramientas">
-          <template v-slot:icon>
-            <ToolsIcon />
-          </template>
-
-          <template v-slot:item-list>
-            <SidebarItem text="Tareas" :to="{ name: 'workspace-tasks' }">
-              <TasksIcon />
-            </SidebarItem>
-
-            <SidebarItem text="Calendario" :to="{ name: 'workspace-calendar' }">
-              <CalendarIcon />
-            </SidebarItem>
-
-
-            <SidebarItem text="Inbox" :to="{ name: 'workspace-inbox' }" :badge="notifications.unread">
-              <InboxIcon />
-            </SidebarItem>
-          </template>
-
-        </SidebarDropdown>
-
-        <SidebarDropdown title="Cuenta">
-
-          <template v-slot:icon>
-            <AccountIcon />
-          </template>
-
-          <template v-slot:item-list>
-
-            <SidebarItem :to="{ name: 'workspace-account', params: { userId: user.id } }" text="Mi cuenta">
-              <MyAccountIcon />
-            </SidebarItem>
-
-            <SidebarItem text="Suscripción" :to="{ name: 'workspace-subscription' }">
-              <SuscriptionIcon />
-            </SidebarItem>
-
-            <SidebarItem :to="{ name: 'workspace-logout', params: { userId: user.id } }" text="Cerrar sesión">
-              <LogoutIcon />
-            </SidebarItem>
-          </template>
-
-        </SidebarDropdown>
+  <aside :class="open ? 'flex' : 'hidden md:flex'"
+    class="fixed inset-x-0 bottom-0 top-14 z-30 flex-col border-r border-rule bg-paper dark:border-rule-dark dark:bg-paper-dark md:sticky md:z-0 md:h-[calc(100vh-3.5rem)] md:w-64 md:flex-shrink-0"
+    @click="closeOnLink">
+    <nav class="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 py-4" :aria-label="$t('nav.projects')">
+      <ul class="mb-4 space-y-0.5 border-b border-rule pb-4 dark:border-rule-dark md:hidden">
+        <SidebarItem :to="{ name: 'workspace-home' }" :text="$t('nav.home')"><HomeIcon /></SidebarItem>
+        <SidebarItem :to="{ name: 'workspace-tasks' }" :text="$t('nav.tasks')"><TasksIcon /></SidebarItem>
+        <SidebarItem :to="{ name: 'workspace-calendar' }" :text="$t('nav.calendar')"><CalendarIcon /></SidebarItem>
+        <SidebarItem :to="{ name: 'workspace-inbox' }" :text="$t('nav.inbox')" :badge="notifications.unread"><InboxIcon /></SidebarItem>
       </ul>
 
+      <h2 class="flex items-center justify-between px-3 pb-2 text-xs font-semibold text-muted dark:text-muted-dark">
+        {{ $t('nav.projects') }}
+        <span class="balloon !h-5 !min-w-[1.25rem] text-[10px]">{{ projects.length }}</span>
+      </h2>
+      <ul class="space-y-0.5">
+        <SidebarItem v-for="project in projects" :key="project._id"
+          :to="{ name: 'workspace-project', params: { projectId: project._id } }" :text="project.name">
+          <ProjectTile :project="project" />
+        </SidebarItem>
+      </ul>
+      <p v-if="!projects.length" class="px-3 text-sm text-muted dark:text-muted-dark">{{ $t('nav.noProjects') }}</p>
 
-
-    </div>
-
-    <div v-if="isSidebarOpen && !isDesktop" @click="toggleSidebar" class="absolute w-full h-screen ">
-    </div>
-
-    <UserProfile v-if="isDesktop || isSidebarOpen" :user="user" />
-  </div>
-
-
+      <ul class="mt-auto space-y-0.5 border-t border-rule pt-4 dark:border-rule-dark">
+        <SidebarItem :to="{ name: 'workspace-subscription' }" :text="$t(user.plan === 'pro' ? 'nav.proPlan' : 'nav.subscription')"><SuscriptionIcon /></SidebarItem>
+        <SidebarItem :to="{ name: 'workspace-account' }" :text="$t('nav.account')"><MyAccountIcon /></SidebarItem>
+        <SidebarItem :to="{ name: 'workspace-settings' }" :text="$t('nav.settings')"><SettingsIcon /></SidebarItem>
+      </ul>
+    </nav>
+  </aside>
 </template>
 
-<script>
-import Logo from "@/components/Logo/Logo.vue";
+<script setup>
+import { computed, onBeforeUnmount } from "vue";
 import SidebarItem from "./SideBarItem.vue";
-import SidebarDropdown from "./SidebarDropDown.vue";
-import UserProfile from "../User/UserProfile.vue";
-
-import { HomeIcon, ProjecIcon, ToolsIcon, AccountIcon, InboxIcon, CalendarIcon, LogoutIcon, MyAccountIcon, SuscriptionIcon, TasksIcon } from "@/assets/icons/icons";
-
+import ProjectTile from "../Projects/ProjectTile.vue";
+import { HomeIcon, InboxIcon, CalendarIcon, MyAccountIcon, SuscriptionIcon, TasksIcon, SettingsIcon } from "@/assets/icons/icons";
 import { useUserStore } from "@/stores/userStore";
 import { useProjectStore } from "@/stores/projectStore";
 import { useNotificationStore } from "@/stores/notificationStore";
-import NewProject from "../Projects/NewProject.vue";
-import { computed } from "vue";
 
-export default {
-  components: {
-    Logo,
-    SidebarItem,
-    SidebarDropdown,
-    UserProfile,
-    HomeIcon, ProjecIcon, ToolsIcon, AccountIcon, InboxIcon, CalendarIcon, LogoutIcon, MyAccountIcon, SuscriptionIcon, TasksIcon,
-    NewProject
+defineProps({ open: { type: Boolean, default: false } });
+const emit = defineEmits(['close']);
 
-  },
-  data() {
-    return {
-      isSidebarOpen: false,
-      isDesktop: window.innerWidth >= 768,
+const userStore = useUserStore();
+const projectStore = useProjectStore();
+const notifications = useNotificationStore();
+const user = computed(() => userStore.getUser);
+const projects = computed(() => projectStore.projects.filter(p => p._id));
 
-    };
-  },
-  setup() {
-    const userStore = useUserStore();
-    const projectStore = useProjectStore();
-    const { fetchProjects } = projectStore;
-    fetchProjects();
-    var projects = [];
-    if (projectStore.hasProjects) {
-      projects = projectStore.getNameProjects;
-    }
-    const user = userStore.getUser;
-    const notifications = useNotificationStore();
-    notifications.start();
-    const canCreateProject = computed(() => userStore.getUser.plan === 'pro'
-      || projectStore.projects.filter(p => (p.owner?._id ?? p.owner) === userStore.getUser.id).length < 3);
-    return { user, projects, notifications, canCreateProject };
-  },
-  methods: {
-    toggleSidebar() {
-      this.isSidebarOpen = !this.isSidebarOpen;
-    },
-    handleResize() {
-      this.isDesktop = window.innerWidth >= 768;
-      if (this.isDesktop) {
-        this.isSidebarOpen = true;
-      } else {
-        this.isSidebarOpen = false;
-      }
-    },
+projectStore.fetchProjects();
+notifications.start();
+onBeforeUnmount(() => notifications.stop());
 
-    handleScroll() {
-      if (window.scrollY > 242) {
-        this.isSidebarOpen = false;
-      }
-    },
-
-  },
-  mounted() {
-    this.handleResize();
-    window.addEventListener("resize", this.handleResize);
-    this.handleScroll();
-    setTimeout(() => {
-      window.addEventListener("scroll", this.handleScroll);
-    }, 1000);
-  },
-  beforeUnmount() {
-    this.notifications.stop();
-    window.removeEventListener("resize", this.handleResize);
-    window.removeEventListener("scroll", this.handleScroll);
-  },
+const closeOnLink = (event) => {
+  if (event.target.closest('a')) emit('close');
 };
 </script>

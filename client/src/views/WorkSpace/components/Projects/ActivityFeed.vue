@@ -1,18 +1,18 @@
 <template>
-    <section class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700">
-        <h2 class="mb-4 text-2xl font-semibold">Actividad</h2>
-        <p v-if="!entries.length" class="text-sm italic text-gray-500">Todavía no hay actividad</p>
-        <ol class="space-y-3">
-            <li v-for="entry in entries" :key="entry._id" class="flex items-start gap-3 text-sm">
+    <section class="max-w-3xl">
+        <h2 class="sr-only">{{ $t('inbox.activity') }}</h2>
+        <p v-if="!entries.length" class="text-sm text-muted dark:text-muted-dark">{{ $t('feed.empty') }}</p>
+        <ol class="max-w-3xl divide-y divide-rule dark:divide-rule-dark">
+            <li v-for="entry in entries" :key="entry._id" class="flex items-start gap-3 py-2.5 text-sm">
                 <div class="h-7 w-7 flex-shrink-0"><Avatar :user="entry.actor" /></div>
                 <p class="flex-1 min-w-0 break-words">
                     <span class="font-semibold">{{ entry.actor.name }}</span>
-                    {{ activityText(entry) }}
+                    {{ activityText(entry, $t) }}
                 </p>
-                <time class="flex-shrink-0 text-xs text-gray-500" :datetime="entry.createdAt">{{ when(entry.createdAt) }}</time>
+                <time class="flex-shrink-0 text-xs tabular-nums text-muted dark:text-muted-dark" :datetime="entry.createdAt">{{ when(entry.createdAt) }}</time>
             </li>
         </ol>
-        <button v-if="hasMore" @click="loadMore" class="mt-4 text-sm font-medium text-[#246FE0] hover:underline">Ver más</button>
+        <button v-if="hasMore" @click="loadMore" class="mt-4 text-sm font-semibold text-signal underline-offset-4 hover:underline dark:text-signal-light">{{ $t('feed.more') }}</button>
     </section>
 </template>
 
@@ -22,6 +22,7 @@ import Avatar from '../User/Avatar.vue';
 import { socket } from '@/realtime/socket';
 import { getProjectActivityService } from '@/services/projectServices';
 import { activityText } from '@/helpers/activityText';
+import { t, dateLocale } from '@/i18n';
 
 const PAGE_SIZE = 30;
 
@@ -33,9 +34,9 @@ const entries = ref([]);
 const hasMore = ref(false);
 
 const team = computed(() => [props.project.owner, ...props.project.members].filter(Boolean));
-const member = (id) => team.value.find(m => m._id === String(id)) ?? { _id: String(id), name: 'Alguien' };
+const member = (id) => team.value.find(m => m._id === String(id)) ?? { _id: String(id), name: t('common.someone') };
 
-const when = (date) => new Date(date).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const when = (date) => new Date(date).toLocaleString(dateLocale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 const loadMore = async () => {
     const before = entries.value.at(-1)?.createdAt;

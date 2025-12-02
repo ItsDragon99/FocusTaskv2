@@ -1,9 +1,13 @@
 <template>
-  <Navbar />
-  <router-view v-slot="{ Component }">
-    <component :is="Component" />
-  </router-view>
-  <Footer />
+  <div class="flex min-h-screen flex-col">
+    <Navbar />
+    <div class="flex flex-1 flex-col [&>*]:flex-1">
+      <router-view v-slot="{ Component }">
+        <component :is="Component" />
+      </router-view>
+    </div>
+    <Footer />
+  </div>
 </template>
 
 <script>

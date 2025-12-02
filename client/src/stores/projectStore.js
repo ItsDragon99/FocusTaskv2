@@ -6,7 +6,6 @@ import { defineStore } from "pinia";
 import { randomColor } from "@/helpers/randomColor";
 import { dateFormat } from "@/helpers/dateFormat";
 import { defaultProject } from "@/schemas/projectSchema"
-import { useUserStore } from "./userStore";
 
 export const useProjectStore = defineStore('project', {
     state: () => ({
@@ -39,22 +38,16 @@ export const useProjectStore = defineStore('project', {
                 this.projects = this.projects.filter(project => project._id !== uuidProject);
             return status === 204;
         },
+        // Both reload the list: the API returns ids for owner and members, the views need them populated
         async createProject(project) {
-            const userStore = useUserStore();
-            let me = userStore.getUser
-            project.owner = me.id;
-            const status = await createProjectService(project);
-            this.projects = [...this.projects, project];
-            return status === 201;
+            const created = await createProjectService(project);
+            if (created?._id) await this.fetchProjects();
+            return created;
         },
         async updateProject(projectUpdate) {
-            const status = await updateProjectService(projectUpdate)
-            if (status === 204) {
-                this.projects = this.projects.map(project =>
-                    project._id === projectUpdate._id ? { ...project, ...projectUpdate } : project
-                );
-            }
-            return status === 204
+            const status = await updateProjectService(projectUpdate);
+            if (status === 204) await this.fetchProjects();
+            return status === 204;
         }
     },
     getters: {

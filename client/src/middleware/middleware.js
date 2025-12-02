@@ -1,21 +1,24 @@
 import { useUserStore } from "@/stores/userStore";
 import { useProjectStore } from "@/stores/projectStore";
 
-export const checkAuth = async (to, from, next) => {
+const loadSession = async () => {
     const userStore = useUserStore();
-    const projectStore = useProjectStore();
-    let userMiddleware = userStore.getUser
-    if (!userStore.getUser?.email) {
+    if (!userStore.getUser.email) {
         await userStore.getUserFromCookies();
-        await projectStore.fetchProjects();
-        userMiddleware = userStore.getUser
+        if (userStore.getUser.email) await useProjectStore().fetchProjects();
     }
-    console.log(userMiddleware)
-    const pathsAuth = ['login', 'signup']
-    if (!userMiddleware && to.name === "workspace-home") {
-        return next({ name: "login" });
-    } else if (userMiddleware && pathsAuth.includes(to.name)) {
-        return next({ name: "workspace-home", params: { userId: userMiddleware.id } });
-    }
+    return userStore.getUser;
+};
+
+export const checkAuth = async (to, from, next) => {
+    const user = await loadSession();
+    if (!user.email) return next({ name: "login" });
+    next();
+};
+
+// Login and signup send a signed in user straight to the workspace
+export const checkGuest = async (to, from, next) => {
+    const user = await loadSession();
+    if (user.email) return next({ name: "workspace-home", params: { userId: user.id } });
     next();
 };

@@ -1,11 +1,11 @@
 const DAY = 24 * 60 * 60 * 1000;
 
 export const BUCKETS = [
-    { key: 'overdue', label: 'Vencidas' },
-    { key: 'today', label: 'Hoy' },
-    { key: 'week', label: 'Próximos 7 días' },
-    { key: 'later', label: 'Más adelante' },
-    { key: 'completed', label: 'Completadas' },
+    { key: 'overdue' },
+    { key: 'today' },
+    { key: 'week' },
+    { key: 'later' },
+    { key: 'completed' },
 ];
 
 export const bucketOf = (task, now = new Date()) => {

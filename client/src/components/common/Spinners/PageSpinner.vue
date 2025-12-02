@@ -1,13 +1,7 @@
 <template>
-    <div class="sk-cube-grid">
-        <div class="sk-cube sk-cube1"></div>
-        <div class="sk-cube sk-cube2"></div>
-        <div class="sk-cube sk-cube3"></div>
-        <div class="sk-cube sk-cube4"></div>
-        <div class="sk-cube sk-cube5"></div>
-        <div class="sk-cube sk-cube6"></div>
-        <div class="sk-cube sk-cube7"></div>
-        <div class="sk-cube sk-cube8"></div>
-        <div class="sk-cube sk-cube9"></div>
-    </div>
+    <svg viewBox="0 0 24 24" class="h-12 w-12 animate-spin text-signal [animation-duration:1.4s] dark:text-white" fill="none"
+        stroke="currentColor" role="img" :aria-label="$t('common.loading')">
+        <circle cx="12" cy="12" r="7.4" stroke-width="2.4" stroke-dasharray="34 13" />
+        <path d="M12 0v6M12 18v6M0 12h6M18 12h6" stroke-width="1.8" />
+    </svg>
 </template>

@@ -3,11 +3,12 @@ import {
     getNotificationsService, markAsReadService, markAllAsReadService
 } from "@/services/notificationService";
 import { notificationText } from "@/helpers/notificationText";
+import { t } from "@/i18n";
 import { socket } from "@/realtime/socket";
 
 const showInBrowser = (notification) => {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    new Notification('FocusTask', { body: notificationText(notification), tag: notification._id });
+    new Notification('FocusTask', { body: notificationText(notification, t), tag: notification._id });
 };
 
 export const useNotificationStore = defineStore('notification', {

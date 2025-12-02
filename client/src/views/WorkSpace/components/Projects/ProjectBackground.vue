@@ -1,5 +1,5 @@
 <template>
-    <div class="mb-4 relative w-full h-28 rounded-md overflow-hidden bg-gray-100 dark:bg-gray-800" role="img"
+    <div class="mb-4 relative w-full h-28 rounded border border-rule overflow-hidden bg-rack dark:border-rule-dark dark:bg-rack-dark" role="img"
         :aria-busy="shouldShowSpinner">
 
         <Spinner :condition="shouldShowSpinner" />

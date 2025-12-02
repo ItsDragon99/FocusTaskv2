@@ -1,41 +1,46 @@
 <template>
-  <section class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-300 dark:border-gray-700 space-y-6">
+  <section class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <h2 class="text-2xl font-semibold">Tareas</h2>
+      <h2 class="sr-only">{{ $t('board.title') }}</h2>
+      <slot name="toolbar"></slot>
       <div class="flex items-center gap-4">
-        <div v-if="onlineMembers.length" class="flex items-center gap-2" title="Viendo este proyecto ahora">
-          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+        <div v-if="onlineMembers.length" class="flex items-center gap-2" :title="$t('board.online')">
+          <span class="h-2 w-2 rounded-full bg-signal dark:bg-white"></span>
           <div class="flex -space-x-2">
             <div v-for="member in onlineMembers" :key="member._id" :title="member.name"
-              class="h-7 w-7 rounded-full ring-2 ring-white dark:ring-slate-800">
+              class="h-7 w-7 rounded-full ring-2 ring-paper dark:ring-paper-dark">
               <Avatar :user="member" />
             </div>
           </div>
         </div>
-        <span class="text-sm text-gray-500 dark:text-gray-400">{{ total }} en total</span>
+        <span class="text-sm text-muted dark:text-muted-dark">{{ $t('board.strips', total) }}</span>
       </div>
     </div>
 
+    <RadarStrip :tasks="allTasks" @open="selected = $event" @overdue="openFirstOverdue" />
+
     <QuickAdd :members="team" @create="createFromQuickAdd" />
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <TaskColumn v-for="column in STATUSES" :key="column.value" :title="column.label" :status="column.value"
+    <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
+      <TaskColumn v-for="column in STATUSES" :key="column.value" :title="column.label" :status="column.value" :prefix="prefix"
         v-model="board[column.value]" @moved="moveTask" @open="selected = $event" />
     </div>
 
-    <TaskDrawer v-if="selected" :key="selected._id" :task="selected" :team="team" :isOwner="isOwner"
+    <TaskDrawer v-if="selected" :key="selected._id" :task="selected" :team="team" :isOwner="isOwner" :prefix="prefix"
       @close="selected = null" @updated="replaceTask" @deleted="removeTask" />
   </section>
 </template>
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import TaskColumn from './TaskColumn.vue';
 import TaskDrawer from './TaskDrawer.vue';
 import QuickAdd from './QuickAdd.vue';
+import RadarStrip from './RadarStrip.vue';
 import Avatar from '../User/Avatar.vue';
 import { socket } from '@/realtime/socket';
-import { STATUSES } from './taskMeta';
+import { STATUSES, projectPrefix, isOverdue } from './taskMeta';
 import { getTasksByProjectService, createTaskService, updateTaskService } from '@/services/taskService';
 
 const props = defineProps({
@@ -47,13 +52,35 @@ const board = reactive(Object.fromEntries(STATUSES.map(s => [s.value, []])));
 const selected = ref(null);
 const online = ref([]);
 
+const prefix = computed(() => projectPrefix(props.project.name));
 const team = computed(() => [props.project.owner, ...props.project.members].filter(Boolean));
 const onlineMembers = computed(() => team.value.filter(member => online.value.includes(member._id)));
-const total = computed(() => Object.values(board).reduce((sum, list) => sum + list.length, 0));
+const allTasks = computed(() => Object.values(board).flat());
+const total = computed(() => allTasks.value.length);
+
+const openFirstOverdue = () => {
+  selected.value = allTasks.value.filter(isOverdue).sort((a, b) => new Date(a.due_date) - new Date(b.due_date))[0] ?? null;
+};
+
+const route = useRoute();
 
 const loadTasks = async () => {
   const tasks = await getTasksByProjectService(props.project._id) ?? [];
   STATUSES.forEach(({ value }) => { board[value] = tasks.filter(task => task.status === value); });
+  // Search results link here with ?task=<id>
+  if (route.query.task) selected.value = tasks.find(task => task._id === route.query.task) ?? null;
+};
+
+const onBoardKey = (event) => {
+  if (!['j', 'k'].includes(event.key) || selected.value || event.metaKey || event.ctrlKey) return;
+  if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  const strips = [...document.querySelectorAll('article.strip')];
+  const current = strips.indexOf(document.activeElement);
+  const next = strips[event.key === 'j' ? current + 1 : Math.max(current - 1, 0)];
+  if (!next) return;
+  event.preventDefault();
+  next.focus();
+  next.scrollIntoView({ block: 'nearest' });
 };
 
 const columnOf = (id) => STATUSES.map(s => s.value).find(status => board[status].some(t => t._id === id));
@@ -96,6 +123,7 @@ onMounted(() => {
   socket.on('presence', onPresence);
   socket.on('connect', join);
   if (socket.connected) join();
+  document.addEventListener('keydown', onBoardKey);
 });
 
 onBeforeUnmount(() => {
@@ -103,6 +131,7 @@ onBeforeUnmount(() => {
   socket.off('task:changed', onTaskChanged);
   socket.off('presence', onPresence);
   socket.off('connect', join);
+  document.removeEventListener('keydown', onBoardKey);
 });
 
 const moveTask = async (task, status) => {

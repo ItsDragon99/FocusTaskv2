@@ -13,15 +13,17 @@ export function useFormValidation(schema) {
         if (!result.success) {
             result.error.issues.forEach((issue) => {
                 const field = issue.path[0];
-            errors[field] = issue.message;
+                errors[field] = issue.message;
             });
         }
 
         return result.success;
     };
+    // Back to the schema defaults: blanking every key would turn arrays and ids into invalid strings
     const clear = () => {
-        Object.keys(form.value).forEach(key => form.value[key] = "");
-    }
+        form.value = schema.parse({});
+        Object.keys(errors).forEach((key) => delete errors[key]);
+    };
 
     return {
         form,

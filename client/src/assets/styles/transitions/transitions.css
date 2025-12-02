@@ -4,5 +4,6 @@
 @import url(./modalTransitions.css);
 .page-wrapper {
   position: relative;
-  overflow: hidden;
+  /* clip, not hidden: hidden turns the wrapper into a scroll container and sticky headers stop sticking */
+  overflow: clip;
 }

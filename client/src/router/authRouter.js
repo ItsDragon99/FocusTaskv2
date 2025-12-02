@@ -12,7 +12,7 @@ export const authRoutes = [
                     title: "Login",
                     layout: BlankLayout,
                     transitionName: 'auth-transition',
-                    requiresAuth: true
+                    guestOnly: true
                 },
                 component: () => import('../views/Authentication/LoginView.vue')
             },
@@ -23,7 +23,7 @@ export const authRoutes = [
                     title: "Sign Up",
                     layout: BlankLayout,
                     transitionName: 'auth-transition',
-                    requiresAuth: true
+                    guestOnly: true
                 },
                 component: () => import('@/views/Authentication/SignUpView.vue')
             },

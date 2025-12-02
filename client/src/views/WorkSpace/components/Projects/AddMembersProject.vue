@@ -1,67 +1,41 @@
 <template>
-    <div class="w-full space-y-4">
-        <div class="flex flex-col md:flex-row items-end gap-4 w-full">
-            <Input label-value="Invitar miembros" type="search" v-model="search" placeholder="Buscar miembro..."
-                class="w-full md:flex-1 md:min-w-0" />
-
-            <Button mode="secondary" :action="(e) => { e.preventDefault(); e.stopPropagation(); onSearch(); }"
-                :type="'button'" class="h-10 w-full md:w-28 flex items-center justify-center px-3">
-
-                <SearchIcon class="w-5 h-5  text-white font-bold hover:text-slate-100" />
+    <div class="space-y-3">
+        <div class="flex items-end gap-2">
+            <Input :label-value="$t('project.invite')" type="search" v-model="search" :placeholder="$t('project.searchMember')"
+                class="min-w-0 flex-1" @keydown.enter.prevent="onSearch" />
+            <Button mode="secondary" type="button" :action="onSearch">
+                <SearchIcon class="h-4 w-4" />{{ $t('project.searchButton') }}
             </Button>
-
         </div>
 
+        <ul v-if="users.length" class="max-h-44 divide-y divide-rule overflow-y-auto rounded border border-rule dark:divide-rule-dark dark:border-rule-dark">
+            <li v-for="user in users" :key="user._id">
+                <button type="button" @click="selectThisUser(user)"
+                    class="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-rack dark:hover:bg-white/10">
+                    <span class="h-8 w-8 flex-shrink-0"><Avatar :user="user" /></span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">{{ user.name }}</span>
+                        <span class="block truncate text-xs text-muted dark:text-muted-dark">{{ user.nickname ? `@${user.nickname}` : user.email }}</span>
+                    </span>
+                    <span class="text-sm font-semibold text-signal dark:text-signal-light">{{ $t('project.add') }}</span>
+                </button>
+            </li>
+        </ul>
+        <p v-else-if="searched" class="text-sm text-muted dark:text-muted-dark">{{ $t('project.noUsers') }}</p>
 
-
-        <div v-if="users.length > 0" class="space-y-2 max-h-44 overflow-y-auto">
-            <div v-for="user in users" :key="user._id" @click="() => selectThisUser(user)" class="flex items-center gap-4 p-3 rounded-xl border border-gray-900 dark:border-gray-600
-                hover:bg-gray-50 dark:hover:bg-gray-700 transition cursor-pointer">
-
-                <div class="flex-shrink-0 h-10 w-10 md:h-14 md:w-14">
-                    <Avatar :user="user" />
-                </div>
-                <div class="min-w-0">
-                    <p class="text-sm font-semibold text-black dark:text-white truncate">
-                        {{ user.name || 'Nombre no disponible' }}
-                    </p>
-                    <p class="text-xs text-gray-500 truncate">
-                        {{ user.nickname ? `@${user.nickname}` : user.email }}
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <p v-if="users === null && search !== null" class="text-sm text-gray-500 italic">No se encontraron usuarios.</p>
-
-        <label class=" font-medium text-gray-700 dark:text-gray-200">Miembros e invitados:</label>
-        <div v-if="selectedUsers.length > 0"
-            class="w-full space-y-2 pt-2 border-t border-gray-200 dark:border-gray-700 max-h-48 overflow-y-auto">
-
-            <div class="flex flex-wrap gap-2 w-full">
-                <div v-for="user in selectedUsers" :key="user._id"
-                    class="w-full flex items-center gap-4 p-3 rounded-xl border border-gray-900 dark:border-gray-600 hover:bg-slate-100 dark:hover:bg-gray-700 transition cursor-pointer">
-                    <div class="flex-shrink-0 h-10 w-10 md:h-14 md:w-14">
-                        <Avatar :user="user" />
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-                        <p class="text-sm font-semibold text-black dark:text-white truncate">
-                            {{ user.name || 'Nombre no disponible' }}
-                        </p>
-                        <p class="text-xs text-gray-500 truncate">
-                            {{ user.nickname ? `@${user.nickname}` : user.email }}
-                        </p>
-                    </div>
-                    <button @click.stop="deleteThisUser(user)" class="text-red-500 hover:text-red-700">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M6 18L18 6M6 6l12 12" />
-                        </svg>
+        <div v-if="selectedUsers.length">
+            <p class="mb-2 text-sm font-semibold text-ink-soft dark:text-muted-dark">{{ $t('project.membersAndInvited') }}</p>
+            <ul class="flex flex-wrap gap-2">
+                <li v-for="user in selectedUsers" :key="user._id"
+                    class="flex items-center gap-2 rounded-full border border-ink/70 py-1 pl-1 pr-2 text-sm dark:border-rule-dark">
+                    <span class="h-6 w-6"><Avatar :user="user" /></span>
+                    <span class="max-w-[10rem] truncate">{{ user.name }}</span>
+                    <button type="button" @click="deleteThisUser(user)" :aria-label="$t('project.removeInvite', { name: user.name })"
+                        class="grid h-5 w-5 place-items-center rounded-full text-muted dark:text-muted-dark hover:bg-alert hover:text-white">
+                        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
-                </div>
-            </div>
+                </li>
+            </ul>
         </div>
     </div>
 </template>
@@ -88,6 +62,7 @@ onMounted(() => {
     }
 });
 const search = ref("");
+const searched = ref(false);
 const users = ref([]);
 const selectedUsers = ref([]);
 
@@ -107,7 +82,9 @@ const onSearch = async () => {
     }
 
     const result = await searchUser(search.value);
-    users.value = result && result.length > 0 ? result : [];
+    const taken = new Set(selectedUsers.value.map(u => u._id));
+    users.value = (result ?? []).filter(u => !taken.has(u._id));
+    searched.value = true;
 };
 
 const selectThisUser = (user) => {
@@ -123,7 +100,6 @@ const deleteThisUser = (user) => {
     const index = selectedUsers.value.findIndex(u => u._id === user._id);
     if (index !== -1) {
         selectedUsers.value.splice(index, 1);
-        users.value.push(user);
         updateEmitMembers();
     }
 };

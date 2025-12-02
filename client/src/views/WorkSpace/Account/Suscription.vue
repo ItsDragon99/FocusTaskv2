@@ -1,41 +1,43 @@
 <template>
-    <div class="w-full min-h-screen max-h-screen overflow-y-auto bg-white dark:bg-slate-950 text-black dark:text-white">
-        <div class="max-w-4xl mx-auto py-6 px-4 space-y-8">
-            <header>
-                <h1 class="text-3xl font-bold">Suscripción</h1>
-                <p class="text-sm text-gray-500">Pagos en modo de prueba de Stripe, usa la tarjeta 4242 4242 4242 4242</p>
-            </header>
+    <div class="w-full min-w-0">
+        <div class="mx-auto max-w-4xl space-y-8 px-4 py-8 md:px-8">
+            <PageHeader :title="$t('nav.subscription')" :subtitle="$t('billing.testMode')" class="!mb-0" />
 
-            <p v-if="banner" class="rounded-xl px-4 py-3 text-sm"
-                :class="banner.ok ? 'bg-[#246FE0]/10 text-[#174a96] dark:text-[#67acfa]' : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300'">
-                {{ banner.text }}
+            <p v-if="banner" role="status" class="rounded-[2px] border px-4 py-3 text-sm font-medium"
+                :class="banner.ok ? 'border-signal bg-signal/[0.06] text-signal-deep dark:border-white dark:bg-white/10 dark:text-white' : 'border-rule text-ink-soft dark:border-rule-dark dark:text-muted-dark'">
+                {{ $t(banner.text) }}
             </p>
 
             <div class="grid gap-6 md:grid-cols-2">
                 <article v-for="plan in PLANS" :key="plan.key"
-                    class="flex flex-col rounded-2xl border p-6"
-                    :class="plan.key === current ? 'border-[#246FE0] ring-2 ring-[#246FE0]/30' : 'border-gray-200 dark:border-slate-700'">
-                    <div class="flex items-baseline justify-between">
-                        <h2 class="text-xl font-bold">{{ plan.name }}</h2>
-                        <span v-if="plan.key === current" class="text-xs font-semibold uppercase tracking-wide text-[#246FE0]">Tu plan</span>
-                    </div>
-                    <p class="mt-2 text-3xl font-bold">{{ plan.price }}<span class="text-sm font-normal text-gray-500"> {{ plan.period }}</span></p>
-                    <ul class="mt-4 flex-1 space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                        <li v-for="feature in plan.features" :key="feature">— {{ feature }}</li>
-                    </ul>
-                    <div class="mt-6">
-                        <Button v-if="plan.key === 'pro' && current === 'free'" mode="primary" :action="goToCheckoutService">Mejorar a Pro</Button>
-                        <Button v-else-if="plan.key === 'pro' && user.stripeCustomerId" mode="default" :action="goToPortalService">Administrar suscripción</Button>
+                    class="flex flex-col overflow-hidden rounded-[2px] border-2 bg-sheet dark:bg-sheet-dark"
+                    :class="plan.key === current ? 'border-signal dark:border-white' : 'border-rule dark:border-rule-dark'">
+                    <header class="flex items-baseline justify-between px-6 py-4"
+                        :class="plan.key === current ? 'grid-blue text-white' : 'border-b-[1.5px] border-rule dark:border-rule-dark'">
+                        <h2 class="text-lg font-semibold">{{ plan.name }}</h2>
+                        <span v-if="plan.key === current" class="rounded-sm bg-white px-2 py-0.5 text-xs font-bold text-signal-deep">{{ $t('billing.yourPlan') }}</span>
+                    </header>
+                    <div class="flex flex-1 flex-col p-6">
+                        <p class="font-wide text-4xl font-bold">{{ plan.price }}<span v-if="plan.key === 'pro'" class="ml-1 text-sm font-normal text-muted dark:text-muted-dark">{{ $t('billing.perMonth') }}</span></p>
+                        <ul class="mt-5 flex-1 space-y-2.5 text-sm">
+                            <li v-for="feature in $tm(`billing.features.${plan.key}`)" :key="feature" class="flex gap-2.5">
+                                <span class="mt-[0.45rem] h-1.5 w-1.5 flex-shrink-0 rotate-45 bg-signal dark:bg-white" aria-hidden="true"></span>
+                                {{ $rt(feature) }}
+                            </li>
+                        </ul>
+                        <div class="mt-6">
+                            <Button v-if="plan.key === 'pro' && current === 'free'" mode="primary" :action="goToCheckoutService">{{ $t('billing.upgrade') }}</Button>
+                            <Button v-else-if="plan.key === 'pro' && user.stripeCustomerId" mode="secondary" :action="goToPortalService">{{ $t('billing.manage') }}</Button>
+                        </div>
                     </div>
                 </article>
             </div>
 
-            <section v-if="user.subscription?.status" class="rounded-2xl border border-gray-200 dark:border-slate-700 p-6 text-sm space-y-1">
-                <h2 class="mb-2 text-sm font-bold uppercase tracking-wide text-gray-600 dark:text-gray-300">Detalle</h2>
-                <p>Estado: <strong>{{ STATUS[user.subscription.status] ?? user.subscription.status }}</strong></p>
+            <section v-if="user.subscription?.status" class="space-y-1 rounded-[2px] border border-rule bg-sheet p-6 text-sm dark:border-rule-dark dark:bg-sheet-dark">
+                <h2 class="mb-2 text-base font-semibold">{{ $t('billing.details') }}</h2>
+                <p>{{ $t('billing.status') }}: <strong>{{ $te(`billing.statuses.${user.subscription.status}`) ? $t(`billing.statuses.${user.subscription.status}`) : user.subscription.status }}</strong></p>
                 <p v-if="user.subscription.currentPeriodEnd && user.subscription.status !== 'canceled'">
-                    {{ user.subscription.cancelAtPeriodEnd ? 'Termina el' : 'Se renueva el' }}
-                    {{ new Date(user.subscription.currentPeriodEnd).toLocaleDateString('es-MX', { dateStyle: 'long' }) }}
+                    {{ $t(user.subscription.cancelAtPeriodEnd ? 'billing.endsOn' : 'billing.renewsOn', { date: new Date(user.subscription.currentPeriodEnd).toLocaleDateString(dateLocale(), { dateStyle: 'long' }) }) }}
                 </p>
             </section>
         </div>
@@ -45,16 +47,17 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import { dateLocale } from '@/i18n';
 import Button from '@/components/common/Buttons/Button.vue';
+import PageHeader from '@/components/common/PageHeader.vue';
 import { useUserStore } from '@/stores/userStore';
 import { getUserFromCookiesApi } from '@/api/authApi';
 import { goToCheckoutService, goToPortalService } from '@/services/paymentService';
 
 const PLANS = [
-    { key: 'free', name: 'Free', price: 'MX$0', period: '', features: ['3 proyectos propios', 'Equipos de hasta 5 personas', 'Tablero, recordatorios e inbox', 'Colaboración en tiempo real'] },
-    { key: 'pro', name: 'Pro', price: 'MX$99', period: 'al mes', features: ['Proyectos ilimitados', 'Equipos sin límite', 'Todo lo del plan Free', 'Cancela cuando quieras desde el portal'] },
+    { key: 'free', name: 'Free', price: 'MX$0' },
+    { key: 'pro', name: 'Pro', price: 'MX$99' },
 ];
-const STATUS = { active: 'Activa', trialing: 'En prueba', past_due: 'Pago pendiente', canceled: 'Cancelada', incomplete: 'Incompleta', unpaid: 'Sin pagar' };
 
 const store = useUserStore();
 const route = useRoute();
@@ -69,19 +72,19 @@ const refreshUser = async () => {
 
 // The webhook can land a moment after Stripe redirects back
 const waitForPro = async () => {
-    banner.value = { ok: true, text: 'Confirmando tu pago...' };
+    banner.value = { ok: true, text: 'billing.confirming' };
     for (let attempt = 0; attempt < 10 && current.value !== 'pro'; attempt++) {
         await refreshUser();
         if (current.value !== 'pro') await new Promise(resolve => setTimeout(resolve, 2000));
     }
     banner.value = current.value === 'pro'
-        ? { ok: true, text: '¡Listo! Ya tienes FocusTask Pro.' }
-        : { ok: false, text: 'El pago se está procesando, recarga en unos segundos.' };
+        ? { ok: true, text: 'billing.done' }
+        : { ok: false, text: 'billing.processing' };
 };
 
 onMounted(async () => {
     if (route.query.checkout === 'success') return waitForPro();
-    if (route.query.checkout === 'cancel') banner.value = { ok: false, text: 'Cancelaste el pago, sigues en el plan Free.' };
+    if (route.query.checkout === 'cancel') banner.value = { ok: false, text: 'billing.canceled' };
     await refreshUser();
 });
 </script>

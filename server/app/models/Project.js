@@ -46,5 +46,7 @@ const ProjectSchema = new Schema({
 }, { timestamps: true })
 
 
+ProjectSchema.index({ name: 'text', description: 'text' }, { weights: { name: 3 }, default_language: 'none' });
+
 const Project = model('Project', ProjectSchema);
 module.exports = Project;

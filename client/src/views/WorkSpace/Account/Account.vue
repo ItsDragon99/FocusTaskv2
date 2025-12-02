@@ -1,81 +1,40 @@
 <template>
+    <div class="w-full min-w-0">
+        <div class="mx-auto max-w-4xl px-4 py-8 md:px-8">
+            <PageHeader :title="$t('account.profile')" :subtitle="$t('account.subtitle')">
+                <Button :mode="editMode ? 'secondary' : 'primary'" :action="toggleEditMode">
+                    {{ $t(editMode ? 'common.cancel' : 'account.edit') }}
+                </Button>
+            </PageHeader>
 
-    <div
-        class="w-full h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center  justify-start overflow-y-auto ">
-
-        <div class="w-full  flex items-end  justify-center" :style="{ backgroundColor: form.background || '' }">
-            <div
-                class="w-56 h-56 shadow-lg border-4 border-gray-700 rounded-full object-cover text-gray-700 font-semibold flex items-center justify-center  transform translate-y-16 md:translate-y-11 mb-7 md:-mb-3">
-                <Avatar :user="form" />
-            </div>
-
-        </div>
-
-
-        <div class="mt-16 w-full max-w-2xl   dark:text-white text-black p-6 rounded-lg ">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-xl w-full font-semibold">Perfil</h2>
-
-                <div class="flex items-center justify-end space-x-5">
-                    <Button :mode="'primary'" :title="editMode ? 'Deshabilitar' : 'Habilitar'" :action="toggleEditMode">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                :d="editMode ? 'M5 12h14m-7-7l7 7-7 7' : 'M11 17l-5-5m0 0l5-5m-5 5h12'" />
-                        </svg>
-                    </Button>
-                    <ThemeToggle />
+            <form @submit.prevent="saveChanges" class="grid gap-8 md:grid-cols-[200px_1fr]">
+                <div class="flex flex-col items-center gap-3 md:items-start">
+                    <div class="h-40 w-40 rounded-full p-1.5 ring-2 ring-ink dark:ring-white" :style="{ background: form.background || undefined }">
+                        <Avatar :user="form" class="text-5xl" />
+                    </div>
+                    <p class="text-xl font-semibold">{{ form.nickname || form.name }}</p>
+                    <p class="text-sm text-muted dark:text-muted-dark">{{ form.email }}</p>
                 </div>
 
-            </div>
-
-            <form @submit.prevent="saveChanges" class="space-y-4">
-
-                <div class="text-center">
-                    <div v-if="!editMode" class="text-2xl font-semibold">
-                        {{ form.nickname ? form.nickname : form.name }}
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                    <Input v-model="form.name" :error-model-value="errors.name" :disabled="!editMode"
+                        :label-value="$t('auth.name')" :placeholder="$t('account.namePlaceholder')" required />
+                    <Input v-model="form.nickname" :error-model-value="errors.nickname" :disabled="!editMode"
+                        :label-value="$t('auth.nickname')" :placeholder="$t('account.nicknamePlaceholder')" />
+                    <Input v-model="form.email" :error-model-value="errors.email" type="email" :disabled="!editMode"
+                        :label-value="$t('auth.email')" :placeholder="$t('auth.email')" required class="md:col-span-2" />
+                    <TextArea v-model="form.biography" :error-model-value="errors.biography" :disabled="!editMode"
+                        :label-value="$t('account.biography')" :placeholder="$t('account.biographyPlaceholder')" class="md:col-span-2" />
+                    <Input v-model="form.background" :error-model-value="errors.background" :disabled="!editMode"
+                        :label-value="$t('account.background')" type="color" />
+                    <Input type="file" @change="onFileChange" :error-model-value="errors.photo" :label-value="$t('account.photo')"
+                        :disabled="!editMode" />
+                    <div v-if="editMode" class="flex justify-end md:col-span-2">
+                        <Button mode="primary" type="submit">{{ $t('common.saveChanges') }}</Button>
                     </div>
-                    <div v-if="editMode">
-                        <Input :customClass="`text-center`" v-model="form.nickname" :error-model-value="errors.nickname"
-                            placeholder="Ingresa tu apodo" type="text" />
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <Input v-model="form.name" :error-model-value="errors.name" :disabled="!editMode"
-                            label-value="Nombre" placeholder="Nombre completo" required />
-                    </div>
-
-                    <div>
-                        <Input v-model="form.email" :error-model-value="errors.email" :type="`email`"
-                            :disabled="!editMode" label-value="Correo Electrónico" placeholder="Correo electrónico"
-                            required />
-                    </div>
-
-                    <div class="md:col-span-2">
-                        <TextArea v-model="form.biography" :error-model-value="errors.biography" :disabled="!editMode"
-                            label-value="Biografia:" placeholder="Escribe algo sobre ti" />
-                    </div>
-
-                    <div>
-                        <Input v-model="form.background" :error-model-value="errors.background" :disabled="!editMode"
-                            error-model-value="errors.background" label-value="Color de fondo:" :type="`color`" />
-                    </div>
-
-                    <div>
-                        <Input type="file" @change="onFileChange" :error-model-value="errors.photo" label-value="Foto:"
-                            :disabled="!editMode" />
-                    </div>
-                </div>
-
-                <div v-if="editMode" class="flex justify-end">
-                    <Button :mode="'success'" :title="'Guardar cambios'" :type="`submit`" />
                 </div>
             </form>
         </div>
-
-
     </div>
 </template>
 
@@ -83,7 +42,7 @@
 <script setup>
 import { ref, watch, onMounted } from 'vue';
 
-import ThemeToggle from '@/components/common/Buttons/ThemeToggle.vue';
+import PageHeader from '@/components/common/PageHeader.vue';
 import Avatar from '../components/User/Avatar.vue';
 import Button from '@/components/common/Buttons/Button.vue';
 import Input from '@/components/common/Inputs/Input.vue';
@@ -111,14 +70,15 @@ onMounted(() => {
     }
 });
 
+// Cancelling puts back what is saved
 const toggleEditMode = () => {
+    if (editMode.value) Object.assign(form.value, userStore.getUser);
     editMode.value = !editMode.value;
 };
 
 const saveChanges = () => {
     const isValid = validate();
-    const { password, ...userDTO } = form.value
-    console.log(errors)
+    const { password, ...userDTO } = form.value;
     if (isValid) {
         const { updateUser } = useUserStore();
         updateUser(userDTO).then(({ status }) => {
@@ -129,17 +89,7 @@ const saveChanges = () => {
 };
 const onFileChange = async (event) => {
     const file = event.target.files[0];
-    if (file) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            form.photo = e.target.result;
-        };
-        reader.readAsDataURL(file);
-    }
-    const newFile = await encodeFileAsBase64URL(file);
-    form.value.photo = newFile;
-    console.log(form.value.photo)
+    if (file) form.value.photo = await encodeFileAsBase64URL(file);
 };
-
 
 </script>

@@ -3,16 +3,16 @@ import { OBJECT_UUID_MDB_REGEX } from '@/utils/regexUtils';
 
 export const baseProjectSchema = z.object({
     _id: z.string()
-        .length(24, "El ID debe ser un ObjectId válido")
-        .regex(OBJECT_UUID_MDB_REGEX, "El ID debe ser un ObjectId válido")
+        .length(24, "validation.objectId")
+        .regex(OBJECT_UUID_MDB_REGEX, "validation.objectId")
         .optional(),
     name: z.string()
-        .min(5, "El nombre del projecto debe ser al menos de 5 caracteres")
-        .max(50, "El nombre del proyecto no debe tener mas de 50 caracteres")
+        .min(5, "validation.projectNameMin")
+        .max(50, "validation.projectNameMax")
         .default(''),
     description: z.string()
-        .min(10, "La descripcion del proyecto debe tener al menos 10 caracteres")
-        .max(250, "La descripcion no debe ser mayoor a 250 caracteres")
+        .min(10, "validation.projectDescriptionMin")
+        .max(250, "validation.projectDescriptionMax")
         .default(''),
     image: z.string()
         .optional()
@@ -23,27 +23,27 @@ export const baseProjectSchema = z.object({
             if (/^https?:\/\//.test(val)) return true;
             return false;
         }, {
-            message: 'La foto debe ser valida como url o imagen nueva',
+            message: 'validation.image',
         })
     ,
     members: z
         .array(
             z.string()
-                .length(24, "El ID debe ser un ObjectId válido")
-                .regex(OBJECT_UUID_MDB_REGEX, "El ID debe ser un ObjectId válido")
+                .length(24, "validation.objectId")
+                .regex(OBJECT_UUID_MDB_REGEX, "validation.objectId")
         )
         .refine((arr) => {
             const unique = new Set(arr);
             return unique.size === arr.length;
         }, {
-            message: "No pueden repetirse los miembros"
+            message: "validation.uniqueMembers"
         })
         .optional()
 });
 export const fullProjectSchema = baseProjectSchema.extend({
     owner: z.string()
-        .length(24, "El ID debe ser un ObjectId válido")
-        .regex(OBJECT_UUID_MDB_REGEX, "El ID debe ser un ObjectId válido")
+        .length(24, "validation.objectId")
+        .regex(OBJECT_UUID_MDB_REGEX, "validation.objectId")
         .optional()
 })
 

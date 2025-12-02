@@ -1,3 +1,75 @@
 @import url("./animations.css");
 @import url("./spinners/spinner.css");
 @import url("./transitions/transitions.css");
+
+body {
+  background: #FFFFFF;
+  color: #0F2347;
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  font-feature-settings: "tnum" 1;
+}
+
+.dark body {
+  background: #0B2350;
+  color: #E8F0FF;
+}
+
+/* Drafting paper: a faint blue grid with a heavier line every fifth square */
+.grid-paper {
+  background-color: #F5F7FB;
+  background-image:
+    linear-gradient(rgba(36, 111, 224, .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 111, 224, .10) 1px, transparent 1px),
+    linear-gradient(rgba(36, 111, 224, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 111, 224, .045) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+.dark .grid-paper {
+  background-color: #0B2350;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+}
+/* The same grid in white over the brand blue */
+.grid-blue {
+  background-color: #246FE0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.dark .grid-blue { background-color: #174a96; }
+
+/* Wide cut of Archivo for headings, like the lettering on a drawing's title block */
+.font-wide { font-stretch: 125%; letter-spacing: -0.01em; }
+.font-narrow { font-stretch: 82%; }
+
+:focus-visible {
+  outline: 2px solid #246FE0;
+  outline-offset: 2px;
+}
+.dark :focus-visible, .grid-blue :focus-visible { outline-color: #FFFFFF; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Balloon callout: a count or initials in a ring, as drawings number their parts */
+.balloon {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.3rem;
+  border: 1.5px solid currentColor;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  font-stretch: 100%;
+}

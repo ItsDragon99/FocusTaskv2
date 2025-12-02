@@ -64,12 +64,12 @@ export const workspaceRoutes = [
                 props: true,
             },
             {
-                path: 'logout',
-                name: 'workspace-logout',
-                component: () => import('@/views/WorkSpace/Account/Logout.vue'),
+                path: 'settings',
+                name: 'workspace-settings',
+                component: () => import('@/views/WorkSpace/Account/Settings.vue'),
                 meta: {
-                    title: "Logout",
-                    workSpacePath: "workspace-logout",
+                    title: "Settings",
+                    workSpacePath: "workspace-settings",
                 },
                 props: true,
             },

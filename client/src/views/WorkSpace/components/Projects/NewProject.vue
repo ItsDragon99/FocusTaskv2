@@ -1,113 +1,84 @@
 <template>
     <Modal :modalProps="modal" @closeModal="closeModal">
         <template #trigger>
-            <div class="flex gap-3 items-center w-full">
-
-                <div v-if="!projectInProps._id"
-                    class="flex items-center gap-2 text-black dark:text-gray-300 hover:text-gray-600 dark:hover:text-gray-200 px-4 py-2 cursor-pointer rounded transition-colors">
-                    <AddIcon />
-                    <button type="button" @click="openModal" class="font-semibold focus:outline-none"
-                        aria-label="Crear nuevo proyecto">
-                        Nuevo Proyecto
-                    </button>
-                </div>
-
-                <Button v-if="projectInProps && projectInProps._id" mode="secondary" :action="openModal"
-                    :title="`Editar ${projectInProps.name}`" />
-            </div>
+            <button v-if="!isEdit" type="button" @click="openModal" v-bind="$attrs" :aria-label="$t('project.new')"
+                class="flex w-full shrink-0 items-center gap-3 rounded px-4 py-2 text-left text-sm font-semibold">
+                <AddIcon />
+                <span class="hidden sm:inline">{{ $t('project.new') }}</span>
+            </button>
+            <Button v-else mode="secondary" :action="openModal" :title="$t('project.edit')" />
         </template>
 
-
-        <template #content class="w-full">
-            <form @submit.prevent="handleSubmit" class="space-y-4">
-                <Input v-model="form.name" :errorModelValue="errors.name" labelValue="Nombre del Proyecto:"
-                    :required="true" placeholder="Nombre del proyecto" class="w-full" />
-
+        <template #content>
+            <form @submit.prevent="handleSubmit" class="space-y-5" novalidate>
+                <Input v-model="form.name" :errorModelValue="errors.name" :labelValue="$t('project.name')"
+                    :required="true" :placeholder="$t('project.namePlaceholder')" />
                 <Input v-model="form.description" :errorModelValue="errors.description"
-                    placeholder="Descripción del proyecto" labelValue="Descripción:" class="w-full" required />
-
-                <Input type="file" @change="onFileChange" :error-model-value="errors.image" label-value="Foto:"
-                    class="w-full" />
+                    :placeholder="$t('project.descriptionPlaceholder')" :labelValue="$t('drawer.description')" :required="true" />
+                <Input type="file" @change="onFileChange" :error-model-value="errors.image" :label-value="$t('project.image')" />
                 <ProjectBackground
                     v-if="previewProject && previewProject.image && !previewProject.image.startsWith('#')"
                     :key="previewProject.image" :project="previewProject" />
-                <AddMembersProject :usersInProject="projectInProps.members" @update:members="onMembersUpdate" />
-                <div class="flex justify-end">
-                    <Button mode="primary" :title="titleOfButton" type="submit" />
+                <AddMembersProject :usersInProject="project.members" @update:members="onMembersUpdate" />
+                <p v-if="failed" class="text-sm font-medium text-alert" role="alert">{{ $t('project.saveFailed') }}</p>
+                <div class="flex flex-col-reverse gap-3 border-t border-rule pt-5 sm:flex-row sm:justify-end dark:border-rule-dark">
+                    <Button mode="secondary" :action="closeModal">{{ $t('common.cancel') }}</Button>
+                    <Button mode="primary" type="submit" :disabled="saving">{{ $t(isEdit ? 'common.saveChanges' : 'project.create') }}</Button>
                 </div>
             </form>
-
         </template>
     </Modal>
 </template>
 
 <script setup>
-import { defineProps, reactive, ref, onMounted, watch } from 'vue';
-
+import { t } from "@/i18n";
+import { computed, reactive, ref } from 'vue';
+import { useRouter } from 'vue-router';
 import Modal from "@/components/common/Modal/Modal.vue";
 import Button from "@/components/common/Buttons/Button.vue";
 import Input from "@/components/common/Inputs/Input.vue";
 import AddIcon from "@/assets/icons/AddIcon.vue";
-import ProjectBackground from "./ProjectBackground.vue"
-import AddMembersProject from "./AddMembersProject.vue"
+import ProjectBackground from "./ProjectBackground.vue";
+import AddMembersProject from "./AddMembersProject.vue";
 import { encodeFileAsBase64URL } from '@/helpers/imageBase64';
 import { useProjectStore } from "@/stores/projectStore";
 import { useFormValidation } from '@/composables/useFormComposable';
-import {
-    defaultProject,
-    fullProjectSchema
-} from '@/schemas/projectSchema';
+import { fullProjectSchema } from '@/schemas/projectSchema';
 
-
-
-const { form, errors, validate, clear } = useFormValidation(fullProjectSchema);
+defineOptions({ inheritAttrs: false });
 
 const props = defineProps({
-    project: {
-        type: Object,
-        required: false,
-        default: () => ({ ...defaultProject })
-    }
+    project: { type: Object, required: false, default: () => ({ members: [] }) },
 });
-const projectInProps = props.project;
-const titleOfButton = ref("Crear proyecto");
+const isEdit = computed(() => !!props.project._id);
+const router = useRouter();
+const store = useProjectStore();
+const { form, errors, validate, clear } = useFormValidation(fullProjectSchema);
 
-onMounted(() => {
-    if (projectInProps) {
-        Object.keys(errors).forEach(key => delete errors[key]);
-        previewProject.value = { ...projectInProps };
-        const sanitized = {
-            ...projectInProps,
-            owner: projectInProps.owner?._id || '',
-            image:
-                typeof projectInProps.image === 'string' &&
-                    (projectInProps.image.startsWith('data:image/') || projectInProps.image.startsWith('http'))
-                    ? projectInProps.image
-                    : '',
-            members: Array.isArray(projectInProps.members)
-                ? projectInProps.members.map(m => typeof m === 'object' ? m._id : m)
-                : []
-        };
-
-        Object.assign(form.value, sanitized);
-        titleOfButton.value = "Editar Proyecto";
-    }
-});
-
-const onMembersUpdate = (ids) => {
-    form.value.members = ids;
-};
+const previewProject = ref(null);
+const saving = ref(false);
+const failed = ref(false);
 
 const modal = reactive({
-    title: 'Nuevo Proyecto',
-    show: false
+    get title() { return isEdit.value ? t('project.edit') : t('project.new'); },
+    show: false,
 });
 
-watch(() => form.value.name, (newName) => {
-    modal.title = newName ? newName : 'Nuevo Proyecto';
-});
-
+// Fills the form from the project every time it opens, so a cancelled edit leaves nothing behind
 const openModal = () => {
+    clear();
+    failed.value = false;
+    if (isEdit.value) {
+        const { _id, name, description, image, members = [] } = props.project;
+        Object.assign(form.value, {
+            _id, name, description,
+            image: typeof image === 'string' && (image.startsWith('data:image/') || image.startsWith('http')) ? image : '',
+            members: members.map(m => typeof m === 'object' ? m._id : m),
+        });
+        previewProject.value = { ...props.project };
+    } else {
+        previewProject.value = null;
+    }
     modal.show = true;
 };
 
@@ -115,43 +86,33 @@ const closeModal = () => {
     modal.show = false;
 };
 
-const previewProject = ref(null)
+const onMembersUpdate = (ids) => {
+    form.value.members = ids;
+};
 
 const onFileChange = async (event) => {
     const file = event.target.files[0];
     if (!file) return;
-    const base64 = await encodeFileAsBase64URL(file);
-    form.value.image = base64;
+    form.value.image = await encodeFileAsBase64URL(file);
     previewProject.value = { ...form.value };
 };
 
-const handleSubmit = () => {
-    form.value.owner = projectInProps?.owner?._id || '';
-    const isValid = validate();
-    const projectDTO = form.value
-    console.log(errors)
-    if (isValid) {
-        if (!projectInProps._id) {
-            const { createProject } = useProjectStore();
-            createProject(projectDTO).then((success) => {
-                if (success) {
-                    closeModal();
-                    clear();
-                }
-            }).finally(() => {
-                window.location.reload();
-            });
-        } else {
-            const { updateProject } = useProjectStore();
-            updateProject(projectDTO).then((success) => {
-                if (success) {
-                    closeModal();
-                    clear();
-                }
-            }).finally(() => {
-                window.location.reload();
-            });
-        }
+const handleSubmit = async () => {
+    if (!validate()) return;
+    saving.value = true;
+    failed.value = false;
+    const { owner, ...dto } = form.value;
+    if (isEdit.value) {
+        const ok = await store.updateProject(dto);
+        if (ok) closeModal();
+        else failed.value = true;
+    } else {
+        const created = await store.createProject(dto);
+        if (created?._id) {
+            closeModal();
+            router.push({ name: 'workspace-project', params: { projectId: created._id } });
+        } else failed.value = true;
     }
+    saving.value = false;
 };
 </script>

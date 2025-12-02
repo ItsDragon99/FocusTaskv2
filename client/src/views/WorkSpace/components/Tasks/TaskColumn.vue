@@ -1,14 +1,14 @@
 <template>
-    <div class="flex flex-col rounded-2xl bg-gray-100 dark:bg-slate-900 border border-gray-200 dark:border-slate-700">
-        <header class="flex items-center justify-between px-4 py-3">
-            <h3 class="text-sm font-bold uppercase tracking-wide text-gray-700 dark:text-gray-200">{{ title }}</h3>
-            <span class="text-xs font-semibold text-[#246FE0]">{{ tasks.length }}</span>
+    <section class="flex flex-col rounded-md bg-rack dark:bg-rack-dark">
+        <header class="flex items-center justify-between px-3 pb-1 pt-3">
+            <h3 class="text-sm font-semibold text-ink-soft dark:text-muted-dark">{{ title }}</h3>
+            <span class="balloon !h-5 !min-w-[1.25rem] text-[11px] text-ink-soft dark:text-muted-dark">{{ tasks.length }}</span>
         </header>
-        <VueDraggable v-model="tasks" group="tasks" :animation="180" ghost-class="opacity-40" :data-status="status"
-            @add="onAdd" class="flex flex-col gap-3 px-3 pb-3 min-h-[200px] max-h-[60vh] overflow-y-auto">
-            <TaskCard v-for="task in tasks" :key="task._id" :task="task" @open="$emit('open', $event)" />
+        <VueDraggable v-model="tasks" group="tasks" :animation="160" ghost-class="strip-ghost" :data-status="status"
+            @add="onAdd" class="flex min-h-[220px] max-h-[66vh] flex-col gap-1.5 overflow-y-auto p-2">
+            <TaskCard v-for="task in tasks" :key="task._id" :task="task" :prefix="prefix" @open="$emit('open', $event)" />
         </VueDraggable>
-    </div>
+    </section>
 </template>
 
 <script setup>
@@ -19,6 +19,7 @@ import TaskCard from './TaskCard.vue';
 const props = defineProps({
     title: String,
     status: { type: String, required: true },
+    prefix: { type: String, default: 'FT' },
 });
 const tasks = defineModel({ type: Array, default: () => [] });
 const emit = defineEmits(['open', 'moved']);
@@ -31,3 +32,10 @@ const onAdd = async (event) => {
     if (task) emit('moved', task, props.status);
 };
 </script>
+
+<style scoped>
+:deep(.strip-ghost) {
+    opacity: 0.35;
+    outline: 1px dashed #246FE0;
+}
+</style>

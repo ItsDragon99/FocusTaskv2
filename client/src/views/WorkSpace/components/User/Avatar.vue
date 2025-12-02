@@ -5,8 +5,7 @@
             class="h-full w-full rounded-full object-cover transition-opacity duration-500"
             :class="isLoaded ? 'opacity-100 animate-fade-scale' : 'opacity-0'" @load="handleImageLoad" ref="imageRef" />
 
-        <div v-else :title="user.name" class="h-full w-full rounded-full bg-neutral-200 dark:bg-neutral-700 flex
-             items-center justify-center text-neutral-800 dark:text-neutral-200 font-semibold text-lg uppercase">
+        <div v-else :title="user.name" class="flex h-full w-full items-center justify-center rounded-full bg-rack text-[0.8em] font-bold uppercase text-ink ring-[1.5px] ring-inset ring-ink/50 dark:bg-white/15 dark:text-white dark:ring-white/50">
             {{ user.nickname ? user.nickname.charAt(0) : (user.name ? user.name.charAt(0) : 'N/A') }}
         </div>
     </div>

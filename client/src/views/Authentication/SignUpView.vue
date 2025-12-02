@@ -1,44 +1,26 @@
 <template>
-    <main class="w-full h-screen flex flex-col items-center justify-center  p-2 sm:px-4">
-        <div class="max-w-sm w-full text-gray-600 space-y-5 dark:text-gray-300">
-            <div class="text-center grid justify-items-center">
-                <router-link class="flex items-center justify-between" to="/">
-                    <Logo></Logo>
-                </router-link>
-                <div class="mt-5 space-y-2">
-                    <h3 class="text-gray-800 dark:text-gray-100 text-2xl font-bold sm:text-3xl">
-                        Create an account
-                    </h3>
-                    <p class="">
-                        Already have an account?
-                        <router-link to="/login">
-                            <a
-                                class="text-[#206BDE] dark:text-[#67acfa] transition-colors duration-300 hover:text-[#174a96] dark:hover:text-[#3b82f6] underline underline-offset-2 cursor-pointer">
-                                Log in
-                            </a>
-                        </router-link>
-                    </p>
-                </div>
-            </div>
-            <form class="space-y-5" @submit.prevent="submitForm">
-                <Input type="text" required label-value="Name" v-model="form.name" :error-model-value="errors.name"
-                    autofocus />
-                <Input type="email" required label-value="Email" v-model="form.email" :error-model-value="errors.email"
-                    autocomplete="email" />
-                <Input type="password" required label-value="Contraseña" v-model="form.password"
-                    :error-model-value="errors.password" />
-                <Input type="password" required label-value="Repite la contraseña" v-model="form.confirmPassword"
-                    :error-model-value="errors.confirmPassword" />
-                <Button mode="primary" type="submit" title="Crear cuenta" />
-            </form>
-            <ButtonGoogle />
-        </div>
-    </main>
+    <AuthFrame :title="$t('auth.signupTitle')">
+        <template #lead>{{ $t('auth.signupLead') }}</template>
+        <form class="space-y-5" @submit.prevent="submitForm">
+            <Input type="text" required :label-value="$t('auth.name')" v-model="form.name" :error-model-value="errors.name"
+                autofocus autocomplete="name" />
+            <Input type="email" required :label-value="$t('auth.email')" v-model="form.email" :error-model-value="errors.email"
+                autocomplete="email" />
+            <Input type="password" required :label-value="$t('auth.password')" v-model="form.password"
+                :error-model-value="errors.password" autocomplete="new-password" />
+            <Input type="password" required :label-value="$t('auth.repeatPassword')" v-model="form.confirmPassword"
+                :error-model-value="errors.confirmPassword" autocomplete="new-password" />
+            <Button mode="primary" type="submit" :title="$t('auth.createAccount')" class="w-full" />
+        </form>
+        <template #switch>
+            {{ $t('auth.haveAccount') }}
+            <router-link :to="{ name: 'login' }" class="font-semibold text-signal-deep underline underline-offset-4 hover:text-ink dark:text-white dark:hover:text-signal-light">{{ $t('auth.login') }}</router-link>
+        </template>
+    </AuthFrame>
 </template>
 <script setup>
-import Logo from '@/components/Logo/Logo.vue';
+import AuthFrame from './AuthFrame.vue';
 import Input from '@/components/common/Inputs/Input.vue';
-import ButtonGoogle from '@/components/common/Buttons/ButtonGoogle.vue';
 import Button from '@/components/common/Buttons/Button.vue';
 
 import { useUserStore } from "@/stores/userStore";
@@ -57,7 +39,7 @@ const submitForm = () => {
         const { register } = useUserStore();
         register(userDTO).then((status) => {
             if (String(status).startsWith("20"))
-                router.push('/');
+                router.push({ name: 'workspace-home' });
             else
                 clear()
         });
