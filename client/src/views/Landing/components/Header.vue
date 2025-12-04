@@ -14,6 +14,7 @@
 
             <div class="hidden items-center gap-2 md:flex">
                 <ThemeToggle />
+                <LocaleSwitch />
                 <router-link :to="{ name: 'login' }" :class="buttonClass('secondary')">{{ $t('auth.login') }}</router-link>
                 <router-link :to="{ name: 'signup' }" :class="buttonClass('primary')">{{ $t('auth.signup') }}</router-link>
             </div>
@@ -33,7 +34,7 @@
                 <router-link :to="{ name: 'login' }" :class="buttonClass('secondary')">{{ $t('auth.login') }}</router-link>
                 <router-link :to="{ name: 'signup' }" :class="buttonClass('primary')">{{ $t('auth.signup') }}</router-link>
             </div>
-            <div class="flex items-center gap-3 px-3 pt-2" @click.stop><ThemeToggle /></div>
+            <div class="flex items-center gap-3 px-3 pt-2" @click.stop><ThemeToggle /><LocaleSwitch /></div>
         </nav>
     </header>
 </template>
@@ -42,6 +43,7 @@
 import { ref } from 'vue';
 import Logo from '@/components/Logo/Logo.vue';
 import ThemeToggle from '@/components/common/Buttons/ThemeToggle.vue';
+import LocaleSwitch from '@/components/common/LocaleSwitch.vue';
 import { buttonClass } from '@/components/common/Buttons/buttonStyles';
 
 const LINKS = ['features', 'about', 'prices'];

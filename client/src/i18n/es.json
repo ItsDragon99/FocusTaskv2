@@ -356,8 +356,8 @@
           "text": "Adjunta archivos de hasta 10 MB y conversa dentro de cada tarea."
         },
         "languages": {
-          "title": "Claro u oscuro",
-          "text": "Elige el tema en Ajustes o desde la página de inicio; se recuerda en este navegador."
+          "title": "Español e inglés, claro u oscuro",
+          "text": "Cambia el idioma y el tema cuando quieras; la API responde en el idioma que elijas."
         }
       }
     },
@@ -423,9 +423,13 @@
   },
   "settings": {
     "title": "Ajustes",
-    "subtitle": "Apariencia y tu sesión en este navegador.",
+    "subtitle": "Idioma, apariencia y tu sesión en este navegador.",
     "lightTheme": "Claro",
     "darkTheme": "Oscuro",
+    "language": {
+      "title": "Idioma",
+      "text": "Cambia la interfaz y los mensajes de error del servidor."
+    },
     "theme": {
       "title": "Apariencia",
       "text": "Se guarda en este navegador."
