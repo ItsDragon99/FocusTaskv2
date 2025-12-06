@@ -18,12 +18,14 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import esLocale from '@fullcalendar/core/locales/es';
+import { useI18n } from 'vue-i18n';
 import { getAllMyTasksService, updateTaskService } from '@/services/taskService';
 import { isOverdue } from '../components/Tasks/taskMeta';
 
 const COLORS = { high: '#174a96', medium: '#246FE0', low: '#67acfa' };
 
 const router = useRouter();
+const { locale } = useI18n();
 const tasks = ref([]);
 
 const events = computed(() => tasks.value.filter(task => task.due_date).map(task => ({
@@ -53,7 +55,7 @@ const move = async ({ event, revert }) => {
 const options = computed(() => ({
   plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
   locales: [esLocale],
-  locale: 'es',
+  locale: locale.value,
   initialView: 'dayGridMonth',
   headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek' },
   height: 'auto',
