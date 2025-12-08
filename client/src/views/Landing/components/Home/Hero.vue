@@ -54,13 +54,14 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
-import { t } from '@/i18n';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import Logo from '@/components/Logo/Logo.vue';
 import TaskCard from '@/views/WorkSpace/components/Tasks/TaskCard.vue';
 import ProjectTile from '@/views/WorkSpace/components/Projects/ProjectTile.vue';
 import { buttonClass } from '@/components/common/Buttons/buttonStyles';
 
+const { t, locale } = useI18n();
 const frame = ref(null);
 
 const at = (days, hour) => {
@@ -88,6 +89,7 @@ const makeBoard = (moved) => {
 
 const moved = ref(false);
 const board = ref(makeBoard(false));
+watch(locale, () => { board.value = makeBoard(moved.value); });
 
 // The one moment on the page: a teammate finishes a task and the card travels to Done
 let timer;
