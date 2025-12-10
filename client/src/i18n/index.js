@@ -1,31 +1,30 @@
+import { replayPage } from '@/helpers/pageReplay';
+import { createI18n } from 'vue-i18n';
+import axios from 'axios';
 import es from './es.json';
+import en from './en.json';
 
-// Every interface string lives in es.json, so adding a language later means one more file, not touching components
-const lookup = (key) => key.split('.').reduce((node, part) => node?.[part], es);
+export const LOCALES = { es: 'Español', en: 'English' };
 
-const fill = (text, params = {}) => text
-    .replace(/\{'@'\}/g, '@')
-    .replace(/\{(\w+)\}/g, (_, name) => params[name] ?? '');
+export const i18n = createI18n({
+    legacy: false,
+    locale: 'es',
+    fallbackLocale: 'es',
+    messages: { es, en },
+});
 
-// Same call shape as vue-i18n: t(key), t(key, params) or t(key, count) with "zero | one | many" messages
-export const t = (key, arg) => {
-    const text = lookup(key);
-    if (typeof text !== 'string') return key;
-    if (typeof arg !== 'number') return fill(text, arg);
-    const forms = text.split(' | ');
-    const form = forms.length === 3 ? forms[Math.min(arg, 2)] : forms[arg === 1 ? 0 : forms.length - 1];
-    return fill(form, { n: arg, count: arg });
+export const t = i18n.global.t;
+
+// Intl wants a region, Mexico for Spanish since prices are in MXN
+export const dateLocale = () => (i18n.global.locale.value === 'en' ? 'en-US' : 'es-MX');
+
+export const setLocale = (locale) => {
+    if (!LOCALES[locale]) return;
+    if (i18n.global.locale.value !== locale) replayPage();
+    i18n.global.locale.value = locale;
+    localStorage.setItem('locale', locale);
+    document.documentElement.lang = locale;
+    axios.defaults.headers.common['Accept-Language'] = locale;
 };
 
-export const dateLocale = () => 'es-MX';
-
-export const i18n = {
-    install(app) {
-        Object.assign(app.config.globalProperties, {
-            $t: t,
-            $te: (key) => typeof lookup(key) === 'string',
-            $tm: lookup,
-            $rt: (text) => text,
-        });
-    },
-};
+setLocale(localStorage.getItem('locale') ?? 'es');

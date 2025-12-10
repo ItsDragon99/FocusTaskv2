@@ -12,7 +12,16 @@
                     <p class="mt-1 text-sm text-ink-soft dark:text-muted-dark">{{ $t(`settings.${row.key}.text`) }}</p>
                 </div>
 
-                <fieldset v-if="row.key === 'theme'" class="grid gap-3 sm:grid-cols-2">
+                <fieldset v-if="row.key === 'language'" class="grid gap-3 sm:grid-cols-2">
+                    <legend class="sr-only">{{ $t('settings.language.title') }}</legend>
+                    <label v-for="(name, code) in LOCALES" :key="code" :class="option(locale === code)">
+                        <input type="radio" name="language" class="sr-only" :value="code" :checked="locale === code" @change="setLocale(code)" />
+                        <span class="font-mono text-sm uppercase" :class="locale === code ? 'text-signal dark:text-signal-light' : 'text-muted dark:text-muted-dark'">{{ code }}</span>
+                        <span class="font-semibold">{{ name }}</span>
+                    </label>
+                </fieldset>
+
+                <fieldset v-else-if="row.key === 'theme'" class="grid gap-3 sm:grid-cols-2">
                     <legend class="sr-only">{{ $t('settings.theme.title') }}</legend>
                     <label v-for="mode in themes" :key="mode.value" :class="option(dark === mode.value)">
                         <input type="radio" name="theme" class="sr-only" :checked="dark === mode.value" @change="chooseTheme(mode.value)" />
@@ -55,7 +64,8 @@
 <script setup>
 import { computed, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { t } from '@/i18n';
+import { useI18n } from 'vue-i18n';
+import { t, LOCALES, setLocale } from '@/i18n';
 import { isDark, setTheme } from '@/helpers/theme';
 import { useUserStore } from '@/stores/userStore';
 import { useProjectStore } from '@/stores/projectStore';
@@ -67,9 +77,11 @@ import Modal from '@/components/common/Modal/Modal.vue';
 const router = useRouter();
 const userStore = useUserStore();
 const projectStore = useProjectStore();
+const { locale } = useI18n();
 const user = computed(() => userStore.getUser);
 
 const rows = [
+    { key: 'language' },
     { key: 'theme' },
     { key: 'session' },
     { key: 'danger', danger: true },

@@ -18,7 +18,7 @@
 
 <script setup>
 const STACK = {
-    client: 'Vue 3, Pinia, Vue Router, Tailwind CSS, Vite',
+    client: 'Vue 3, Pinia, Vue Router, vue-i18n, Tailwind CSS, Vite',
     server: 'Node 22, Express, Mongoose, Socket.IO',
     data: 'MongoDB 7 (replica set), GridFS',
     payments: 'Stripe Checkout, Customer Portal, webhooks',
