@@ -21,7 +21,7 @@ const es = {
     'There is no billing account yet': 'Todavía no tienes una cuenta de facturación',
     'Payments are not configured on this server': 'Los pagos no están configurados en este servidor',
     'This user is already a member or has a pending invitation': 'Esta persona ya es miembro o tiene una invitación pendiente',
-    'The password does not match with the database': 'El correo o la contraseña no son correctos',
+    'Invalid email or password': 'El correo o la contraseña no son correctos',
     'The owner cannot leave the project': 'El responsable no puede salir de su proyecto',
     'The invitee is required': 'Indica a quién quieres invitar',
     'The file is empty': 'El archivo está vacío',

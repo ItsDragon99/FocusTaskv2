@@ -1,33 +1,27 @@
-const { SHA3 } = require('sha3');
-const { tryCatchRawUtil } = require('../utils/tryCatchUtils');
-const { SHA3_REGEX } = require("../utils/regexUtils");
-const { ErrorResponse } = require('../responses/ErrorResponse')
+const crypto = require('node:crypto');
+const { promisify } = require('node:util');
+
+const scrypt = promisify(crypto.scrypt);
+const KEY_LENGTH = 64;
+
+// Stored as scrypt$<salt>$<key>, both hex
 exports.hashPassword = async (password) => {
-    const [error, data] = await tryCatchRawUtil(
-        async () => {
-            if (exports.isHashed(password)) return password;
-            const hash = new SHA3(512);
-            return hash.update(password).digest('hex');
-        }
-    )
-    if (error)
-        throw error;
-    else
-        return data;
-};
-exports.comparePassword = async (password, hash) => {
-    const [error, data] = await tryCatchRawUtil(
-        async () => {
-            const COMPARE_HASH = await exports.hashPassword(password);
-            if (COMPARE_HASH !== hash)
-                throw new ErrorResponse("The password does not match with the database", 401, "PASSWORD_MISMATCH");
-            return true;
-        }
-    );
-    if (error) throw error;
-    return data;
+    const salt = crypto.randomBytes(16);
+    const key = await scrypt(password, salt, KEY_LENGTH);
+    return `scrypt$${salt.toString('hex')}$${key.toString('hex')}`;
 };
 
-exports.isHashed = (password) => {
-    return SHA3_REGEX.test(password);
+const sameBytes = (a, b) => a.length === b.length && crypto.timingSafeEqual(a, b);
+
+// Accounts created before scrypt kept an unsalted SHA3-512; they still log in once and get rehashed
+const legacyMatches = (password, stored) =>
+    /^[a-f0-9]{128}$/.test(stored) &&
+    sameBytes(crypto.createHash('sha3-512').update(password).digest(), Buffer.from(stored, 'hex'));
+
+exports.verifyPassword = async (password, stored) => {
+    if (!password || !stored) return { valid: false };
+    if (!stored.startsWith('scrypt$')) return { valid: legacyMatches(password, stored), legacy: true };
+    const [, salt, key] = stored.split('$');
+    const candidate = await scrypt(password, Buffer.from(salt, 'hex'), KEY_LENGTH);
+    return { valid: sameBytes(candidate, Buffer.from(key, 'hex')) };
 };
