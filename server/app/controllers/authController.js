@@ -8,7 +8,7 @@ const {
     GOOGLE_ACCESS_TOKEN_URL, GOOGLE_CLIENT_SECRET,
     GOOGLE_TOKEN_INFO_URL
 } = require('../config/config');
-const { comparePassword } = require('../helpers/passwordHelper');
+const { verifyPassword, hashPassword } = require('../helpers/passwordHelper');
 const { tryCatchHttpUtil, tryCatchRawUtil } = require('../utils/tryCatchUtils');
 
 
@@ -23,12 +23,14 @@ exports.login = (req, res, next) => tryCatchHttpUtil(
     async () => {
         const email = req.body.email;
         const password = req.body.password;
-        if (!email || !password)
+        // Strings only: an object here would reach Mongo as a query operator
+        if (typeof email !== 'string' || typeof password !== 'string' || !email || !password)
             throw new ErrorResponse('Email and password is required', 400, "BAD_REQUEST");
-        const user = await User.findOne({ email }).orFail(
-            new ErrorResponse('User not found', 404, "USER_NOT_FOUND")
-        );
-        await comparePassword(password, user.password);
+        const user = await User.findOne({ email });
+        const { valid, legacy } = await verifyPassword(password, user?.password);
+        // Same answer for an unknown email and a wrong password, so accounts cannot be probed
+        if (!valid) throw new ErrorResponse('Invalid email or password', 401, 'INVALID_CREDENTIALS');
+        if (legacy) await User.updateOne({ _id: user._id }, { password: await hashPassword(password) });
         const token = await user.generateToken(user);
         await saveCookies(res, token);
         return { message: 'Authenticated successfully' };

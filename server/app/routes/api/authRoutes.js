@@ -2,6 +2,9 @@ const { Router } = require('express');
 const router = Router();
 const { login, loginWithGoogle, callbackGoogle,
     logout, register, getUserFromCookies } = require('../../controllers/authController');
+const { limitFailures } = require('../../middleware/rateLimitMiddleware');
+
+const authAttempts = limitFailures({ max: 10, windowMs: 15 * 60 * 1000 });
 
 
 /**
@@ -11,9 +14,10 @@ const { login, loginWithGoogle, callbackGoogle,
  * @returns {String} 200 - JWT Token
  * @throws {Error} 400 - No email or password provided
  * @throws {Error} 401 - Invalid credentials
+ * @throws {Error} 429 - Too many failed attempts from this IP
  * @throws {Error} 500 - Internal server error
  */
-router.post('/', login);
+router.post('/', authAttempts, login);
 
 /**
  * @route GET /api/v1/auth/
@@ -43,7 +47,7 @@ router.get('/google/callback', callbackGoogle);
  * @throws {Error} 400 - Invalid user data
  * @throws {Error} 500 - User not saved or internal server error
  */
-router.post('/register', register);
+router.post('/register', authAttempts, register);
 
 /**
  * @route POST /api/v1/auth/signout
