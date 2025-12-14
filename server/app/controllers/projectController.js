@@ -2,6 +2,7 @@ const Project = require('../models/Project');
 const Task = require('../models/Task');
 const Invitation = require('../models/Invitation');
 const Activity = require('../models/Activity');
+const FocusSession = require('../models/FocusSession');
 const Comment = require('../models/Comment');
 const Notification = require('../models/Notification');
 const { deleteTaskAttachments } = require('./attachmentController');
@@ -127,6 +128,7 @@ exports.deleteProject = async (req, res, next) => {
             await Task.deleteMany({ project: id });
             await Invitation.deleteMany({ project: id });
             await Activity.deleteMany({ project: id });
+            await FocusSession.deleteMany({ 'meta.project': id });
             return Project.findByIdAndDelete(id);
         },
         res, next, meta = {

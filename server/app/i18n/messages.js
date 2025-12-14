@@ -29,6 +29,7 @@ const es = {
     'The file cannot exceed 10 MB': 'El archivo no puede pasar de 10 MB',
     'The assignee must be a member of the project': 'La persona asignada debe ser miembro del proyecto',
     'Query parameter is required': 'Escribe algo para buscar',
+    'A focus session lasts between 1 and 180 minutes': 'Una sesión de enfoque dura entre 1 y 180 minutos',
     'Email and password is required': 'Escribe tu correo y tu contraseña',
     'Database unavailable': 'La base de datos no está disponible, intenta de nuevo en un momento',
     'Connection refused': 'No se pudo conectar con un servicio, intenta de nuevo en un momento',
