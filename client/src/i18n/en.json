@@ -421,6 +421,18 @@
       "tagline": "Tasks, due dates and owners on one shared board, for small teams."
     }
   },
+  "focus": {
+    "open": "Focus",
+    "title": "Focus mode",
+    "length": "Length",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "finish": "Finish and save",
+    "discard": "Discard",
+    "saved": "You logged {n} min of focus on this task.",
+    "minimum": "You can save after 1 minute"
+  },
   "settings": {
     "title": "Settings",
     "subtitle": "Language, appearance and your session in this browser.",

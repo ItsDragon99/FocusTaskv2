@@ -421,6 +421,18 @@
       "tagline": "Tareas, fechas y responsables en un tablero compartido, para equipos pequeños."
     }
   },
+  "focus": {
+    "open": "Enfocar",
+    "title": "Modo enfoque",
+    "length": "Duración",
+    "start": "Empezar",
+    "pause": "Pausar",
+    "resume": "Seguir",
+    "finish": "Terminar y guardar",
+    "discard": "Descartar",
+    "saved": "Guardaste {n} min de enfoque en esta tarea.",
+    "minimum": "Guarda a partir de 1 minuto"
+  },
   "settings": {
     "title": "Ajustes",
     "subtitle": "Idioma, apariencia y tu sesión en este navegador.",

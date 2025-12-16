@@ -8,6 +8,11 @@
                     <div class="flex items-center justify-between gap-3">
                         <span class="flex items-center gap-2 text-sm text-muted dark:text-muted-dark"><PriorityIcon :priority="task.priority" /><span class="font-mono">{{ callsign(prefix, task._id) }}</span></span>
                         <div class="flex items-center gap-2">
+                            <button v-if="task.status !== 'completed'" @click="focusing = true"
+                                :class="buttonClass('primary')">
+                                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="7" /><path d="M12 1v6M12 17v6M1 12h6M17 12h6" stroke-width="2" /></svg>
+                                {{ $t('focus.open') }}
+                            </button>
                             <button @click="$emit('close')" :aria-label="$t('common.close')"
                                 class="grid h-8 w-8 place-items-center rounded text-ink-soft hover:bg-rack hover:text-ink dark:text-muted-dark dark:hover:bg-white/10 dark:hover:text-white">
                                 <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -104,6 +109,7 @@
             </aside>
         </div>
     </Teleport>
+    <FocusMode v-if="focusing" :task="task" :code="callsign(prefix, task._id)" @close="focusing = false" />
 </template>
 
 <script setup>
@@ -111,6 +117,7 @@ import { onMounted, reactive, ref } from 'vue';
 import { useOverlay } from '@/composables/useOverlay';
 import Avatar from '../User/Avatar.vue';
 import PriorityIcon from './PriorityIcon.vue';
+import { buttonClass } from '@/components/common/Buttons/buttonStyles';
 import Button from '@/components/common/Buttons/Button.vue';
 import { useUserStore } from '@/stores/userStore';
 import { attachmentUrl } from '@/api/taskApi';
@@ -120,6 +127,7 @@ import {
     getAttachmentsService, uploadAttachmentService, deleteAttachmentService
 } from '@/services/taskService';
 import { STATUSES, PRIORITIES, callsign } from './taskMeta';
+import FocusMode from './FocusMode.vue';
 import { dateLocale } from '@/i18n';
 
 const props = defineProps({
@@ -129,9 +137,11 @@ const props = defineProps({
     prefix: { type: String, default: 'FT' },
 });
 
+const focusing = ref(false);
 const emit = defineEmits(['close', 'updated', 'deleted']);
 
 const layer = ref(null);
+// Focus mode opens on top and silences this layer, so its Esc never reaches here
 useOverlay(ref(true), layer, { onEscape: () => emit('close') });
 
 function toLocalInput(date) {
