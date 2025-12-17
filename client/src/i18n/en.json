@@ -433,6 +433,14 @@
     "saved": "You logged {n} min of focus on this task.",
     "minimum": "You can save after 1 minute"
   },
+  "heatmap": {
+    "title": "Your focus",
+    "summary": "{hours} h of focus in the last year. No active streak. | {hours} h of focus in the last year. Current streak: {streak} day. | {hours} h of focus in the last year. Current streak: {streak} days.",
+    "empty": "Open a task and press Focus to start filling this map.",
+    "cell": "{minutes} min on {date}",
+    "less": "Less",
+    "more": "More"
+  },
   "settings": {
     "title": "Settings",
     "subtitle": "Language, appearance and your session in this browser.",
