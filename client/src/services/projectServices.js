@@ -1,6 +1,6 @@
 import {
     getMyProjects, getProjectByUUID,
-    createProject, deleteProject, updateProject, removeMember, getProjectActivity
+    createProject, deleteProject, updateProject, removeMember, getProjectActivity, getProjectAnalytics
 } from "@/api/projectApi";
 import { tryCatchUtil } from "@/utils/tryCatchUtil";
 
@@ -38,5 +38,10 @@ export const removeMemberService = tryCatchUtil(async (projectId, userId) => {
 
 export const getProjectActivityService = tryCatchUtil(async (projectId, before) => {
     const response = await getProjectActivity(projectId, before);
+    return response.data.data;
+}, { showLoading: false, setErrorInStore: false });
+
+export const getProjectAnalyticsService = tryCatchUtil(async (id) => {
+    const response = await getProjectAnalytics(id, Intl.DateTimeFormat().resolvedOptions().timeZone);
     return response.data.data;
 }, { showLoading: false, setErrorInStore: false });

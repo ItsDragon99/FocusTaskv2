@@ -42,6 +42,7 @@
             </template>
           </TodoList>
         </div>
+        <ProjectAnalytics v-if="tab === 'insights'" :project="project" />
         <ActivityFeed v-if="tab === 'activity'" :project="project" />
       </div>
     </div>
@@ -56,6 +57,7 @@ import { useUserStore } from "@/stores/userStore";
 import MembersBar from "../components/Projects/MembersBar.vue";
 import TodoList from "../components/Tasks/TodoList.vue";
 import ActivityFeed from "../components/Projects/ActivityFeed.vue";
+import ProjectAnalytics from "../components/Projects/ProjectAnalytics.vue";
 import { isColor } from "@/helpers/randomColor";
 import NewProject from "../components/Projects/NewProject.vue";
 import ProjectTile from "../components/Projects/ProjectTile.vue";
@@ -70,6 +72,7 @@ export default {
     MembersBar,
     TodoList,
     ActivityFeed,
+    ProjectAnalytics,
     NewProject,
     ProjectTile,
     ModalWarning
@@ -82,7 +85,7 @@ export default {
     const userStore = useUserStore();
     const router = useRouter();
     const project = computed(() => storeProject.getProjectByUUID(props.projectId) || null);
-    const TABS = ['board', 'activity'];
+    const TABS = ['board', 'insights', 'activity'];
     const tab = ref('board');
     // Arrow keys move between tabs, as the tabs pattern expects
     const moveTab = (event) => {

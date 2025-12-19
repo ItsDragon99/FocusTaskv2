@@ -181,6 +181,7 @@
     "saveFailed": "The project could not be saved. Check the fields and try again.",
     "tabs": {
       "board": "Board",
+      "insights": "Insights",
       "activity": "Activity"
     }
   },
@@ -440,6 +441,19 @@
     "cell": "{minutes} min on {date}",
     "less": "Less",
     "more": "More"
+  },
+  "analytics": {
+    "title": "Insights",
+    "load": "Open work per person",
+    "loadTitle": "{open} open, {overdue} overdue, {done} done",
+    "loadNote": "Blue: open and on time. Red: overdue.",
+    "unassigned": "Unassigned",
+    "overdueShort": "{n} overdue | {n} overdue | {n} overdue",
+    "weekly": "Completed per week",
+    "weekTitle": "{n} completed the week of {date}",
+    "focus": "Focus in the last 30 days",
+    "focusTitle": "{minutes} min in {sessions} sessions",
+    "noFocus": "Nobody has used focus mode on this project yet."
   },
   "settings": {
     "title": "Settings",

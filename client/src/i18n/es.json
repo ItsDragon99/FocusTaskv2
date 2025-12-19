@@ -181,6 +181,7 @@
     "saveFailed": "No se pudo guardar el proyecto. Revisa los campos e inténtalo de nuevo.",
     "tabs": {
       "board": "Tablero",
+      "insights": "Análisis",
       "activity": "Actividad"
     }
   },
@@ -440,6 +441,19 @@
     "cell": "{minutes} min el {date}",
     "less": "Menos",
     "more": "Más"
+  },
+  "analytics": {
+    "title": "Análisis",
+    "load": "Carga abierta por persona",
+    "loadTitle": "{open} abiertas, {overdue} vencidas, {done} completadas",
+    "loadNote": "Azul: abiertas a tiempo. Rojo: vencidas.",
+    "unassigned": "Sin asignar",
+    "overdueShort": "{n} vencida | {n} vencida | {n} vencidas",
+    "weekly": "Completadas por semana",
+    "weekTitle": "{n} completadas la semana del {date}",
+    "focus": "Enfoque en los últimos 30 días",
+    "focusTitle": "{minutes} min en {sessions} sesiones",
+    "noFocus": "Nadie ha usado el modo enfoque en este proyecto todavía."
   },
   "settings": {
     "title": "Ajustes",

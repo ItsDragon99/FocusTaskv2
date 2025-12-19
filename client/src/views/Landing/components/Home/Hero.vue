@@ -33,7 +33,7 @@
                         <p class="mt-1 font-wide text-xl font-bold">{{ projects[0].name }}</p>
                         <p class="mt-3 flex gap-4 border-b-2 border-rule text-sm font-semibold dark:border-rule-dark">
                             <span class="-mb-0.5 border-b-2 border-signal pb-2 text-signal-deep dark:border-white dark:text-white">{{ $t('project.tabs.board') }}</span>
-                            <span class="text-ink-soft dark:text-muted-dark">{{ $t('project.tabs.activity') }}</span>
+                            <span class="text-ink-soft dark:text-muted-dark">{{ $t('project.tabs.insights') }}</span>
                         </p>
                         <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
                             <section v-for="column in columns" :key="column.status" class="rounded-md bg-rack p-2 dark:bg-rack-dark">

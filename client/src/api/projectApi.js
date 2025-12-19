@@ -24,3 +24,5 @@ export const removeMember = (projectId, userId) =>
 export const getProjectActivity = (projectId, before) =>
     axios.get(`${PROJECT_ENDPOINT}/${projectId}/activity`, { params: { before } });
 
+export const getProjectAnalytics = (id, tz) =>
+    axios.get(`/api/v1/project/${id}/analytics`, { params: { tz } });

@@ -4,17 +4,9 @@ const Task = require('../models/Task');
 const { tryCatchHttpUtil } = require('../utils/tryCatchUtils');
 const { findProjectForUser } = require('../helpers/projectAccessHelper');
 const { ErrorResponse } = require('../responses/ErrorResponse');
+const { timeZoneOf } = require('../helpers/timeZoneHelper');
 
 const DAY = 24 * 60 * 60 * 1000;
-
-// Days are grouped in the user's time zone; anything Intl does not know falls back to UTC
-const timeZoneOf = (req) => {
-    try {
-        return new Intl.DateTimeFormat('en', { timeZone: req.query.tz }).resolvedOptions().timeZone;
-    } catch {
-        return 'UTC';
-    }
-};
 
 exports.createFocusSession = (req, res, next) => tryCatchHttpUtil(
     async () => {
