@@ -5,6 +5,7 @@ const router = Router();
 const { getProjectByUUID, createProject, deleteProject, updateProject, getMyProjects, removeMember } = require('../../controllers/projectController');
 const { authenticateToken } = require('../../middleware/authMiddleware');
 const { getProjectActivity } = require('../../controllers/activityController');
+const { getProjectAnalytics } = require('../../controllers/analyticsController');
 
 
 /**
@@ -76,5 +77,13 @@ router.delete('/:id/members/:userId', authenticateToken, removeMember);
  * @access Protected (members)
  */
 router.get('/:id/activity', authenticateToken, getProjectActivity);
+
+/**
+ * @route GET /api/v1/project/:id/analytics?tz=
+ * @desc Tasks by status, open, overdue and done per member, completions per week for 8 weeks
+ *       and focus minutes per member for 30 days, all computed with aggregation pipelines
+ * @access Protected (members)
+ */
+router.get('/:id/analytics', authenticateToken, getProjectAnalytics);
 
 module.exports = router;

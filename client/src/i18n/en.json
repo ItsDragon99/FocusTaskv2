@@ -181,6 +181,7 @@
     "saveFailed": "The project could not be saved. Check the fields and try again.",
     "tabs": {
       "board": "Board",
+      "insights": "Insights",
       "activity": "Activity"
     }
   },
@@ -420,6 +421,39 @@
     "footer": {
       "tagline": "Tasks, due dates and owners on one shared board, for small teams."
     }
+  },
+  "focus": {
+    "open": "Focus",
+    "title": "Focus mode",
+    "length": "Length",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "finish": "Finish and save",
+    "discard": "Discard",
+    "saved": "You logged {n} min of focus on this task.",
+    "minimum": "You can save after 1 minute"
+  },
+  "heatmap": {
+    "title": "Your focus",
+    "summary": "{hours} h of focus in the last year. No active streak. | {hours} h of focus in the last year. Current streak: {streak} day. | {hours} h of focus in the last year. Current streak: {streak} days.",
+    "empty": "Open a task and press Focus to start filling this map.",
+    "cell": "{minutes} min on {date}",
+    "less": "Less",
+    "more": "More"
+  },
+  "analytics": {
+    "title": "Insights",
+    "load": "Open work per person",
+    "loadTitle": "{open} open, {overdue} overdue, {done} done",
+    "loadNote": "Blue: open and on time. Red: overdue.",
+    "unassigned": "Unassigned",
+    "overdueShort": "{n} overdue | {n} overdue | {n} overdue",
+    "weekly": "Completed per week",
+    "weekTitle": "{n} completed the week of {date}",
+    "focus": "Focus in the last 30 days",
+    "focusTitle": "{minutes} min in {sessions} sessions",
+    "noFocus": "Nobody has used focus mode on this project yet."
   },
   "settings": {
     "title": "Settings",

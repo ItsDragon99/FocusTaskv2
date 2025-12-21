@@ -37,6 +37,8 @@
                 {{ $t('home.emptyAfter') }}
             </p>
 
+            <FocusHeatmap />
+
             <PendingInvitations />
         </div>
     </div>
@@ -51,6 +53,7 @@ import { getAllMyTasksService } from "@/services/taskService";
 import { groupTasks } from "@/helpers/taskBuckets";
 import PendingInvitations from "./components/Invitations/PendingInvitations.vue";
 import TaskCard from "./components/Tasks/TaskCard.vue";
+import FocusHeatmap from "./components/Focus/FocusHeatmap.vue";
 import PageHeader from "@/components/common/PageHeader.vue";
 import ProjectTile from "./components/Projects/ProjectTile.vue";
 import { useProjectStore } from "@/stores/projectStore";

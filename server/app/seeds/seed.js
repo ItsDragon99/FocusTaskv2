@@ -7,6 +7,7 @@ const Comment = require('../models/Comment');
 const Invitation = require('../models/Invitation');
 const Notification = require('../models/Notification');
 const Activity = require('../models/Activity');
+const FocusSession = require('../models/FocusSession');
 const { USER_MOCKS } = require('./mocks/userMocks.json');
 const { PROJECTS_MOCKS } = require('./mocks/projectMocks.json');
 const { TASKS_MOCKS } = require('./mocks/taskMocks.json');
@@ -19,19 +20,30 @@ const DEMO_USER = {
     nickname: 'demouser',
 };
 
-// Hand written tasks for the demo account so the board looks like real work
-const DEMO_TASKS = [
-    ['Define the launch checklist', 'pending', 'high', 2],
-    ['Write the onboarding emails', 'pending', 'medium', 5],
-    ['Review the pricing page copy', 'pending', 'low', 9],
-    ['Fix the signup validation bug', 'pending', 'high', -1],
-    ['Prepare the sprint demo', 'in-progress', 'high', 1],
-    ['Design the empty states', 'in-progress', 'medium', 4],
-    ['Migrate images to the CDN', 'in-progress', 'low', 7],
-    ['Set up error monitoring', 'completed', 'medium', -3],
-    ['Interview three beta users', 'completed', 'high', -5],
-    ['Draft the Q4 roadmap', 'completed', 'low', -8],
-];
+// Hand written tasks for the demo account so the board looks like real work, one set per demo project
+const DEMO_TASKS = [[
+    ['Define the launch checklist', 'pending', 'high', 2, 'Everything that has to be true before we announce: billing, docs, status page.'],
+    ['Write the onboarding emails', 'pending', 'medium', 5, 'Three emails over the first week, short and with one link each.'],
+    ['Review the pricing page copy', 'pending', 'low', 9, 'Check that Free and Pro read the same as in the app.'],
+    ['Fix the signup validation bug', 'pending', 'high', -1, 'Names with accents are rejected on the second step.'],
+    ['Prepare the sprint demo', 'in-progress', 'high', 1, 'Ten minutes, live board, no slides.'],
+    ['Design the empty states', 'in-progress', 'medium', 4, 'Inbox, calendar and a project without tasks.'],
+    ['Migrate images to the CDN', 'in-progress', 'low', 7, 'Move avatars and project covers, keep the old URLs working.'],
+    ['Set up error monitoring', 'completed', 'medium', -3, 'Alerts go to the team channel.'],
+    ['Interview three beta users', 'completed', 'high', -5, 'Ask how they plan the week before opening the app.'],
+    ['Draft the Q4 roadmap', 'completed', 'low', -8, 'One page, three themes, no dates past January.'],
+], [
+    ['Renew the office lease', 'pending', 'high', 3, 'Compare the offer with the two spaces we visited.'],
+    ['Book the team offsite', 'pending', 'medium', 6, 'Two days, under two hours from the city.'],
+    ['Update the expense policy', 'pending', 'low', 10, 'Add the new limits for travel and meals.'],
+    ['Send the quarterly invoices', 'pending', 'high', -2, 'Three clients are still missing their PO numbers.'],
+    ['Plan the hiring calendar', 'in-progress', 'high', 1, 'Interview slots for the two open roles.'],
+    ['Collect laptop requests', 'in-progress', 'medium', 4, 'Form closes on Friday.'],
+    ['Archive last year contracts', 'in-progress', 'low', 8, 'Scan the paper ones before moving them.'],
+    ['Close the November books', 'completed', 'medium', -4, 'Reconciled with the bank statements.'],
+    ['Run the payroll test', 'completed', 'high', -6, 'Checked against the new tax tables.'],
+    ['Order the new chairs', 'completed', 'low', -9, 'Delivery in three weeks.'],
+]];
 
 const DEMO_COMMENTS = [
     'I can take this one after lunch.',
@@ -39,6 +51,14 @@ const DEMO_COMMENTS = [
     'Pushed a first draft, feedback welcome.',
     'Moved the deadline after talking with the team.',
 ];
+
+// Small seeded generator so every reseed produces the same history
+const mulberry32 = (seed) => () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
 
 const daysFromNow = (days) => {
     const date = new Date();
@@ -106,11 +126,11 @@ const seed = async () => {
     console.log(`tasks: ${tasks.length}`);
 
     const demoProjects = projects.filter(project => project.owner.equals(users[0]._id));
-    const demoTasks = await Task.insertMany(demoProjects.flatMap(project => {
+    const demoTasks = await Task.insertMany(demoProjects.flatMap((project, p) => {
         const team = [project.owner, ...project.members];
-        return DEMO_TASKS.map(([title, status, priority, days], i) => ({
+        return DEMO_TASKS[p % DEMO_TASKS.length].map(([title, status, priority, days, description], i) => ({
             title,
-            description: `${title} for ${project.name}.`,
+            description,
             status,
             priority,
             due_date: daysFromNow(days),
@@ -155,6 +175,53 @@ const seed = async () => {
             ]),
         ];
     }));
+
+    // Older completions so the weekly chart has two months of history
+    const random = mulberry32(42);
+    await Activity.insertMany(demoProjects.flatMap(project => {
+        const tasks = demoTasks.filter(task => task.project.equals(project._id));
+        const team = [project.owner, ...project.members];
+        return Array.from({ length: 8 }, (_, week) => week + 1).flatMap(week =>
+            Array.from({ length: Math.floor(random() * 5) }, (_, i) => {
+                const task = tasks[(week + i) % tasks.length];
+                return {
+                    project: project._id, actor: team[(week + i) % team.length], action: 'task.moved', task: task._id,
+                    title: task.title, from: 'in-progress', to: 'completed', createdAt: hoursAgo(week * 7 * 24 + 20 + i * 26),
+                };
+            }));
+    }));
+
+    // dropDatabase removed the time series collection; inserting alone would recreate it as a normal one
+    await FocusSession.createCollection();
+    const focusDay = (daysAgo, hour) => {
+        const date = new Date();
+        date.setDate(date.getDate() - daysAgo);
+        date.setHours(hour, Math.floor(random() * 60), 0, 0);
+        return date;
+    };
+    const sessions = [];
+    for (let daysAgo = 1; daysAgo < 240; daysAgo++) {
+        const weekday = focusDay(daysAgo, 9).getDay();
+        // Busier lately, quieter on weekends, with some days off
+        const chance = (weekday === 0 || weekday === 6 ? 0.15 : 0.7) * (daysAgo < 60 ? 1 : 0.6);
+        if (random() > chance) continue;
+        const count = 1 + Math.floor(random() * 4);
+        for (let n = 0; n < count; n++) {
+            const task = demoTasks[Math.floor(random() * demoTasks.length)];
+            sessions.push({ startedAt: focusDay(daysAgo, 9 + n * 2), minutes: random() < 0.7 ? 25 : 50, meta: { user: demoId, project: task.project, task: task._id } });
+        }
+    }
+    for (const project of demoProjects) {
+        const tasks = demoTasks.filter(task => task.project.equals(project._id));
+        project.members.forEach((member, i) => {
+            for (let daysAgo = 1; daysAgo < 30; daysAgo += 2 + i) {
+                const task = tasks[(daysAgo + i) % tasks.length];
+                sessions.push({ startedAt: focusDay(daysAgo, 15), minutes: 25, meta: { user: member, project: project._id, task: task._id } });
+            }
+        });
+    }
+    await FocusSession.insertMany(sessions);
+    console.log(`focus sessions: ${sessions.length}`);
 
     // Fires a couple of minutes after seeding so the reminder flow can be seen live
     await Task.updateOne({ _id: mine[0]._id }, { remindAt: new Date(Date.now() + 2 * 60 * 1000) });

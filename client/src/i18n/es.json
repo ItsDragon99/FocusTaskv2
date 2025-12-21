@@ -181,6 +181,7 @@
     "saveFailed": "No se pudo guardar el proyecto. Revisa los campos e inténtalo de nuevo.",
     "tabs": {
       "board": "Tablero",
+      "insights": "Análisis",
       "activity": "Actividad"
     }
   },
@@ -420,6 +421,39 @@
     "footer": {
       "tagline": "Tareas, fechas y responsables en un tablero compartido, para equipos pequeños."
     }
+  },
+  "focus": {
+    "open": "Enfocar",
+    "title": "Modo enfoque",
+    "length": "Duración",
+    "start": "Empezar",
+    "pause": "Pausar",
+    "resume": "Seguir",
+    "finish": "Terminar y guardar",
+    "discard": "Descartar",
+    "saved": "Guardaste {n} min de enfoque en esta tarea.",
+    "minimum": "Guarda a partir de 1 minuto"
+  },
+  "heatmap": {
+    "title": "Tu enfoque",
+    "summary": "{hours} h de enfoque en el último año. Sin racha activa. | {hours} h de enfoque en el último año. Racha actual: {streak} día. | {hours} h de enfoque en el último año. Racha actual: {streak} días.",
+    "empty": "Abre una tarea y pulsa Enfocar para empezar a llenar este mapa.",
+    "cell": "{minutes} min el {date}",
+    "less": "Menos",
+    "more": "Más"
+  },
+  "analytics": {
+    "title": "Análisis",
+    "load": "Carga abierta por persona",
+    "loadTitle": "{open} abiertas, {overdue} vencidas, {done} completadas",
+    "loadNote": "Azul: abiertas a tiempo. Rojo: vencidas.",
+    "unassigned": "Sin asignar",
+    "overdueShort": "{n} vencida | {n} vencida | {n} vencidas",
+    "weekly": "Completadas por semana",
+    "weekTitle": "{n} completadas la semana del {date}",
+    "focus": "Enfoque en los últimos 30 días",
+    "focusTitle": "{minutes} min en {sessions} sesiones",
+    "noFocus": "Nadie ha usado el modo enfoque en este proyecto todavía."
   },
   "settings": {
     "title": "Ajustes",

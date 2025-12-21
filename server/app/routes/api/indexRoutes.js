@@ -9,6 +9,7 @@ const INVITATION_ROUTE = require('./invitationRoutes')
 const NOTIFICATION_ROUTE = require('./notificationRoutes')
 const PAYMENT_ROUTE = require('./paymentRoutes')
 const SEARCH_ROUTE = require('./searchRoutes')
+const FOCUS_ROUTE = require('./focusRoutes')
 
 
 router.use('/task', TASK_ROUTE)
@@ -20,5 +21,6 @@ router.use('/invitation', INVITATION_ROUTE);
 router.use('/notification', NOTIFICATION_ROUTE);
 router.use('/payments', PAYMENT_ROUTE);
 router.use('/search', SEARCH_ROUTE);
+router.use('/focus', FOCUS_ROUTE);
 
 module.exports = router;
