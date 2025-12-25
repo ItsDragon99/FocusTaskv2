@@ -100,7 +100,9 @@ exports.logout = (req, res, next) => tryCatchHttpUtil(
 
 exports.register = (req, res, next) => tryCatchHttpUtil(
     async () => {
-        const newUser = await new User(req.body).save();
+        // Only what the signup form sends: plan and billing fields are set by Stripe webhooks alone
+        const { name, email, password, nickname } = req.body;
+        const newUser = await new User({ name, email, password, nickname }).save();
         return {
             message: 'The user was registered',
             user: newUser
