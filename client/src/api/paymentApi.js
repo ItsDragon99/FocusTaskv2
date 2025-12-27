@@ -7,3 +7,6 @@ export const createCheckout = () =>
 
 export const createPortal = () =>
     axios.post(`${PAYMENT_ENDPOINT}/portal`);
+
+export const syncPlan = () =>
+    axios.post(`${PAYMENT_ENDPOINT}/sync`);

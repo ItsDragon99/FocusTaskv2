@@ -31,7 +31,11 @@ exports.createCheckout = (req, res, next) => tryCatchHttpUtil(
     async () => {
         requireStripe();
         const user = await User.findById(req.user.id);
-        if (user.plan === 'pro') throw new ErrorResponse('You are already on the Pro plan', 409, 'CONFLICT');
+        // Asks Stripe first, so a missed webhook cannot lead to paying twice
+        const active = user.stripeCustomerId && await syncCustomer(user.stripeCustomerId);
+        if (user.plan === 'pro' || PRO_STATUSES.includes(active?.status)) {
+            throw new ErrorResponse('You are already on the Pro plan', 409, 'CONFLICT');
+        }
         const session = await stripe.checkout.sessions.create({
             mode: 'subscription',
             customer: await customerFor(user),
@@ -59,11 +63,14 @@ exports.createPortal = (req, res, next) => tryCatchHttpUtil(
     res, next, { method: 'POST', entity: 'Portal' }
 );
 
-// Always reads the subscription from Stripe, so events arriving out of order cannot leave stale data
-const syncSubscription = async (subscriptionId) => {
-    const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+// Reads every subscription of the customer from Stripe, so events arriving out of order,
+// a missed webhook or a second subscription cannot leave the wrong plan behind
+const syncCustomer = async (customerId) => {
+    const { data } = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 20 });
+    const subscription = data.find(item => PRO_STATUSES.includes(item.status)) ?? data[0];
+    if (!subscription) return null;
     const periodEnd = subscription.items.data[0]?.current_period_end;
-    await User.updateOne({ stripeCustomerId: subscription.customer }, {
+    await User.updateOne({ stripeCustomerId: customerId }, {
         plan: PRO_STATUSES.includes(subscription.status) ? 'pro' : 'free',
         subscription: {
             id: subscription.id,
@@ -72,16 +79,25 @@ const syncSubscription = async (subscriptionId) => {
             cancelAtPeriodEnd: subscription.cancel_at_period_end,
         },
     });
+    return subscription;
 };
+
+exports.syncPlan = (req, res, next) => tryCatchHttpUtil(
+    async () => {
+        const user = await User.findById(req.user.id).select('stripeCustomerId');
+        if (stripe && user.stripeCustomerId) await syncCustomer(user.stripeCustomerId);
+        const fresh = await User.findById(req.user.id).select('plan subscription');
+        return { plan: fresh.plan, subscription: fresh.subscription };
+    },
+    res, next, { method: 'GET', entity: 'Plan' }
+);
 
 const handleEvent = async ({ type, data: { object } }) => {
     switch (type) {
         case 'checkout.session.completed':
-            if (object.subscription) await syncSubscription(object.subscription);
-            break;
         case 'customer.subscription.updated':
         case 'customer.subscription.deleted':
-            await syncSubscription(object.id);
+            if (object.customer) await syncCustomer(object.customer);
             break;
         case 'invoice.payment_failed': {
             const user = await User.findOne({ stripeCustomerId: object.customer }).select('_id');
