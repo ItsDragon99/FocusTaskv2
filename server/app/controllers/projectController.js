@@ -1,11 +1,5 @@
 const Project = require('../models/Project');
-const Task = require('../models/Task');
-const Invitation = require('../models/Invitation');
-const Activity = require('../models/Activity');
-const FocusSession = require('../models/FocusSession');
-const Comment = require('../models/Comment');
-const Notification = require('../models/Notification');
-const { deleteTaskAttachments } = require('./attachmentController');
+const { deleteProjects } = require('../helpers/projectCleanupHelper');
 const { findProjectForUser } = require('../helpers/projectAccessHelper');
 const { inviteUsers } = require('../helpers/invitationHelper');
 const { ErrorResponse } = require('../responses/ErrorResponse');
@@ -120,16 +114,9 @@ exports.deleteProject = async (req, res, next) => {
     return tryCatchHttpUtil(
         async () => {
             const { id } = req.params;
-            await findProjectForUser(id, req.user.id, { ownerOnly: true });
-            const taskIds = await Task.find({ project: id }).distinct('_id');
-            await Comment.deleteMany({ task: { $in: taskIds } });
-            await Promise.all(taskIds.map(deleteTaskAttachments));
-            await Notification.deleteMany({ project: id });
-            await Task.deleteMany({ project: id });
-            await Invitation.deleteMany({ project: id });
-            await Activity.deleteMany({ project: id });
-            await FocusSession.deleteMany({ 'meta.project': id });
-            return Project.findByIdAndDelete(id);
+            const project = await findProjectForUser(id, req.user.id, { ownerOnly: true });
+            await deleteProjects({ _id: project._id });
+            return project;
         },
         res, next, meta = {
             method: 'DELETE',
