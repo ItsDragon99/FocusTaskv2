@@ -9,6 +9,7 @@ exports.saveImageHelper = async (req, base64String, uuid, imageEntity = "user") 
     const pathImage = `./public/imgs/${imageEntity}-${uuid}.jpg`;
 
     const [error, data] = await tryCatchRawUtil(async () => {
+        await fs.mkdir('./public/imgs', { recursive: true });
         await fs.writeFile(pathImage, buffer);
         return pathResponse;
     });

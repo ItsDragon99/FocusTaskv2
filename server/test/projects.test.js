@@ -69,3 +69,24 @@ test('deleting a project removes its tasks, comments, activity and focus session
     assert.equal(await count('activities', { project: id }), 0);
     assert.equal(await count('focussessions', { 'meta.project': id }), 0);
 });
+
+test('deleting an account removes everything inside the projects it owned', async () => {
+    const owner = await signup('Leaving');
+    const member = await signup('Staying');
+    const project = await createProject(owner);
+    const invitation = (await owner.post('/api/v1/invitation').send({ project: project._id, invitee: member.id }).expect(201)).body.data;
+    await member.post(`/api/v1/invitation/${invitation._id}/accept`).expect(200);
+    const task = await createTask(member, project, { user: member.id });
+    await member.post('/api/v1/comment').send({ task: task._id, content: 'Mine, not the owner one' }).expect(201);
+    await member.post('/api/v1/focus').send({ task: task._id, minutes: 25 }).expect(201);
+    await member.post(`/api/v1/task/${task._id}/attachments`).attach('file', Buffer.from('notes'), 'notes.txt').expect(201);
+
+    await owner.delete(`/api/v1/user/${owner.id}`).expect(204);
+    const id = new mongoose.Types.ObjectId(project._id);
+    assert.equal(await count('projects', { _id: id }), 0);
+    assert.equal(await count('tasks', { project: id }), 0);
+    assert.equal(await count('comments', { task: new mongoose.Types.ObjectId(task._id) }), 0);
+    assert.equal(await count('activities', { project: id }), 0);
+    assert.equal(await count('focussessions', { 'meta.project': id }), 0);
+    assert.equal(await count('attachments.files', { 'metadata.task': new mongoose.Types.ObjectId(task._id) }), 0);
+});

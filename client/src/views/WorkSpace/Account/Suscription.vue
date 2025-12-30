@@ -51,7 +51,7 @@ import { dateLocale } from '@/i18n';
 import Button from '@/components/common/Buttons/Button.vue';
 import PageHeader from '@/components/common/PageHeader.vue';
 import { useUserStore } from '@/stores/userStore';
-import { getUserFromCookiesApi } from '@/api/authApi';
+import { syncPlan } from '@/api/paymentApi';
 import { goToCheckoutService, goToPortalService } from '@/services/paymentService';
 
 const PLANS = [
@@ -65,12 +65,12 @@ const user = computed(() => store.getUser);
 const current = computed(() => user.value.plan ?? 'free');
 const banner = ref(null);
 
+// Asks the server to read the plan straight from Stripe, so it does not depend on the webhook
 const refreshUser = async () => {
-    const response = await getUserFromCookiesApi().catch(() => null);
-    if (response) store.user = response.data.data.user;
+    const response = await syncPlan().catch(() => null);
+    if (response) store.user = { ...store.user, ...response.data.data };
 };
 
-// The webhook can land a moment after Stripe redirects back
 const waitForPro = async () => {
     banner.value = { ok: true, text: 'billing.confirming' };
     for (let attempt = 0; attempt < 10 && current.value !== 'pro'; attempt++) {
