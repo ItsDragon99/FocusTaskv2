@@ -1,112 +1,68 @@
 <template>
-    <main class="w-full h-screen flex flex-col items-center justify-center px-4 dark:bg-black">
-        <div class="max-w-sm w-full text-gray-600 space-y-5 dark:text-gray-300">
-            
-            <div class="text-center grid justify-center justify-items-center pb-8">
-                <Logo></Logo>
-                <div class="mt-5">
-                    <h3 class="text-gray-800 text-2xl font-bold sm:text-3xl dark:text-gray-100">
-                        Iniciar sesion en tu cuenta
-                    </h3>
-                </div>
+    <AuthFrame :title="$t('auth.loginTitle')">
+        <template #lead>{{ $t('auth.loginLead') }}</template>
+        <form @submit.prevent="submitForm" class="space-y-5">
+            <Input v-model="form.email" :labelValue="$t('auth.email')" :error-model-value="errors.email" type="email" required
+                autofocus autocomplete="email" />
+            <Input v-model="form.password" :labelValue="$t('auth.password')" :error-model-value="errors.password"
+                type="password" required autocomplete="current-password" />
+            <div class="flex items-center gap-3 text-sm">
+                <CheckBox v-model="passwordRemembered" label="remember-me" />
+                <label for="remember-me">{{ $t('auth.rememberEmail') }}</label>
             </div>
-
-            <form @submit.prevent="login" class="space-y-5">
-                <div>
-                    <label class="font-medium dark:text-gray-300"> Email </label>
-                    <Input v-model="email" type="email" required />
-                </div>
-                <div>
-                    <label class="font-medium dark:text-gray-300"> Contraseña </label>
-                    <Input v-model="password" type="password" required />
-                </div>
-                <div class="flex items-center justify-between text-sm">
-                    <div class="flex items-center gap-x-3">
-                        <CheckBox v-model="passwordRemembered" label="remember-me" />
-                        <span class="dark:text-gray-300">Recordar mi contraseña</span>
-
-
-                    </div>
-                    <a href="javascript:void(0)"
-                        class="text-center text-[#206BDE] hover:text-[#568cdb] transform ease-out duration-500  ">
-                        ¿Olvidaste tu contraseña?
-                    </a>
-                </div>
-                <Button type="submit" mode='primary' title="Iniciar sesion" />
-            </form>
-
-            <ButtonGoogle />
-
-            <p class="text-center dark:text-gray-300">
-                ¿No tienes una cuenta?
-                <router-link :to="{ name: 'signup' }">
-                    <span
-                        class="font-medium text-[#206BDE] hover:text-[#2082de] dark:text-indigo-400 dark:hover:text-indigo-300">
-                        Inicia sesion
-                    </span>
-                </router-link>
-            </p>
-        </div>
-    </main>
+            <Button type="submit" mode="primary" :title="$t('auth.login')" class="w-full" />
+        </form>
+        <template #switch>
+            {{ $t('auth.noAccount') }}
+            <router-link :to="{ name: 'signup' }" class="font-semibold text-signal-deep underline underline-offset-4 hover:text-ink dark:text-white dark:hover:text-signal-light">{{ $t('auth.signup') }}</router-link>
+        </template>
+    </AuthFrame>
 </template>
-<script>
-import Logo from '@/components/Logo/Logo.vue';
-import { userStore } from "@/stores/userStore";
+<script setup>
+import AuthFrame from './AuthFrame.vue';
+import Input from '@/components/common/Inputs/Input.vue';
+import CheckBox from '@/components/common/Inputs/CheckBox.vue';
+import Button from '@/components/common/Buttons/Button.vue';
+import { useRouter } from 'vue-router';
+
+import { useUserStore } from "@/stores/userStore";
 import { getAccount, saveAccount, removeAccount } from "@/helpers/accountLocalStorage";
-import Input from '@/components/Common/Input.vue';
-import CheckBox from '@/components/Common/CheckBox.vue';
-import Button from '@/components/Common/Button.vue';
-import ButtonGoogle from '@/components/Common/ButtonGoogle.vue';
-export default {
-    components: {
-        Logo, Button, ButtonGoogle,
-        Input, CheckBox
-    },
-    data() {
-        return {
-            email: '',
-            password: '',
-            passwordRemembered: false
-        }
-    },
-    async mounted() {
-        const account = getAccount();
-        if (account) {
-            this.email = account.email;
-            this.password = account.password;
-            this.passwordRemembered = true;
-        }
-    },
-    methods: {
-        async rememberPassword() {
-            this.passwordRemembered = !this.passwordRemembered;
-            console.log(this.passwordRemembered);
-        },
-        async login() {
-            try {
-                const user = {
-                    email: this.email,
-                    password: this.password
+
+import { useFormValidation } from '@/composables/useFormComposable';
+import { baseUserSchema } from '@/schemas/userSchema';
+import { onMounted, ref } from 'vue';
+
+const passwordRemembered = ref(false);
+const router = useRouter();
+const { form, errors, validate, clear } = useFormValidation(baseUserSchema);
+
+
+
+onMounted(() => {
+    const account = getAccount();
+    if (account) {
+        form.value.email = account.email;
+        passwordRemembered.value = true;
+    }
+});
+const submitForm = () => {
+    const isValid = validate();
+    const userDTO = form.value
+    if (isValid) {
+        const { login } = useUserStore();
+        login(userDTO).then((response) => {
+            if (String(response?.status).startsWith("20")) {
+                if (passwordRemembered.value) {
+                    saveAccount({ email: userDTO.email });
+                } else {
+                    removeAccount();
                 }
-                const store = userStore();
-                const response = await store.login(user);
-                if (response.status === 200) {
-                    const { password } = response.data;
-                    if (this.passwordRemembered) {
-                        const account = { email: this.email, password };
-                        console.log('saving password', account);
-                        saveAccount(account);
-                    } else {
-                        removeAccount();
-                    }
-                    this.$router.push({ name: 'home' });
-                }
-            } catch (err) {
-                console.log(err);
+                router.push({ name: 'workspace-home' });
+            } else {
+                clear();
             }
-        },
+        });
+    }
+};
 
-    },
-
-}
 </script>

@@ -1,47 +1,69 @@
-import { getProjectByUser, getProjectByUUID } from "@/api/projectApi";
+import {
+    createProjectService, deleteProjectService,
+    getMyProjectsService, updateProjectService, removeMemberService
+} from "@/services/projectServices";
 import { defineStore } from "pinia";
-import { ref } from "vue";
 import { randomColor } from "@/helpers/randomColor";
 import { dateFormat } from "@/helpers/dateFormat";
-export const projectStore = defineStore('project', {
+import { defaultProject } from "@/schemas/projectSchema"
+
+export const useProjectStore = defineStore('project', {
     state: () => ({
-        project: ref(null),
+        projects: [defaultProject],
     }),
     actions: {
-        async getProjectByUser(uuid) {
-            try {
-                const response = await getProjectByUser(uuid);
-                if (!response.data.length)
-                    return [];
-                this.project = response.data;
-                for (const project of this.project) {
-                    if (!project.image) {
-                        project.image = await randomColor();
-                    }
-                    project.created_at = await dateFormat(project.created_at);
-                }
-                return this.project;
-            } catch (error) {
-                console.error('Error en getProjectByUser', error);
-                throw error;
-            }
-        },
         async logout() {
-            try {
-                this.project = null;
-            } catch (error) {
-                console.error('Error en logout', error);
-                throw error;
-            }
+            this.projects = [defaultProject];
+        },
+        async fetchProjects() {
+            const projects = await getMyProjectsService();
+            this.projects = Array.isArray(projects) ? projects : [];
+            this.projects = this.projects.map(project => {
+                return {
+                    ...project,
+                    image: project.image ? project.image : randomColor(),
+                    createdAt: dateFormat(project.createdAt),
+                    updatedAt: dateFormat(project.updatedAt)
+                }
+            });
+        },
+        async deleteProject(uuidProject) {
+            const status = await deleteProjectService(uuidProject);
+            if (status === 204)
+                this.projects = this.projects.filter(project => project._id !== uuidProject);
+        },
+        async leaveProject(uuidProject, userId) {
+            const status = await removeMemberService(uuidProject, userId);
+            if (status === 204)
+                this.projects = this.projects.filter(project => project._id !== uuidProject);
+            return status === 204;
+        },
+        // Both reload the list: the API returns ids for owner and members, the views need them populated
+        async createProject(project) {
+            const created = await createProjectService(project);
+            if (created?._id) await this.fetchProjects();
+            return created;
+        },
+        async updateProject(projectUpdate) {
+            const status = await updateProjectService(projectUpdate);
+            if (status === 204) await this.fetchProjects();
+            return status === 204;
         }
-
     },
     getters: {
-        getProjects: (state) => state.project,
-        getProjectByUUID: (state) => (uuid) => state.project.find(project => project._id === uuid),
-        getNameProjects: (state) => state.project.map(project => {
-            return { name: project.name, id: project._id, image: project.image }
-        }),
-        hasProjects: (state) => state.project && state.project.length > 0,
+        getProjects: (state) => state.projects,
+        getProjectByUUID: (state) =>
+            (uuid) => state.projects.find(
+                project => project._id === uuid
+            ),
+        getNameProjects: (state) =>
+            state.projects.map(
+                project => {
+                    return {
+                        name: project.name, id: project._id, image: project.image
+                    }
+                }),
+        hasProjects: (state) =>
+            state.projects && state.projects.length > 0,
     }
 });

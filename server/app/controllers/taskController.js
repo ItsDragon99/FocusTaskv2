@@ -1,80 +1,140 @@
 const Task = require('../models/Task');
+const Comment = require('../models/Comment');
+const { deleteTaskAttachments } = require('./attachmentController');
+const { ErrorResponse } = require('../responses/ErrorResponse');
+const { tryCatchHttpUtil } = require("../utils/tryCatchUtils")
+const { findProjectForUser } = require('../helpers/projectAccessHelper');
+const { notify } = require('../helpers/notificationHelper');
+const { logActivity } = require('../helpers/activityHelper');
 
-exports.getAllTasks = async (req, res) => {
-    try {
-        const todoList = await Task.find();
-        if (!todoList.length) throw new Error('No available task found');
-        res.status(200).json(todoList);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+const assertAssigneeInTeam = (project, assignee) => {
+    if (!assignee) return;
+    const team = [project.owner, ...project.members].map(String);
+    if (!team.includes(String(assignee)))
+        throw new ErrorResponse('The assignee must be a member of the project', 400, 'BAD_REQUEST');
+};
+
+const notifyAssignee = (task, actor) => notify({
+    user: task.user._id ?? task.user, actor, type: 'assigned',
+    project: task.project, task: task._id, title: task.title
+});
+
+const findTaskForUser = async (id, userId) => {
+    const task = await Task.findById(id);
+    if (task) task.$locals.project = await findProjectForUser(task.project, userId);
+    return task;
+};
+
+
+
+exports.getTaskByUUID = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            return findTaskForUser(req.params.id, req.user.id);
+        },
+        res, next, meta = {
+            method: 'GET/UUID',
+            entity: 'Task'
+        }
+    )
 }
 
-exports.getTaskByUUID = async (req, res) => {
-    const { id } = req.params;
-    try {
-        const task = await Task.findById(id);
-        if (!task) throw new Error('Task not found');
-        res.status(200).json(task);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+
+exports.getAllTasksByProject = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { projectUUID } = req.params;
+            await findProjectForUser(projectUUID, req.user.id);
+            return Task.find({ project: projectUUID })
+                .sort('due_date')
+                .populate('user', 'name photo nickname email');
+        },
+        res, next, meta = {
+            method: 'GET/BY_PROJECT',
+            entity: 'Task'
+        }
+    )
 }
 
 
-exports.getTasksByProject = async (req, res) => {
-    const { projectUUID } = req.params;
-    try {
-        const todoList = await Task.find({ project_id: projectUUID });
-        if (!todoList.length) {
-            throw new Error('No available task found');
-        };
-        res.status(200).json(todoList);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+
+exports.getAllMyTasks = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { id } = req.user
+            return Task.find({ user: id })
+                .sort('due_date')
+                .populate('project', 'name image');
+        },
+        res, next, meta = {
+            method: 'GET/BY_USER',
+            entity: 'Task'
+        }
+    )
 }
 
-
-exports.getAllTasksByUser = async (req, res) => {
-    const { user } = req.params;
-    try {
-        const todoList = await Task.find({ user });
-        if (!todoList.length) throw new Error('No available task found');
-        res.status(200).json(todoList);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+exports.createTask = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const project = await findProjectForUser(req.body.project, req.user.id);
+            req.body.user ??= req.user.id;
+            assertAssigneeInTeam(project, req.body.user);
+            const task = await new Task(req.body).save();
+            notifyAssignee(task, req.user.id);
+            logActivity({ project: task.project, actor: req.user.id, action: 'task.created', task: task._id, title: task.title });
+            return task.populate('user', 'name photo nickname email');
+        },
+        res, next, meta = {
+            method: 'POST',
+            entity: 'Task',
+            created: true
+        }
+    )
+}
+exports.updateTask = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { id } = req.params;
+            const task = await findTaskForUser(id, req.user.id);
+            if (!task) return null;
+            delete req.body.project;
+            if (req.body.user?._id) req.body.user = req.body.user._id;
+            assertAssigneeInTeam(task.$locals.project, req.body.user);
+            const updated = await Task.findByIdAndUpdate(
+                id, req.body, {
+                new: true,
+                runValidators: true
+            });
+            if (!updated.user.equals(task.user)) notifyAssignee(updated, req.user.id);
+            const moved = updated.status !== task.status;
+            logActivity({
+                project: task.project, actor: req.user.id, task: task._id, title: updated.title,
+                action: moved ? 'task.moved' : 'task.updated',
+                ...(moved && { from: task.status, to: updated.status })
+            });
+            return updated;
+        },
+        res, next, meta = {
+            method: 'PUT',
+            entity: 'Task'
+        }
+    )
 }
 
-exports.createTask = async (req, res) => {
-    const newTask = new Task(req.body);
-    try {
-        const task = await newTask.save();
-        if (!task) throw new Error('Error, task not saved');
-        res.status(200).json(task);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
-exports.updateTask = async (req, res) => {
-    const { id } = req.params;
-    try {
-        const updatedTask = await Task.findByIdAndUpdate(id, req.body, { new: true });
-        if (!updatedTask) throw new Error('Error, task not updated');
-        res.status(200).json({ "Task updated ": updatedTask });
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
-
-exports.deleteTask = async (req, res) => {
-    const { id } = req.params;
-    try {
-        const removedTask = await Task.findByIdAndDelete(id);
-        if (!removedTask) throw new Error('Error, task not deleted');
-        res.status(200).json({ "Task deleted": removedTask });
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+exports.deleteTask = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { id } = req.params;
+            const task = await findTaskForUser(id, req.user.id);
+            if (!task) return null;
+            await Comment.deleteMany({ task: id });
+            await deleteTaskAttachments(id);
+            logActivity({ project: task.project, actor: req.user.id, action: 'task.deleted', title: task.title });
+            return Task.findByIdAndDelete(id);
+        },
+        res, next, meta = {
+            method: 'DELETE',
+            entity: 'Task',
+        }
+    );
 }

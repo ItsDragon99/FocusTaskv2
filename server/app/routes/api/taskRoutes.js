@@ -1,55 +1,95 @@
 const { Router } = require('express');
 const router = Router();
-const { authenticateToken } = require('../../middleware/middleware');
-const { getAllTasks, getTaskByUUID, getAllTasksByUser,  createTask, updateTask, deleteTask, getTasksByProject} = require('../../controllers/taskController');
+const { authenticateToken } = require('../../middleware/authMiddleware');
+const {
+    listAttachments, uploadAttachment, downloadAttachment, deleteAttachment
+} = require('../../controllers/attachmentController');
+const { getTaskByUUID, createTask, updateTask, deleteTask, getAllTasksByProject, getAllMyTasks } = require('../../controllers/taskController');
 
-//* @route GET api/task
-//* @desc Get all tasks
-//* @access Protected
-//* @returns {Array} List of all tasks
-//* @throws {Error} If no tasks are found
-router.get('/', authenticateToken,getAllTasks);
+/**
+ * @route GET /api/v1/task/user/my-tasks
+ * @desc Get all tasks by user in cookis
+ * @access Protected
+ * @returns {Array<Task>} 200 - List of all tasks by user in cookies
+ * @returns {Empty} 204 - No tasks found for user in cookies
+ * @throws {Error} 401 - Unauthorized access
+ * @throws {Error} 500 - Internal server error
+ */
+router.get('/user/my-tasks', authenticateToken, getAllMyTasks);
 
-//* @route GET api/task/user/:user
-//* @desc Get all tasks by user
-//* @access Protected
-//* @returns {Array} List of all tasks by user
-//* @throws {Error} If no tasks are found
-router.get('/user/:id', authenticateToken, getAllTasksByUser);
+/**
+ * @route GET /api/v1/task/project/:projectUUID
+ * @desc Get all tasks by project
+ * @access Protected
+ * @returns {Array<Task>} 200 - List of all tasks by project
+ * @returns {Empty} 204 - No tasks found for project
+ * @throws {Error} 401 - Unauthorized access
+ * @throws {Error} 500 - Internal server error
+ */
+router.get('/project/:projectUUID', authenticateToken, getAllTasksByProject);
 
-//* @route GET api/task/project/:project
-//* @desc Get all tasks by project
-//* @access Protected
-//* @returns {Array} List of all tasks by project
-//* @throws {Error} If no tasks are found
-router.get('/project/:projectUUID', authenticateToken, getTasksByProject);
+/**
+ * @route GET /api/v1/task/:id
+ * @desc Get task by id
+ * @access Protected
+ * @returns {Task} 200 - Task object
+ * @returns {Empty} 204 - No task found
+ * @throws {Error} 401 - Unauthorized access
+ * @throws {Error} 500 - Internal server error
+ */
 
-//* @route GET api/task/:id
-//* @desc Get task by id
-//* @access Protected
-//* @returns {Object} Task
-//* @throws {Error} If no task is found
-router.get('/:id',authenticateToken, getTaskByUUID);
+router.get('/:id', authenticateToken, getTaskByUUID);
 
-//* @route POST api/task
-//* @desc Create a new task
-//* @access Protected
-//* @returns {Object} Task
-//* @throws {Error} If task is not saved
+/**
+ * @route POST /api/v1/task
+ * @desc Create a new task
+ * @access Protected
+ * @returns {Task} 201 - Created task object
+ * @throws {Error} 400 - Invalid input
+ * @throws {Error} 401 - Unauthorized access
+ * @throws {Error} 500 - Internal server error
+ */
 router.post('/', authenticateToken, createTask);
 
-//* @route PUT api/task/:id
-//* @desc Update a task
-//* @access Protected
-//* @returns {Object} Task
-//* @throws {Error} If task is not updated
-router.put('/:id',authenticateToken, updateTask);
+/**
+ * @route PUT /api/v1/task/:id
+ * @desc Update a task
+ * @access Protected
+ * @returns {Task} 200 - Updated task object
+ * @throws {Error} 400 - Invalid input
+ * @throws {Error} 401 - Unauthorized access
+ * @throws {Error} 404 - Task not found
+ * @throws {Error} 500 - Internal server error
+ */
+router.put('/:id', authenticateToken, updateTask);
 
-//* @route DELETE api/task/:id
-//* @desc Delete a task
-//* @access Protected
-//* @returns {Object} Task
-//* @throws {Error} If task is not deleted
-router.delete('/:id', authenticateToken,deleteTask);
+
+/**
+ * @route DELETE /api/v1/task/:id
+ * @desc Delete a task
+ * @access Protected
+ * @returns {Task} 200 - Deleted task object
+ * @throws {Error} 401 - Unauthorized access
+ * @throws {Error} 404 - Task not found
+ * @throws {Error} 500 - Internal server error
+ */
+router.delete('/:id', authenticateToken, deleteTask);
+
+/**
+ * @route GET /api/v1/task/:id/attachments
+ * @route POST /api/v1/task/:id/attachments
+ * @desc List or upload attachments (GridFS). Upload sends the raw file as body
+ *       with Content-Type and X-File-Name headers, max 10 MB.
+ */
+router.get('/:id/attachments', authenticateToken, listAttachments);
+router.post('/:id/attachments', authenticateToken, uploadAttachment);
+
+/**
+ * @route GET /api/v1/task/:id/attachments/:fileId
+ * @route DELETE /api/v1/task/:id/attachments/:fileId
+ * @desc Download, or delete (uploader or project owner)
+ */
+router.get('/:id/attachments/:fileId', authenticateToken, downloadAttachment);
+router.delete('/:id/attachments/:fileId', authenticateToken, deleteAttachment);
 
 module.exports = router;

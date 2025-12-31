@@ -1,0 +1,17 @@
+/* The backdrop fades, the sheet lifts a few pixels into place */
+.modal-transition-enter-active,
+.modal-transition-leave-active {
+  transition: opacity 0.16s ease;
+}
+.modal-transition-enter-active [role="dialog"],
+.modal-transition-leave-active [role="dialog"] {
+  transition: transform 0.16s ease;
+}
+.modal-transition-enter-from,
+.modal-transition-leave-to {
+  opacity: 0;
+}
+.modal-transition-enter-from [role="dialog"],
+.modal-transition-leave-to [role="dialog"] {
+  transform: translateY(8px);
+}

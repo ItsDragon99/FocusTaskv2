@@ -4,17 +4,29 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "serve": "vite",
+    "client": "vite --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test \"src/**/*.test.js\""
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "5.2.8",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fullcalendar/core": "^6.1.17",
+    "@fullcalendar/daygrid": "^6.1.17",
+    "@fullcalendar/interaction": "^6.1.17",
+    "@fullcalendar/timegrid": "^6.1.17",
+    "@fullcalendar/vue3": "^6.1.17",
     "axios": "^1.7.9",
+    "chrono-node": "^2.8.4",
     "pinia": "^2.3.1",
+    "socket.io-client": "^4.8.1",
     "vue": "^3.4.29",
     "vue-axios": "^3.5.2",
     "vue-draggable-plus": "^0.6.0",
-    "vue-router": "^4.3.3"
+    "vue-i18n": "11.2.2",
+    "vue-router": "^4.3.3",
+    "zod": "^3.25.67"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.5",

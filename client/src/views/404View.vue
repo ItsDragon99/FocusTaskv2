@@ -1,24 +1,14 @@
 <template>
-    <main>
-        <div class=" mx-auto px-4 flex items-center justify-start h-screen md:px-8 dark:bg-black">
-            <div class="max-w-lg mx-auto space-y-3 text-center">
-                <h3 class="text-[#206BDE] font-semibold dark:text-white">
-                    404 Error
-                </h3>
-                <p class="text-gray-800 text-4xl font-semibold sm:text-5xl dark:text-gray-300">
-                    Page not found
-                </p>
-                <p class="text-gray-600 dark:text-gray-400">
-                    Sorry, the page you are looking for could not be found or has been removed.
-                </p>
-                <div class="flex flex-wrap items-center justify-center gap-3">
-                    <router-link to="/">
-                        <a
-                            class="block py-2 px-4 text-white font-medium bg-[#206BDE] duration-150 hover:bg-[#67acfa] active:bg-[#2082de] rounded-lg dark:bg-gray-700 dark:hover:bg-gray-600 dark:active:bg-gray-800">
-                            Go back
-                        </a></router-link>
-                </div>
-            </div>
+    <main class="grid-paper grid min-h-screen place-items-center px-5 text-ink dark:text-white">
+        <div class="max-w-md text-center">
+            <p class="font-wide text-8xl font-bold text-signal dark:text-white" aria-hidden="true">404</p>
+            <h1 class="mt-4 font-wide text-2xl font-bold">{{ $t('notFound.title') }}</h1>
+            <p class="mt-2 text-ink-soft dark:text-muted-dark">{{ $t('notFound.text') }}</p>
+            <router-link to="/" class="mt-8" :class="buttonClass('primary')">{{ $t('notFound.back') }}</router-link>
         </div>
     </main>
 </template>
+
+<script setup>
+import { buttonClass } from '@/components/common/Buttons/buttonStyles';
+</script>

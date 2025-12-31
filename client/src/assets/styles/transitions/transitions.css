@@ -1,0 +1,9 @@
+@import url(./landingTransitions.css);
+@import url(./authTransitions.css);
+@import url(./workspaceTransition.css);
+@import url(./modalTransitions.css);
+.page-wrapper {
+  position: relative;
+  /* clip, not hidden: hidden turns the wrapper into a scroll container and sticky headers stop sticking */
+  overflow: clip;
+}

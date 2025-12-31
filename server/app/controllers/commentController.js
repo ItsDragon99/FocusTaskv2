@@ -1,61 +1,61 @@
-
 const Comment = require('../models/Comment');
+const Task = require('../models/Task');
+const { tryCatchHttpUtil } = require("../utils/tryCatchUtils");
+const { findProjectForUser } = require('../helpers/projectAccessHelper');
+const { ErrorResponse } = require('../responses/ErrorResponse');
+const { notify } = require('../helpers/notificationHelper');
+const { logActivity } = require('../helpers/activityHelper');
 
-exports.getAllComments =
-    async (req, res) => {
-        try {
-            const comentList = await Comment.find();
-            if (!comentList.length) throw new Error('No available comments')
-            res.status(200).json(comentList);
-        } catch (error) {
-            res.status(500).json({ message: error.message });
-        }
-    };
+const USER_FIELDS = 'name photo nickname email';
 
-exports.getCommentByUUID = async (req, res) => {
-    const { id } = req.params
-    try {
-        const comentList = await Comment.findById(id);
-        if (!comentList) throw new Erroor('No available comments with this id')
-        res.status(200).json(comentList);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
-
-
-exports.createComment = async (req, res) => {
-    const newComment = new Comment(req.body);
-    try {
-        const comment = await newComment.save();
-        if (!comment) throw new Error('Error, coomment not saved');
-        res.status(200).json(comment);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+const findTaskProject = async (taskId, userId) => {
+    const task = await Task.findById(taskId);
+    if (!task) throw new ErrorResponse('Task not found', 404, 'NOT_FOUND');
+    return { task, project: await findProjectForUser(task.project, userId) };
 };
 
-exports.updateComment = async (req, res) => {
-    async (req, res) => {
-        const { id } = req.params;
-        try {
-            const updatedComment = await Comment.findByIdAndUpdate(id, req.body, { new: true });
-            if (!updatedComment) throw new Error('Error, comment not updated');
-            res.status(200).json(updatedComment);
-        } catch (error) {
-            res.status(500).json({ message: error.message });
+exports.getCommentsByTask = (req, res, next) => tryCatchHttpUtil(
+    async () => {
+        await findTaskProject(req.params.taskId, req.user.id);
+        return Comment.find({ task: req.params.taskId }).sort('createdAt').populate('user', USER_FIELDS);
+    },
+    res, next, { method: 'GET', entity: 'Comment' }
+);
+
+exports.createComment = (req, res, next) => tryCatchHttpUtil(
+    async () => {
+        const { task } = await findTaskProject(req.body.task, req.user.id);
+        const comment = await new Comment({
+            content: req.body.content,
+            task: req.body.task,
+            user: req.user.id
+        }).save();
+        logActivity({ project: task.project, actor: req.user.id, action: 'comment.created', task: task._id, title: task.title });
+        notify({ user: task.user, actor: req.user.id, type: 'comment', project: task.project, task: task._id, title: task.title });
+        return comment.populate('user', USER_FIELDS);
+    },
+    res, next, { method: 'POST', entity: 'Comment', created: true }
+);
+
+exports.updateComment = (req, res, next) => tryCatchHttpUtil(
+    async () => Comment.findOneAndUpdate(
+        { _id: req.params.id, user: req.user.id },
+        { content: req.body.content },
+        { new: true, runValidators: true }
+    ),
+    res, next, { method: 'PUT', entity: 'Comment' }
+);
+
+exports.deleteComment = (req, res, next) => tryCatchHttpUtil(
+    async () => {
+        const comment = await Comment.findById(req.params.id);
+        if (!comment) return null;
+        if (!comment.user.equals(req.user.id)) {
+            const { project } = await findTaskProject(comment.task, req.user.id);
+            if (!project.owner.equals(req.user.id))
+                throw new ErrorResponse('You can only delete your own comments', 403, 'FORBIDDEN');
         }
-    }
-}
-
-
-exports.deleteComment = async (req, res) => {
-    const { id } = req.params;
-    try {
-        const removeComment = await Comment.findByIdAndDelete(id);
-        if (!removeComment) throw new Error('Eroor, comment not deleted');
-        res.status(200).send(removeComment);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-}
+        return Comment.findByIdAndDelete(comment._id);
+    },
+    res, next, { method: 'DELETE', entity: 'Comment' }
+);

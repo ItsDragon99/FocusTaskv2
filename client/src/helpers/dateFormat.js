@@ -1,6 +1,5 @@
-export  const  dateFormat = async (date) => {
-    date = new Date(date)
-    console.log(date.toLocaleString("es-ES"))
+export const dateFormat = (date) => {
+    date = new Date(date)    
     // console.log(date.toLocaleDateString("es-ES") + " " + date.toLocaleTimeString("es-ES"))
     const day = date.getDate();
     const month = date.toLocaleString("es-ES", { month: "long" });

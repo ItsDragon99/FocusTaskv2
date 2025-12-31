@@ -1,42 +1,30 @@
 const { Router } = require('express');
 const router = Router();
-const { authenticateToken } = require('../../middleware/middleware');
-const { getAllComments, getCommentByUUID, createComment, updateComment, deleteComment } = require('../../controllers/commentController');
+const { authenticateToken } = require('../../middleware/authMiddleware');
+const { getCommentsByTask, createComment, updateComment, deleteComment } = require('../../controllers/commentController');
 
-//* @route GET api/comment
-//* @desc Get all comments
-//* @access Protected
-//* @returns {Array} List of all comments
-//* @throws {Error} If no comments are found
-router.get('/', authenticateToken, getAllComments);
+/**
+ * @route GET /api/v1/comment/task/:taskId
+ * @desc Comments of a task, oldest first (project members only)
+ */
+router.get('/task/:taskId', authenticateToken, getCommentsByTask);
 
-
-//* @route GET api/comment/:id
-//* @desc Get comment by id
-//* @access Protected
-//* @returns {Object} Comment
-//* @throws {Error} If no comment is found
-router.get('/:id', authenticateToken, getCommentByUUID);
-
-//* @route POST api/comment
-//* @desc Create a new comment
-//* @access Protected
-//* @returns {Object} Comment
-//* @throws {Error} If comment is not saved
+/**
+ * @route POST /api/v1/comment
+ * @body {string} task, {string} content
+ */
 router.post('/', authenticateToken, createComment);
 
-//* @route PUT api/comment/:id
-//* @desc Update a comment
-//* @access Protected
-//* @returns {Object} Comment
-//* @throws {Error} If comment is not updated
+/**
+ * @route PUT /api/v1/comment/:id
+ * @desc Edit a comment (author only)
+ */
 router.put('/:id', authenticateToken, updateComment);
 
-//* @route DELETE api/comment/:id
-//* @desc Delete a comment
-//* @access Protected
-//* @returns {Object} Comment
-//* @throws {Error} If comment is not deleted
-router.delete(':id', authenticateToken, deleteComment);
+/**
+ * @route DELETE /api/v1/comment/:id
+ * @desc Delete a comment (author or project owner)
+ */
+router.delete('/:id', authenticateToken, deleteComment);
 
 module.exports = router;

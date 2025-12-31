@@ -1,121 +1,51 @@
 <template>
-    <header class="p-4 bg-white dark:bg-black">
-        <nav class="container flex items-center justify-between h-16 mx-auto">
+    <header class="border-b border-rule bg-sheet px-4 dark:border-rule-dark dark:bg-paper-dark">
+        <nav class="container mx-auto flex h-16 items-center justify-between gap-4">
+            <router-link :to="{ name: 'home' }" :aria-label="$t('nav.home')"><Logo /></router-link>
 
-            <router-link class="flex items-center justify-between" :to="items[0].ref">
-                <Logo></Logo>
-            </router-link>
-
-            <ul class="hidden md:flex h-[2vw]  justify-center items-center">
-                <li class="flex items-center w-auto justify-between " v-for="(item) in items.slice(0, 4)" :key="item.index">
-                    <router-link :to="item.ref">
-                        <p rel="noopener noreferrer" v-if="item.name != 'Home'"
-                            :class="actualRoute === itemLowerCase(item.name) ? 'bg-[#246FE0] text-white rounded-lg' : ''"
-                            class="flex items-center p-4 text-xl transition-colors duration-200 hover:bg-[#246FE0] hover:text-white hover:rounded-lg dark:text-gray-300  dark:hover:text-white">
-                            {{ item.name }}
-                        </p>
+            <ul class="hidden h-full items-stretch md:flex">
+                <li v-for="link in LINKS" :key="link" class="flex">
+                    <router-link :to="{ name: link }" class="flex items-center border-b-[3px] px-4 pt-[3px] text-sm font-semibold"
+                        :class="$route.name === link ? 'border-signal text-ink dark:border-white dark:text-white' : 'border-transparent text-ink-soft hover:text-ink dark:text-muted-dark dark:hover:text-white'">
+                        {{ $t(`landing.nav.${link}`) }}
                     </router-link>
                 </li>
             </ul>
 
-            <ul class=" flex-shrink-0  items-center  hidden space-x-2 bg lg:flex">
-                <li>
-                    <router-link :to="items[4].ref">
-                        <button
-                            class="self-center text-lg h-[3vw] w-[6.5vw] rounded-lg border border-[#246FE0] bg-white dark:bg-black text-[#246FE0] dark:text-gray-300 hover:bg-[#246FE0] hover:text-white dark:hover:bg-[#246FE0] dark:hover:text-white transition-colors duration-300">
-                            {{ items[4].name }}
-                        </button>
-                    </router-link>
-                </li>
-                <li>
-                    <router-link :to="items[5].ref">
-                        <button
-                            class="self-center text-lg h-[3vw] w-[6.5vw] font-semibold rounded-lg bg-[#246FE0] text-white dark:bg-[#246FE0] dark:text-white hover:bg-white hover:text-[#246FE0] dark:hover:bg-black dark:hover:text-[#246FE0] border border-transparent hover:border-[#246FE0] dark:hover:border-[#246FE0] transition-colors duration-300">
-                            {{ items[5].name }}
-                        </button>
-                    </router-link>
+            <div class="hidden items-center gap-2 md:flex">
+                <ThemeToggle />
+                <LocaleSwitch />
+                <router-link :to="{ name: 'login' }" :class="buttonClass('secondary')">{{ $t('auth.login') }}</router-link>
+                <router-link :to="{ name: 'signup' }" :class="buttonClass('primary')">{{ $t('auth.signup') }}</router-link>
+            </div>
 
-
-                </li>
-
-                <li class="flex items-center ">
-                    <!-- Aqui se agrega el componente que estaba en el footer -->
-                    <DarkToggle></DarkToggle>
-                    <select @change="" class="ml-4 p-2 rounded-lg text-gray-700 dark:bg-black dark:text-white">
-                        <option value="en">English</option>
-                        <option value="es">Español</option>
-                        <option value="fr">Français</option>
-                    </select>
-                </li>
-
-            </ul>
-
-
-
-
-
-            <button class="p-4 lg:hidden" @click="optionsNav = !optionsNav">
-                <svg v-if="!optionsNav" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor" class="w-6 h-6 dark:text-gray-300">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
-                    </path>
-                </svg>
-                <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                    class="w-6 h-6 text-blue-500">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 4v16M12 4v16M18 4v16">
-                    </path>
+            <button class="p-2 md:hidden" :aria-expanded="open" :aria-label="$t('nav.menu')" @click="open = !open">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-6 w-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
-
-
         </nav>
 
-        <div v-if="optionsNav" class="md:hidden flex flex-col items-center bg-white dark:bg-black h-auto w-full z-10">
-            <ul class="text-center w-1/4">
-                <li class="" v-for="(item) in items.slice(0, 6)"
-                    :class="actualRoute === itemLowerCase(item.name) ? 'bg-[#246FE0] text-white w-full rounded' : ''"
-                    :key="item.index">
-                    <router-link :to="item.ref">
-                        <p v-if="item.name != 'Home'" class="text-base dark:text-gray-300">
-                            {{ item.name }}
-                        </p>
-                    </router-link>
-                </li>
-            </ul>
-        </div>
-
-
+        <nav v-if="open" class="flex flex-col gap-1 pb-3 md:hidden" @click="open = false">
+            <router-link v-for="link in LINKS" :key="link" :to="{ name: link }" class="px-3 py-2 font-semibold">
+                {{ $t(`landing.nav.${link}`) }}
+            </router-link>
+            <div class="flex gap-2 px-3 pt-2">
+                <router-link :to="{ name: 'login' }" :class="buttonClass('secondary')">{{ $t('auth.login') }}</router-link>
+                <router-link :to="{ name: 'signup' }" :class="buttonClass('primary')">{{ $t('auth.signup') }}</router-link>
+            </div>
+            <div class="flex items-center gap-3 px-3 pt-2" @click.stop><ThemeToggle /><LocaleSwitch /></div>
+        </nav>
     </header>
 </template>
 
-<script>
+<script setup>
+import { ref } from 'vue';
 import Logo from '@/components/Logo/Logo.vue';
-import ThemeToggle from '@/components/Common/ThemeToggle.vue';
-export default {
-    components: {
-        Logo,
-        DarkToggle: ThemeToggle
-    },
-    data() {
-        return {
-            items: [
-                { name: 'Home', ref: '/' }, { name: 'Features', ref: '/features' },
-                { name: 'About', ref: '/about' }, { name: 'Prices', ref: '/prices' },
-                { name: 'Login', ref: '/login' }, { name: "Sign Up", ref: '/signup' }
-            ],
-            actualRoute: this.$route.name,
-            optionsNav: false
-        }
-    },
-    watch: {
-        '$route.name'(newRoute) {
-            this.actualRoute = newRoute;
-        }
-    },
-    methods: {
-        itemLowerCase(itemName) {
-            return itemName.charAt(0).toLocaleLowerCase() + itemName.slice(1);
-        }
-    }
-}
+import ThemeToggle from '@/components/common/Buttons/ThemeToggle.vue';
+import LocaleSwitch from '@/components/common/LocaleSwitch.vue';
+import { buttonClass } from '@/components/common/Buttons/buttonStyles';
+
+const LINKS = ['features', 'about', 'prices'];
+const open = ref(false);
 </script>

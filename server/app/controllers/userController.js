@@ -1,68 +1,97 @@
 const User = require('../models/User');
-const { saveImage } = require('../helpers/imageHelper');
-const { extractPassword } = require('../helpers/passwordHelper');
+const { saveImageHelper, deleteImageHelper } = require('../helpers/imageHelper');
+const { tryCatchHttpUtil, tryCatchRawUtil } = require('../utils/tryCatchUtils');
+const { ErrorResponse } = require('../responses/ErrorResponse');
+const { escapeRegex } = require('../utils/regexUtils');
 
-
-exports.getAllUsers = async (req, res) => {
-    try {
-        const userList = await User.find();
-        if (!userList.length) throw new Error('No available users');
-        res.status(200).json(userList);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-};
-exports.getUserByUUID = async (req, res) => {
-    const id = req.params.id;
-    try {
-
-        const userFound = await User.findById(id);
-        if (!userFound) throw new Error('No available user with this UUID');
-        res.status(200).json({ "User found:": userFound });
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+const assertSelf = (req) => {
+    if (req.params.id !== req.user.id)
+        throw new ErrorResponse('You can only modify your own account', 403, 'FORBIDDEN');
 };
 
-exports.updateUser = async (req, res) => {
-    const id = req.params.id;
-    try {
-        const photo = req.body.photo ? req.body.photo : null;
-        let path = null;
-        if (photo !== null && photo.includes('data:image')) {
-            path = await saveImage(req, photo, id);
-            req.body.photo = path;
-        } else {
-            req.body.photo = photo;
+
+
+
+exports.getUserByUUID = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const { id } = req.params;
+            return User.findById(id)
+        },
+        res, next, meta = {
+            method: 'GET/UUID',
+            entity: 'User'
         }
-        const updatedUser = await User.findByIdAndUpdate(id, req.body, { new: true });
-        if (!updatedUser) throw new Error('No available user with this UUID');
-        res.status(200).json({ user: updatedUser });
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: error.message });
-    }
-};
-
-
-exports.deleteUser = async (req, res) => {
-    const id = req.params.id;
-    try {
-        const removeUser = await User.findByIdAndDelete(id);
-        if (!removeUser) throw new Error('Eroor, User not deleted');
-        res.status(200).send({ message: "User removed successfully", user: removeUser });
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+    )
 }
 
-exports.searchUser = async (req, res) => {
-    const query = req.query;
-    try {
-        const searchUser = await User.find(query);
-        if (!searchUser.length) throw new Error('No available user with this query');
-        res.status(200).json({ user: searchUser });
-    } catch (error) {
-        res.status(500).json({ message: error.message });
+exports.updateUser = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            assertSelf(req);
+            const id = req.params.id;
+            ['password', 'plan', 'stripeCustomerId', 'subscription'].forEach(field => delete req.body[field]);
+            const photo = req.body.photo ?? null;
+            let imagePath = null;
+            if (photo && photo.includes('data:image')) {
+                imagePath = await saveImageHelper(req, photo, id);
+                req.body.photo = imagePath;
+            } else {
+                req.body.photo = photo;
+            }
+            return await User.findByIdAndUpdate(id, req.body, {
+                new: true,
+                runValidators: true
+            });
+        },
+        res, next, meta = {
+            method: 'PUT',
+            entity: 'User'
+        }
+    );
+};
+
+exports.deleteUser = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            assertSelf(req);
+            const id = req.params.id;
+            const [error, _] = await tryCatchRawUtil(
+                async () => {
+                    const filePath = `./public/imgs/user-${id}.jpg`;
+                    await deleteImageHelper(filePath);
+                }
+            );
+            if (error) throw error;
+            const deletedUser = await User.findByIdAndDelete(id);
+            return deletedUser;
+        },
+        res, next, {
+        method: 'DELETE',
+        entity: 'User'
     }
+    );
+};
+
+exports.searchUser = async (req, res, next) => {
+    return tryCatchHttpUtil(
+        async () => {
+            const query = req.query.q;
+            if (!query)
+                throw new ErrorResponse("Query parameter is required", 400, "BAD_REQUEST")
+            const escaped = escapeRegex(query);
+            const regex = new RegExp(escaped, 'i');
+            return User.find({
+                $or: [
+                    { name: regex },
+                    { nickname: regex },
+                    { email: regex }
+                ]
+            }).limit(10);
+        },
+        res, next, meta = {
+            method: 'GET/QUERY',
+            entity: 'User'
+        }
+    )
 }

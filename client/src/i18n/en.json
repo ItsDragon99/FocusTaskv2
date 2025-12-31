@@ -1,0 +1,486 @@
+{
+  "nav": {
+    "home": "Home",
+    "tasks": "My tasks",
+    "calendar": "Calendar",
+    "inbox": "Inbox",
+    "projects": "Projects",
+    "subscription": "Subscription",
+    "proPlan": "Pro plan",
+    "account": "My account",
+    "logout": "Log out",
+    "menu": "Menu",
+    "search": "Search",
+    "language": "Language",
+    "settings": "Settings",
+    "projectLimit": "You reached the 3 projects of the Free plan. Upgrade to Pro to create more.",
+    "main": "Main navigation",
+    "upgrade": "Upgrade to Pro",
+    "noProjects": "No projects yet.",
+    "breadcrumbs": "Breadcrumbs"
+  },
+  "status": {
+    "pending": "To do",
+    "in-progress": "In progress",
+    "completed": "Done"
+  },
+  "priority": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "buckets": {
+    "overdue": "Overdue",
+    "today": "Today",
+    "week": "Next 7 days",
+    "later": "Later",
+    "completed": "Done"
+  },
+  "common": {
+    "noDate": "No date",
+    "someone": "Someone",
+    "aMember": "a member",
+    "close": "Close",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save",
+    "saveChanges": "Save changes",
+    "loading": "Loading"
+  },
+  "palette": {
+    "placeholder": "Search tasks and projects, or type where to go",
+    "goTo": "Go to",
+    "tasks": "Tasks",
+    "projects": "Projects",
+    "empty": "Nothing matches \"{query}\". Try another word from the title.",
+    "help": "move, {enter} open, {esc} close. On the board, {j} and {k} walk through the tasks."
+  },
+  "home": {
+    "hello": "Hi, {name}",
+    "summary": "Nothing is due today. | You have {n} task to handle. | You have {n} tasks to handle.",
+    "emptyBefore": "Nothing overdue or due today. Check",
+    "emptyAfter": "to see what is coming this week.",
+    "projects": "Your projects",
+    "openForYou": "Nothing open for you | 1 open task for you | {n} open tasks for you"
+  },
+  "myTasks": {
+    "subtitle": "Everything assigned to you across your projects",
+    "empty": "Nothing is assigned to you",
+    "reopen": "Reopen",
+    "complete": "Complete"
+  },
+  "inbox": {
+    "unread": "{n} unread",
+    "enablePush": "Turn on browser alerts",
+    "markAll": "Mark all as read",
+    "activity": "Activity",
+    "empty": "Reminders, assignments, comments and invitations show up here",
+    "types": {
+      "reminder": "Reminder",
+      "assigned": "Assigned",
+      "comment": "Comment",
+      "invitation": "Invitation",
+      "billing": "Billing"
+    }
+  },
+  "notifications": {
+    "reminder": "Reminder: {title}",
+    "assigned": "{who} assigned you \"{title}\"",
+    "comment": "{who} commented on \"{title}\"",
+    "invitation": "{who} invited you to {title}",
+    "billing": "We could not charge {title}, check your payment method"
+  },
+  "activity": {
+    "task": {
+      "created": "created \"{title}\"",
+      "updated": "edited \"{title}\"",
+      "moved": "moved \"{title}\" from {from} to {to}",
+      "deleted": "deleted \"{title}\""
+    },
+    "comment": {
+      "created": "commented on \"{title}\""
+    },
+    "attachment": {
+      "added": "attached {title}"
+    },
+    "member": {
+      "joined": "joined the project",
+      "left": "left the project",
+      "removed": "removed {target} from the project"
+    }
+  },
+  "feed": {
+    "empty": "What the team does on the board shows up here",
+    "more": "Show more"
+  },
+  "errors": {
+    "title": "That did not go through",
+    "generic": "Something failed on our side. Try again in a moment."
+  },
+  "confirm": {
+    "delete": "Delete {entity}?",
+    "irreversible": "This cannot be undone."
+  },
+  "board": {
+    "title": "Board",
+    "online": "Viewing this project now",
+    "strips": "{n} tasks | {n} task | {n} tasks",
+    "priorityTitle": "{priority} priority",
+    "overdue": "overdue | overdue | overdue",
+    "now": "Now",
+    "dueMark": "Due {when}: {title}",
+    "reminderMark": "Reminder {when}: {title}",
+    "overdueTask": "Overdue"
+  },
+  "quickAdd": {
+    "placeholder": "New task... e.g. Review PR tomorrow 5pm !high {'@'}nickname",
+    "untitled": "Untitled",
+    "hint": "Enter adds the task",
+    "label": "New task"
+  },
+  "drawer": {
+    "task": "Task",
+    "title": "Title",
+    "description": "Description",
+    "status": "Status",
+    "priority": "Priority",
+    "due": "Due date",
+    "assignee": "Assigned to",
+    "reminder": "Reminder",
+    "attachments": "Attachments ({n})",
+    "deleteFile": "Delete file",
+    "uploading": "Uploading...",
+    "attach": "Attach a file (max 10 MB)",
+    "comments": "Comments ({n})",
+    "commentPlaceholder": "Write a comment...",
+    "send": "Send"
+  },
+  "project": {
+    "team": "Team",
+    "owner": "Owner",
+    "pendingInvite": "Pending invitation",
+    "cancelInvite": "Cancel the invitation for {name}",
+    "alone": "You are the only one on this project so far",
+    "new": "New project",
+    "edit": "Edit project",
+    "create": "Create project",
+    "name": "Project name",
+    "namePlaceholder": "e.g. App launch",
+    "descriptionPlaceholder": "What this project is for",
+    "image": "Photo",
+    "invite": "Invite members",
+    "searchMember": "Search by name, email or nickname",
+    "noUsers": "Nobody matches that search",
+    "membersAndInvited": "Members and invited",
+    "delete": "Delete project",
+    "entity": "the project {name}",
+    "leave": "Leave project",
+    "searchButton": "Search",
+    "add": "Add",
+    "removeInvite": "Remove {name}",
+    "saveFailed": "The project could not be saved. Check the fields and try again.",
+    "tabs": {
+      "board": "Board",
+      "insights": "Insights",
+      "activity": "Activity"
+    }
+  },
+  "validation": {
+    "objectId": "The identifier is not valid",
+    "projectNameMin": "The name needs at least 5 characters",
+    "projectNameMax": "The name can have up to 50 characters",
+    "projectDescriptionMin": "The description needs at least 10 characters",
+    "projectDescriptionMax": "The description can have up to 250 characters",
+    "image": "Upload an image or paste a valid URL",
+    "uniqueMembers": "Each member can appear only once",
+    "email": "Enter a valid email",
+    "passwordMin": "The password needs at least 8 characters",
+    "nameMin": "The name needs at least 2 characters",
+    "nameMax": "The name can have up to 50 characters",
+    "passwordMatch": "The passwords do not match",
+    "biographyMax": "The bio can have up to 500 characters",
+    "color": "Pick a valid color",
+    "nicknameMin": "The nickname needs at least 5 characters",
+    "nicknameMax": "The nickname can have up to 30 characters"
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "signupTitle": "Create your account",
+    "email": "Email",
+    "password": "Password",
+    "repeatPassword": "Repeat the password",
+    "name": "Name",
+    "rememberEmail": "Remember my email",
+    "login": "Log in",
+    "signup": "Sign up",
+    "createAccount": "Create account",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "nickname": "Nickname",
+    "google": "Continue with Google",
+    "loginLead": "Log in to see your team's board.",
+    "signupLead": "Free for three projects and teams of five.",
+    "or": "or"
+  },
+  "account": {
+    "profile": "Profile",
+    "edit": "Edit",
+    "stopEditing": "Stop editing",
+    "nicknamePlaceholder": "Your nickname",
+    "namePlaceholder": "Full name",
+    "biography": "Bio",
+    "biographyPlaceholder": "Tell your team who you are",
+    "background": "Background color",
+    "logout": {
+      "title": "Log out",
+      "text": "Your session ends in this browser. Your projects and tasks stay saved."
+    },
+    "deleteAccount": {
+      "title": "Delete account",
+      "text": "Your account, your projects and everything in them are deleted. This cannot be undone."
+    },
+    "subtitle": "This is how your team sees you in tasks, comments and invitations.",
+    "photo": "Photo"
+  },
+  "invitations": {
+    "title": "Invitations",
+    "invitedYouTo": "invited you to",
+    "expires": "Expires on {date}",
+    "accept": "Accept",
+    "decline": "Decline",
+    "empty": "Nobody has invited you to a project yet"
+  },
+  "billing": {
+    "testMode": "Payments run in Stripe test mode, use the card 4242 4242 4242 4242",
+    "yourPlan": "Your plan",
+    "perMonth": "per month",
+    "upgrade": "Upgrade to Pro",
+    "manage": "Manage subscription",
+    "details": "Details",
+    "status": "Status",
+    "endsOn": "Ends on {date}",
+    "renewsOn": "Renews on {date}",
+    "confirming": "Confirming your payment...",
+    "done": "Done! You are on FocusTask Pro.",
+    "processing": "The payment is still processing, reload in a few seconds.",
+    "canceled": "You canceled the payment, you are still on Free.",
+    "statuses": {
+      "active": "Active",
+      "trialing": "Trial",
+      "past_due": "Payment due",
+      "canceled": "Canceled",
+      "incomplete": "Incomplete",
+      "unpaid": "Unpaid"
+    },
+    "features": {
+      "free": [
+        "3 projects of your own",
+        "Teams of up to 5 people",
+        "Board, reminders and inbox",
+        "Real-time collaboration"
+      ],
+      "pro": [
+        "Unlimited projects",
+        "Teams without limits",
+        "Everything in Free",
+        "Cancel anytime from the portal"
+      ]
+    }
+  },
+  "calendar": {
+    "subtitle": "Your tasks by due date. Drag one to move it to another day."
+  },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "about": "About",
+      "prices": "Pricing"
+    },
+    "hero": {
+      "line1": "Your whole team,",
+      "line2": "on one board.",
+      "lead": "FocusTask keeps tasks, due dates and owners on a board that updates itself. No reloading and no asking who has what.",
+      "primary": "Create a free account",
+      "secondary": "See plans",
+      "demo": {
+        "t1": "Close the launch checklist",
+        "d1": "Payment tests and the welcome email are still missing",
+        "t2": "Review the pricing copy",
+        "t3": "Move images to the CDN",
+        "d3": "Only the project covers",
+        "t4": "Prepare the sprint demo",
+        "t5": "Set up the support plan",
+        "t6": "Write the welcome emails"
+      },
+      "window": "Preview of a project board",
+      "projects": {
+        "a": "Launch",
+        "b": "Marketing",
+        "c": "Support"
+      }
+    },
+    "features": {
+      "title": "What FocusTask does",
+      "lead": "A board for small teams, with just enough to know what is next and who has it.",
+      "more": "See every feature",
+      "items": {
+        "board": {
+          "title": "Three column board",
+          "text": "Drag tasks between To do, In progress and Done. Each task shows its code, its due time and who owns it."
+        },
+        "radar": {
+          "title": "7-day radar",
+          "text": "A band above the board marks the week's due dates and reminders, and counts what is already overdue."
+        },
+        "realtime": {
+          "title": "Real time",
+          "text": "What your team moves shows up instantly, with who is viewing the project and an activity history."
+        },
+        "reminders": {
+          "title": "Reminders and inbox",
+          "text": "Set a reminder on any task. Assignments, comments and invitations land in your inbox."
+        },
+        "search": {
+          "title": "Search with Ctrl K",
+          "text": "Find tasks and projects from any screen and open the task straight in its panel."
+        },
+        "calendar": {
+          "title": "Calendar",
+          "text": "Your tasks by due date. Drag one to another day to move it."
+        },
+        "quickAdd": {
+          "title": "Quick add",
+          "text": "Type \"Review PR tomorrow 5pm !high {'@'}ana\" and FocusTask picks out the date, the priority and who to assign."
+        },
+        "files": {
+          "title": "Files and comments",
+          "text": "Attach files up to 10 MB and talk inside each task."
+        },
+        "languages": {
+          "title": "Spanish and English, light or dark",
+          "text": "Switch language and theme whenever you like; the API answers in the language you pick."
+        }
+      }
+    },
+    "underTheHood": {
+      "title": "How it works inside",
+      "lead": "FocusTask leans on MongoDB features that usually take extra services.",
+      "items": {
+        "changeStreams": {
+          "title": "Change streams",
+          "text": "The server listens to task, notification and activity changes in the database and pushes them over Socket.IO to the right people."
+        },
+        "textSearch": {
+          "title": "Text indexes",
+          "text": "Search uses a weighted text index on titles and descriptions, and matches prefixes while you type."
+        },
+        "ttl": {
+          "title": "TTL indexes",
+          "text": "Notifications, activity and invitations expire on their own, with no cleanup jobs."
+        },
+        "transactions": {
+          "title": "Transactions",
+          "text": "Accepting an invitation adds the member and closes the invitation in a single transaction."
+        },
+        "gridfs": {
+          "title": "GridFS",
+          "text": "Attachments live in the same database, in chunks, and are deleted with their task or project."
+        },
+        "stripe": {
+          "title": "Stripe",
+          "text": "The Pro plan is paid through Checkout in test mode; a signed webhook keeps the plan up to date."
+        }
+      }
+    },
+    "cta": {
+      "title": "Start with your next project",
+      "text": "The Free plan covers three projects and teams of five."
+    },
+    "about": {
+      "title": "About FocusTask",
+      "p1": "FocusTask is a portfolio project: a task manager for small teams, built end to end, from the database to the interface.",
+      "p2": "The design comes from technical drawings: grid paper, blue ink and numbered balloons that point at each part. A task reads like a part on a drawing: code, time and owner.",
+      "stackTitle": "What it is built with",
+      "layers": {
+        "client": "Client",
+        "server": "Server",
+        "data": "Data",
+        "payments": "Payments",
+        "infra": "Environment"
+      }
+    },
+    "prices": {
+      "title": "Pricing",
+      "lead": "Start free. Move to Pro when your team grows.",
+      "free": "For you and a small team.",
+      "pro": "For growing teams, without limits.",
+      "startFree": "Start free",
+      "startPro": "Start with Pro",
+      "note": "Payments run in Stripe test mode; nothing real is charged."
+    },
+    "footer": {
+      "tagline": "Tasks, due dates and owners on one shared board, for small teams."
+    }
+  },
+  "focus": {
+    "open": "Focus",
+    "title": "Focus mode",
+    "length": "Length",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "finish": "Finish and save",
+    "discard": "Discard",
+    "saved": "You logged {n} min of focus on this task.",
+    "minimum": "You can save after 1 minute"
+  },
+  "heatmap": {
+    "title": "Your focus",
+    "summary": "{hours} h of focus in the last year. No active streak. | {hours} h of focus in the last year. Current streak: {streak} day. | {hours} h of focus in the last year. Current streak: {streak} days.",
+    "empty": "Open a task and press Focus to start filling this map.",
+    "cell": "{minutes} min on {date}",
+    "less": "Less",
+    "more": "More"
+  },
+  "analytics": {
+    "title": "Insights",
+    "load": "Open work per person",
+    "loadTitle": "{open} open, {overdue} overdue, {done} done",
+    "loadNote": "Blue: open and on time. Red: overdue.",
+    "unassigned": "Unassigned",
+    "overdueShort": "{n} overdue | {n} overdue | {n} overdue",
+    "weekly": "Completed per week",
+    "weekTitle": "{n} completed the week of {date}",
+    "focus": "Focus in the last 30 days",
+    "focusTitle": "{minutes} min in {sessions} sessions",
+    "noFocus": "Nobody has used focus mode on this project yet."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Language, appearance and your session in this browser.",
+    "lightTheme": "Light",
+    "darkTheme": "Dark",
+    "language": {
+      "title": "Language",
+      "text": "Changes the interface and the error messages from the server."
+    },
+    "theme": {
+      "title": "Appearance",
+      "text": "Saved in this browser."
+    },
+    "session": {
+      "title": "Session",
+      "text": "Your session ends in this browser. Your projects and tasks stay saved."
+    },
+    "danger": {
+      "title": "Delete account",
+      "text": "Your account and the projects you created are deleted with everything in them. This cannot be undone.",
+      "type": "Type {email} to confirm"
+    }
+  },
+  "notFound": {
+    "title": "This page is not on the drawing",
+    "text": "The address does not exist or the page moved.",
+    "back": "Back to home"
+  }
+}
