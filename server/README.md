@@ -1,5 +1,7 @@
 # FocusTask server
 
+> Only the `main` branch lives in this repository. The root [README](../README.md) explains why.
+
 Express 4 API with Mongoose 8, Socket.IO for live updates and a small job that sends reminders. It runs on Node 22 and expects MongoDB 7 as a replica set.
 
 ## Scripts

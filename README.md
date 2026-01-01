@@ -8,6 +8,11 @@ A task manager for small teams: a shared board where every task carries its code
 
 Vue 3 on the front, Express and MongoDB on the back, all of it running in Docker.
 
+> [!NOTE]
+> **Why this repository only has a `main` branch.** FocusTask was built in a first repository, `ItsDragon99/FocusTask`, across more than 15 branches: features, fixes, tests and docs, each merged into `develop` and released to `main`. Early on, a `.env` file with credentials was committed by mistake. The credentials were rotated and every branch was cleaned, but GitHub keeps hidden pull request references to the old commits until its support removes them.
+>
+> While that is pending, this is a temporary home for the project with only the clean `main` history. Every commit from those branches is here with its original date and message, and merge commits such as `Merge branch 'feat/i18n' into develop` show where each branch came in. `git log --first-parent main` lists the merges one by one.
+
 ![Project board](docs/screenshots/board.png)
 
 ## What it does

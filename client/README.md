@@ -1,5 +1,7 @@
 # FocusTask client
 
+> Only the `main` branch lives in this repository. The root [README](../README.md) explains why.
+
 Vue 3 with `<script setup>`, Pinia, vue-router, Tailwind 3 and Vite 5. It also uses FullCalendar for the calendar, chrono-node to read dates in quick add, socket.io-client for live updates and vue-i18n for Spanish and English.
 
 ## Scripts
